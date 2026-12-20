@@ -1,0 +1,14 @@
+{
+  "file": "paintings/item-tycho-rocket-launcher.png",
+  "sha256": "1dfc8e596f43c9002786bb7eeebe3b34df6874378e7025ed84afc0d157716ad3",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex",
+  "showpiece": {
+    "extent": [
+      13,
+      950
+    ],
+    "scene": true
+  }
+}

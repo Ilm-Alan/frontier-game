@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-sample-optics.png",
+  "sha256": "5cc1bbb245c1ba5fbe1d62308c28b116ee86268602dad8a6e5131119c1334487",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

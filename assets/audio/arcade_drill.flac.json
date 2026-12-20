@@ -1,0 +1,12 @@
+{
+  "file": "audio/arcade_drill.flac",
+  "sha256": "77deaeab39c77b6948da11e3c2905a722003d32e3bc62fd25fb17382d23a8f35",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

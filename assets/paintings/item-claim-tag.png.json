@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-claim-tag.png",
+  "sha256": "37a8f51adf5aac830b32a1f55826e6932e9c944860430a59f2073d426d57d8d7",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "black-forest-labs/flux.2-klein-4b"
+}

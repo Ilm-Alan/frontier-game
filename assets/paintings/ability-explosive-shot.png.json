@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-explosive-shot.png",
+  "sha256": "e145a5bc4eef0d20d99a267368911ea21cf70e04f0e4c18bc67d0f2753d4c408",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-flash-quencher.png",
+  "sha256": "c3e3a120e572ba5d16f86e4debc9806c34b5abd7e528c8299ef6b1d9fade0299",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

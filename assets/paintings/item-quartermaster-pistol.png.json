@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-quartermaster-pistol.png",
+  "sha256": "b25c78f8808de2ea5cf7d8227f2a6f50557e1b667e32d5350d1d4d73895a8227",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      142,
+      926
+    ]
+  }
+}

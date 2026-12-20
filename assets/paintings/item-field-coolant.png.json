@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-field-coolant.png",
+  "sha256": "64d39985469e670e6a8ded9b53124ec435dd280db1f725cc4c69daef1d37b090",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

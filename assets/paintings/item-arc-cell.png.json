@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-arc-cell.png",
+  "sha256": "060e86ad97c0cd5f668db519a3492beed04eb95c633b7b4325327c8fbacdab08",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

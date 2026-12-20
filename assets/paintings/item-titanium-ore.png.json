@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-titanium-ore.png",
+  "sha256": "9cd2f7a279d9f345d22a496431d9aa6d24643ba89f207a4003d9e1135c8552ca",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

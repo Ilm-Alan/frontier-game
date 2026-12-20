@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cavits-ledger.png",
+  "sha256": "244f428a6e8500925f16f316f0d7da23496ed40f40bb50871297e78de972e685",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

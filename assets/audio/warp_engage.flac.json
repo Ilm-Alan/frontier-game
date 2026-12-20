@@ -1,0 +1,12 @@
+{
+  "file": "audio/warp_engage.flac",
+  "sha256": "d267b516dce8fb62dec74789c8585bfd4238ace775297c01f16c4fb4eab71341",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

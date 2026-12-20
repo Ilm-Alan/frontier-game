@@ -1,0 +1,93 @@
+/* ------------------------------------------------------------------------------------------------ arcade */
+/* A cabinet's game is played fullscreen (hud/arcade.ts): its 3D stage fills the screen behind these words, and every other
+   surface stands hidden in its place but chat: no button row (Esc leaves the game, so the System button would lie),
+   frames, nameplates, bars, tracker, windows, prompts or tutorial. Esc or the machine's own exit key leaves the game and
+   they are back where they were. The tutorial's rings alone show over it, on the game's own controls
+   (tutorial/beats.ts ARCADE): no words or keys. */
+:root[data-arcade] :is(#world-markers, #scene-layer, .tutorial-layer, #hud > .ground-hud,
+  .hud-layout [data-hud-region]:not(#chat-panel, #notice, #menu-panel)) { visibility: hidden; }
+:root[data-arcade] .tutorial-layer .tutorial-ring { visibility: visible; }
+
+/* The cabinet's words over its stage: the game's name at the top, the prize under the risen model and the deck at the
+   foot. The stage takes the pointer the words leave, so nothing reaches the cabin behind. */
+.arcade-stage { position: fixed; inset: 0; z-index: var(--z-scene); pointer-events: auto; user-select: none; -webkit-user-select: none; }
+.arcade-frame { position: absolute; inset: 0; zoom: var(--ui-scale, 1); }
+.arcade-title {
+  position: absolute; top: 28px; left: 50%; translate: -50% 0; margin: 0; color: var(--title-text); white-space: nowrap;
+  font: 700 var(--type-hero)/1 var(--font-heading); letter-spacing: var(--name-tracking); text-transform: uppercase; text-shadow: var(--halo), 0 0 18px #000a;
+}
+
+/* The deck: the machine's own ledge at the foot of the screen, in its crimson enamel under an ochre trim and a chrome lip:
+   the exit key and the day's tries as bulbs, lit while in hand; the Spin key; and when the tries come back, lettered like
+   the key. */
+/* It stands centred, but never over chat (its corner, the chat width and a margin): on a narrow screen it narrows and
+   moves right of it. */
+.arcade-deck {
+  --deck-width: min(660px, calc(100% - var(--chat-width) - 60px));
+  position: absolute; bottom: 20px; left: max(50%, calc(var(--chat-width) + 40px + var(--deck-width) / 2)); translate: -50% 0;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: var(--deck-width); padding: 13px 20px 14px;
+  background: linear-gradient(#a3362d, #7c241f 45%, #561613); color: #f6e7d6;
+  box-shadow: 0 0 0 1px var(--outline), inset 0 2px #d8d2c8, inset 0 3px #6e6a66, inset 0 6px #e3a63e, inset 0 7px #0007,
+    inset 0 -3px #0009, 0 14px 34px #000d;
+}
+.arcade-stat { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.arcade-stat:last-child { justify-content: flex-end; }
+/* Spin: a chunky arcade key in the primary graphite, standing proud of the deck; pressed, it goes down, and stays down
+   while the wheel turns. With no tries left it stands up, greyed. */
+:root .arcade-deck button.arcade-spin {
+  min-width: 220px; min-height: 52px; padding: 0 34px 3px; color: var(--title-text);
+  font: 700 26px/1 var(--font-heading); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 2px 0 var(--outline);
+  --control-fill-primary: linear-gradient(#656c79, #3b4048 55%, #2a2e34); --control-fill-primary-hover: linear-gradient(#777f8d, #474c55 55%, #32363d);
+  --control-edge: inset 0 0 0 1px var(--outline), inset 0 2px #ffffff42, inset 0 -5px #000a, 0 5px 0 var(--outline), 0 11px 22px #000c;
+}
+:root .arcade-deck button.arcade-spin:active:not(:disabled), :root .arcade-stage[data-busy] .arcade-deck button.arcade-spin:disabled {
+  translate: 0 4px; background: linear-gradient(#4e545e, #2e3238); color: var(--title-text);
+  box-shadow: inset 0 0 0 1px var(--outline), inset 0 3px 7px #0009, 0 1px 0 var(--outline);
+}
+/* Exit: a small key of the Spin key's graphite at the ledge's left end, its word lettered as the Spin key's is; pressed,
+   it goes down. */
+:root .arcade-deck button.arcade-exit {
+  min-width: 0; min-height: 40px; padding: 0 14px 2px; border: 0; border-radius: 3px;
+  color: var(--title-text); font: 700 15px/1 var(--font-heading); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 2px 0 var(--outline);
+  background: linear-gradient(#656c79, #3b4048 55%, #2a2e34);
+  box-shadow: inset 0 0 0 1px var(--outline), inset 0 2px #ffffff42, inset 0 -4px #000a, 0 4px 0 var(--outline), 0 8px 16px #000c;
+}
+:root .arcade-deck button.arcade-exit:hover { background: linear-gradient(#777f8d, #474c55 55%, #32363d); }
+:root .arcade-deck button.arcade-exit:active { translate: 0 3px; box-shadow: inset 0 0 0 1px var(--outline), inset 0 3px 6px #0009, 0 1px 0 var(--outline); }
+.arcade-pips { display: flex; gap: 9px; }
+.arcade-pip {
+  width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff6e0, #ffd27c 34%, #e39433 78%);
+  box-shadow: 0 0 0 1px var(--outline), 0 0 0 3px #43464d, 0 0 0 4px var(--outline), 0 0 14px 2px #ffbb5580;
+}
+.arcade-pip[data-spent] { background: radial-gradient(circle at 38% 32%, #4a4d53, #1d1f23 72%); box-shadow: 0 0 0 1px var(--outline), 0 0 0 3px #43464d, 0 0 0 4px var(--outline); }
+/* The countdown fills the ledge's right side, two lines when one would run under the key. Trimmed to its capitals, as
+   the key's word is, so it centres on the ledge beside it. */
+.arcade-reset {
+  color: #f6e7d6; font: 700 15px/1.15 var(--font-heading); letter-spacing: .08em; text-transform: uppercase; text-align: right;
+  text-wrap: balance; text-shadow: 0 2px 0 var(--outline); text-box: trim-both cap alphabetic;
+}
+
+/* What the rock held, named under the prize where it stands in the clear to the machine's right (arcade-stage.ts
+   revealView), in the title type, glowing in its kind's hue: gold for credits (the amount and the coin mark), cyan for a
+   keepsake, rose for the Jackpot. It springs in as the prize arrives. Its offset is in screen heights, as the view's is. */
+.arcade-prize {
+  --arcade-glow: #6fe6ff8c;
+  position: absolute; top: 65%; left: calc(50% + var(--screen-h) * .245); translate: -50% 0; display: grid; justify-items: center; gap: 2px; width: 760px;
+  pointer-events: none; animation: arcade-reveal 640ms backwards cubic-bezier(.2, 1.6, .4, 1);
+}
+.arcade-prize[data-kind="credits"] { --arcade-glow: #ffc4528c; }
+.arcade-prize[data-kind="jackpot"] { --arcade-glow: #ff7ad0a6; }
+.arcade-prize-name {
+  pointer-events: auto; color: var(--title-text); text-align: center; text-wrap: balance; text-transform: uppercase;
+  font: 700 var(--type-hero-level)/1.05 var(--font-heading); letter-spacing: var(--name-tracking);
+  -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; text-shadow: 0 3px 0 var(--outline), 0 0 26px var(--arcade-glow), 0 0 60px var(--arcade-glow);
+}
+.arcade-prize[data-kind="credits"] .arcade-prize-name { color: var(--gold-text); }
+.arcade-prize .value-token { gap: .16em; color: inherit; font: inherit; letter-spacing: inherit; }
+.arcade-prize .value-mark svg { width: .82em; height: .82em; filter: drop-shadow(0 3px 0 var(--outline)); }
+/* A lever pulled while the prize is still named: the name fades off as the prize goes back (arcade.ts SPIN.leave). */
+.arcade-prize[data-leaving] { animation: arcade-leave 180ms forwards ease-in; }
+.arcade-prize[data-leaving] .arcade-prize-name { pointer-events: none; }
+
+@keyframes arcade-reveal { from { opacity: 0; scale: .35; } 60% { opacity: 1; } to { scale: 1; } }
+@keyframes arcade-leave { to { opacity: 0; scale: .8; } }

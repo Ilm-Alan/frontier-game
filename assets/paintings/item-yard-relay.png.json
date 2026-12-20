@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-yard-relay.png",
+  "sha256": "c3e0a918157ab3c5bc551ea993b62facc7faf51b7e5d6f737d903150f00fc787",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-windbreak-smg.png",
+  "sha256": "4a2ef2b75ec90411894244ddfc24b47696fd9d5e7f19a9fb8f53df3684814e7f",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      255,
+      862
+    ]
+  }
+}

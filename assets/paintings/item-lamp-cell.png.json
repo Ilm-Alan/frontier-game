@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lamp-cell.png",
+  "sha256": "70d0ca532da628b3d1e179c9a3aa9f76705edb8a3fa3b082685d7892e43981a9",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

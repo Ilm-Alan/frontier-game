@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-shielded-reactor.png",
+  "sha256": "912fd894da9dfc7d9f02567e4e01e28b598c110f0ef438c0dddf0bb1d9874d5a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

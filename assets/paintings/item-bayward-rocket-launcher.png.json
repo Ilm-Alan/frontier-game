@@ -1,0 +1,14 @@
+{
+  "file": "paintings/item-bayward-rocket-launcher.png",
+  "sha256": "7d74fbb3836350b31134e98e0d300d85b3d20122c5e08d42df176631ef61b750",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex",
+  "showpiece": {
+    "extent": [
+      30,
+      990
+    ],
+    "scene": true
+  }
+}

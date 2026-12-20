@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-shields.png",
+  "sha256": "32522c21d21a8674816c0f84239b0b0271c30d10f7203bab1bab1fcfc49c5edb",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

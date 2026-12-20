@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cavits-seal.png",
+  "sha256": "08457705f04bdaaedcbf5614d1e0e869303868e9be0d20734cf6ceaa10ddf28d",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

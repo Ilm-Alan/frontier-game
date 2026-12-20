@@ -1,0 +1,12 @@
+{
+  "file": "audio/magpie_windup.flac",
+  "sha256": "f35081366a97a776bba2f68e86960e9d209dd659ab852e26f69b3846786a101c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

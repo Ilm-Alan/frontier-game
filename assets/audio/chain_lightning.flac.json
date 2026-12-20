@@ -1,0 +1,12 @@
+{
+  "file": "audio/chain_lightning.flac",
+  "sha256": "6f0d140d3d432e53e61cf6c6b6bebbd08946df32076bd6a42f5cf50f75d8a699",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

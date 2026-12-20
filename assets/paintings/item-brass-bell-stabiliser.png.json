@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-brass-bell-stabiliser.png",
+  "sha256": "50d9f3e1bb94cb67ae4f6a874a3e0296c03afd554c724c96730c8f33d0313f92",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

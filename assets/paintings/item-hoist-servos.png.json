@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hoist-servos.png",
+  "sha256": "ce6a326bc06ee087a30010c06550ff55d850261cd44735311796bdd5748403d2",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

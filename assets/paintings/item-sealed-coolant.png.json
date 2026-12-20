@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-sealed-coolant.png",
+  "sha256": "04a582c03bbcd55f030b88da31d0fc7151120c64cd246031c044588bf3695674",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

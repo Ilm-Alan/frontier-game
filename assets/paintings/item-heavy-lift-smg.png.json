@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-heavy-lift-smg.png",
+  "sha256": "0defbad3c74944e221e506296d4904234d9d77a6ced9153d121e2296b094f209",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      100,
+      907
+    ]
+  }
+}

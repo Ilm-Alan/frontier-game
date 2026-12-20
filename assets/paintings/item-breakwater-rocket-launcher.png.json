@@ -1,0 +1,14 @@
+{
+  "file": "paintings/item-breakwater-rocket-launcher.png",
+  "sha256": "8410254e00e62c4b2e6a0a00bdaa16797cafd05d14217e3bf92b96a375b791a0",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex",
+  "showpiece": {
+    "extent": [
+      58,
+      889
+    ],
+    "scene": true
+  }
+}

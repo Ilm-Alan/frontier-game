@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-watchkeeper.png",
+  "sha256": "7b4912660f8833699ab24cf7432c7dc7276ff422ff2965ba483e03a13b2ba77c",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

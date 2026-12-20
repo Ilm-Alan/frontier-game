@@ -1,0 +1,12 @@
+{
+  "file": "audio/raking_fire.flac",
+  "sha256": "673ec38075cb89401e7b032eed87439249ea65a244244d717c9d4f4c43ed4477",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

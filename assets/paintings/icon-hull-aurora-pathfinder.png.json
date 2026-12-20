@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-aurora-pathfinder.png",
+  "sha256": "c57fec2fdf0fa36700a9d3ffa4575f351cc5603ff873ac84c101db6a09e0b2c4",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

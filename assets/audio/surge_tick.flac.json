@@ -1,0 +1,12 @@
+{
+  "file": "audio/surge_tick.flac",
+  "sha256": "1e5030e9b898200628d28f49168a00fe93647792bbe4bf7b8ba88a544eb77bbe",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

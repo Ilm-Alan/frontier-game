@@ -1,0 +1,12 @@
+{
+  "file": "audio/trickle.flac",
+  "sha256": "536e8c3c2fb7ffeaea200d2c4268734aa10dc1147cfb62d5282a8230db474e2b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

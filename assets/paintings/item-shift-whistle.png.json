@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-shift-whistle.png",
+  "sha256": "d36ee75a4711a473dd1977ab746dc376abea9bce1fa55a6040bdbc5d607b7d32",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

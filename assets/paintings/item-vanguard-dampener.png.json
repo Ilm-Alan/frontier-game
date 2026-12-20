@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-dampener.png",
+  "sha256": "30aba03a6d2602c55dd71791d726d66f3e68c0a6026ae31c01a05d1ee2041252",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

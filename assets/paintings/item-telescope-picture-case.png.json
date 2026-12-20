@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-telescope-picture-case.png",
+  "sha256": "706675932de9dfb6c841dc84d4a5ffe8b9032378dcdf544e47ffd0c63e4247fb",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

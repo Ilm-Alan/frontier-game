@@ -1,0 +1,12 @@
+{
+  "file": "audio/impact_machine.flac",
+  "sha256": "05caced2d98e3dd8239905199951c260a6c8a0374e9a4e3b70c553a925c88505",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

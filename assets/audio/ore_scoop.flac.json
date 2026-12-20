@@ -1,0 +1,12 @@
+{
+  "file": "audio/ore_scoop.flac",
+  "sha256": "11fe265d0fb6af7f64ea728026e27cf3500b0e1be9d2c3ac797978c29bc5e336",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-emp.png",
+  "sha256": "7c0fe3f8b3d2bcd5099e0c96b1a4a35ba0214298992752f928a1041d13a5927b",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

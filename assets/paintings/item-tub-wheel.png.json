@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tub-wheel.png",
+  "sha256": "338de944cddfc33f66f2bf784bf5d62c401a6c7fbf14fc5d027c4635c7b358df",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

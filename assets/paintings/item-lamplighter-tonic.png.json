@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lamplighter-tonic.png",
+  "sha256": "e50861f853944fadef0d146ea66def10b3858e38fe72106f779ef232c1b7058c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

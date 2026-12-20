@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-seedling-tray.png",
+  "sha256": "3253e923cb6b41316aeef487f324c4a67ff90df7131d5dcfb0ecf83a5c023fb4",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

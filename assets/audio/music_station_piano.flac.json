@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_station_piano.flac",
+  "sha256": "b034f506041ca120c10247ce02758f42d4ab5077beb9572976740e7a037f3cb4",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

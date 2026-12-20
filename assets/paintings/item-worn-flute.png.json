@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-worn-flute.png",
+  "sha256": "c68508ddeedf3de8e32b07252149ce82da82626325d052d19c3542c496d176a5",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

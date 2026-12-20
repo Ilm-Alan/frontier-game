@@ -1,0 +1,285 @@
+/* Flight instruments and star-map chrome share the ground HUD noir tokens. */
+.space-hud, .sh-markers, .space-map, .flight-tuning {
+  font: 400 var(--type-body)/1.4 var(--font);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.space-hud { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.space-hud[hidden] { display: none; }
+.space-hud [hidden], .sh-markers[hidden], .sh-markers [hidden] { display: none !important; }
+
+/* The bump flash: a warm rim when the hull scrapes something. */
+.sh-flash {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease-out;
+  box-shadow: inset 0 0 0 2px var(--hostile);
+}
+
+/* The attitude is the heading ruler's central hub, not a second instrument suspended beneath it. */
+.sh-heading {
+  --heading-axis: 44px; --attitude-size: 40px;
+  position: relative; height: calc(var(--heading-axis) + var(--attitude-size) / 2); text-align: center;
+}
+.sh-tape {
+  display: block; width: 100%; height: 48px;
+  mask-image: linear-gradient(90deg, transparent, var(--black) 18%, var(--black) 82%, transparent);
+}
+.sh-vertical { position: absolute; top: 3px; left: 50%; translate: -50% 0; font: 600 var(--type-body)/1 var(--font); letter-spacing: var(--track-caps); color: var(--text); text-shadow: var(--ink-shadow); }
+
+/* The orbital-plane hemispheres follow the held pitch and roll. The ball is a moon: the half above the plane sunlit in
+   the marks' crater grey, the half below their planets' night side, so the terminator is the horizon and pitch reads
+   as its phase (half in level flight, full climbing, a crescent diving). Nothing is drawn on or beside it: near level
+   the terminator bows above or below the ball's middle, and the ruler's own line marks level. It was a navball
+   before, Earth blue over Mars rust: the dimmed rust still read red, too near hostile and braking. Gold nose wings
+   about a dot were cut too, gold being quest's, and white level ticks beside the rim. Strokes are in the dial's units
+   (40 px across 80). */
+.sh-attitude { position: absolute; top: var(--heading-axis); left: 50%; width: var(--attitude-size); height: var(--attitude-size); translate: -50% -50%; }
+.sh-attitude svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sh-attitude-lower { fill: var(--mark-world-night); }
+.sh-attitude-upper { fill: var(--mark-crater); }
+.sh-attitude-rim, .sh-attitude-rim-ink { fill: none; }
+.sh-attitude-rim { stroke: var(--text); stroke-width: 2.4; }
+.sh-attitude-rim-ink { stroke: var(--black); stroke-width: 4.8; }
+/* Bright enough to hold the night-side disc's edge over black space in a dive. */
+.sh-attitude-rim { opacity: .4; }
+.sh-attitude-rim-ink { opacity: .65; }
+
+/* The flight block, bottom centre: the speed over the throttle bar. It floats with
+   no plate, so it has no vertical padding: the slot's gap alone sets it apart from the prompt above and the bar below. */
+.sh-flight {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 12px;
+  text-align: center;
+}
+/* The number stands centred on the screen at every speed, the unit after it; a digit more grows the number half a digit
+   each way and steps the unit out with it. */
+.sh-speed { align-self: stretch; display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 8px; align-items: baseline; }
+.sh-speed-value { grid-column: 2; font: 700 18px/1 var(--font); letter-spacing: .02em; }
+.sh-speed-unit { grid-column: 3; justify-self: start; font: 700 var(--type-label)/1 var(--font); letter-spacing: var(--track-caps); color: var(--muted); text-transform: uppercase; }
+/* The throttle ladder (hud.ts GAUGE), in the engines' colours, hard-edged with no glow: amber cells lit to the speed
+   under the white lever at the setting, dark amber cells the throttle asks for, red cells over the setting (after a
+   collision cuts it). A cell flashes once as it changes and fades back: white-hot as the speed lights it, red as the speed drops
+   below it. A Warp ride turns the cells cobalt in place, each flashing pale as it turns, under the lever at the ride's
+   progress with the cells behind it dimmer, and a soft pale band runs along them. */
+/* Three ability tiles wide, as the bar's own tiles size on any screen, and edged in steel like them so the empty ladder
+   reads over black space; the margin is the edge's own room, so it never touches the digits or the tiles. The
+   cells part by 2 px: a 1 px gap drawn at a fractional interface scale fell on whole device pixels unevenly, some gaps
+   showing and some lost. */
+.sh-gauge-track {
+  position: relative; display: flex; gap: 2px; width: calc(3 * var(--hud-tile) + 2 * var(--hud-tile-gap)); max-width: 100%; height: 7px; margin-block: 2px;
+  background: var(--well); box-shadow: var(--hud-icon-edge);
+}
+.sh-gauge-cell { position: relative; flex: 1; background: #2a2d33; }
+.sh-gauge-cell[data-cell="on"] { background: var(--fill-engine); }
+.sh-gauge-cell[data-cell="want"] { background: linear-gradient(#000000b3, #000000b3), var(--fill-engine); }
+.sh-gauge-cell[data-cell="over"] { background: var(--fill-hostile); }
+.sh-gauge-cell[data-cell="warp"] { background: var(--fill-warp); }
+.sh-gauge-cell[data-cell="passed"] { background: linear-gradient(#00000059, #00000059), var(--fill-warp); }
+.sh-gauge-cell[data-flash]::after { content: ""; position: absolute; inset: 0; animation: sh-cell-flash var(--flash) ease-out forwards; }
+.sh-gauge-cell[data-flash="hot"]::after { background: var(--engine-hot); }
+.sh-gauge-cell[data-flash="warp"]::after { background: var(--warp-hot); }
+.sh-gauge-cell[data-flash="red"]::after { background: var(--fill-hostile); animation: sh-cell-fade var(--fade) linear forwards; }
+@keyframes sh-cell-flash { from { opacity: 1; } to { opacity: 0; } }
+/* A loss holds its colour a beat before it fades, so a knock reads. */
+@keyframes sh-cell-fade { 0%, 35% { opacity: 1; } to { opacity: 0; } }
+/* The ride's band, three of the twenty cells wide, entering off the left end and leaving off the right as --at runs 0 to 1. */
+.sh-gauge-shimmer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --band: 15%; }
+.sh-gauge-shimmer::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: var(--band);
+  left: calc(var(--at, 0) * (100% + var(--band)) - var(--band));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--warp-hot) 70%, transparent), transparent);
+}
+.sh-gauge-lever {
+  position: absolute; top: -3px; bottom: -3px; left: 0; width: 2px; margin-left: -1px;
+  background: var(--text); box-shadow: 0 0 0 1px var(--outline);
+}
+
+/* Space guidance shares the world-marker level, below flight controls and windows. */
+.sh-markers { position: fixed; inset: 0; z-index: var(--z-lift); pointer-events: none; overflow: hidden; zoom: var(--ui-scale, 1); }
+/* Speech over ships shares the markers' level and viewport coordinates. */
+.sh-speech { position: fixed; inset: 0; z-index: var(--z-lift); pointer-events: none; overflow: hidden; }
+.sh-marker { position: absolute; left: 0; top: 0; width: 0; height: 0; --tone: var(--muted); }
+.sh-marker.navigation { --tone: color-mix(in srgb, var(--cyan) 65%, var(--text)); }
+.sh-marker[data-kind="WAYPOINT"] { --tone: var(--text); }
+.sh-marker[data-kind="BODY"] { --tone: var(--cyan); }
+.sh-marker[data-kind="SHIP"] { --tone: var(--friendly); }
+.sh-marker.unknown { --tone: var(--muted); }
+/* Identity survives selection and offscreen guidance; the arrow only adds a bearing. */
+.sh-marker { --mark-body: var(--tone); }
+.sh-marker-glyph { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; }
+.sh-marker-glyph .emblem { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sh-marker-glyph .emblem-pointer { display: none; }
+.sh-marker.edge .sh-kind-mark { width: 14px; height: 14px; top: 3px; }
+.sh-marker.edge .emblem-pointer { display: block; inset: 6px auto auto 12px; width: 8px; height: 8px; transform: rotate(calc(var(--angle) - 90deg)); }
+.sh-marker-decoration { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); fill: none; stroke-width: 1.5; filter: drop-shadow(0 1px 1px var(--outline)); }
+.sh-selection-ring { display: none; }
+.sh-marker.selected .sh-selection-ring { display: block; stroke: var(--selection); }
+.sh-marker[data-warp="ready"] .sh-selection-ring { stroke: var(--friendly); }
+.sh-marker-quest { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; --mark-body: var(--ochre); }
+.sh-marker-quest .emblem { display: block; width: 100%; height: 100%; }
+.sh-marker[data-kind="GUIDE"] { --tone: var(--ochre); }
+.sh-marker[data-kind="HOSTILE"] { --tone: var(--neutral); }
+.sh-marker[data-disposition="hostile"] { --tone: var(--hostile); }
+.sh-marker[data-tapped] { --tone: var(--dim); }
+/* A physical object's symbol (a speck's, or its bearing at the edge) is grey stone and steel, whatever it is: its stance
+   reads from its name and bar as on the ground, and gold stays quest's alone. */
+.sh-marker:is([data-kind="HOSTILE"], [data-kind="SHIP"], [data-kind="RESOURCE"]) { --mark-body: var(--muted); }
+.sh-marker-name, .sh-marker-distance {
+  position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center;
+  color: var(--tone); text-shadow: var(--ink-shadow);
+}
+.sh-marker-name { top: -36px; font: 600 var(--type-label)/1 var(--font); letter-spacing: .08em; }
+.sh-marker-distance { top: 24px; font: 500 var(--type-label)/1 var(--font); }
+/* The same flat, ink-edged bar as ground nameplates, attached between name and locator. */
+.sh-marker-vital {
+  position: absolute; left: -48px; top: -21px; --plate-fill: var(--fill-friendly);
+}
+/* Off its object (a place, or a bearing at the screen's edge) the parts lie about the glyph; the plate holds nothing. */
+.sh-marker-plate, .sh-marker-head { display: contents; }
+/* A physical object on screen: a ground nameplate over its top (name, bar, distance), nothing on its body. The target's
+   grows as the ground's does, about its foot, so the plate never moves; its corners stand in the gap below. */
+.sh-marker[data-plate] .sh-marker-plate {
+  position: absolute; left: 0; bottom: var(--plate-bottom); display: flex; flex-direction: column; align-items: center;
+  transform: translateX(-50%); transform-origin: 50% 100%;
+}
+.sh-marker[data-plate].selected .sh-marker-plate { transform: translateX(-50%) scale(1.15); }
+.sh-marker[data-plate] .sh-marker-head { display: flex; align-items: center; gap: 4px; }
+.sh-marker[data-plate] :is(.sh-marker-name, .sh-marker-distance, .sh-marker-vital, .sh-marker-quest) { position: static; transform: none; }
+/* Under the bar, as every marker reads its distance last. */
+.sh-marker[data-plate] .sh-marker-distance { margin-top: 3px; }
+.sh-marker[data-plate] .sh-marker-name { letter-spacing: normal; }
+/* The bar's fill fills the bar, not the plate; its offsets about a glyph do not apply in the stack. */
+.sh-marker[data-plate] .sh-marker-vital { position: relative; inset: auto; margin-top: 3px; }
+/* A speck's symbol sits on it, small; its corners, when targeted, are the frame's. */
+.sh-marker[data-plate] .sh-marker-glyph { width: 16px; height: 16px; left: -8px; top: -8px; }
+.sh-marker[data-plate] .sh-selection-ring { display: none; }
+.sh-marker[data-kind="HOSTILE"] .sh-marker-vital { --plate-fill: var(--fill-neutral); }
+.sh-marker[data-disposition="hostile"] .sh-marker-vital { --plate-fill: var(--fill-hostile); }
+.sh-marker[data-tapped] .sh-marker-vital { --plate-fill: var(--fill-dim); }
+.sh-marker-vital[data-kind="health"] { --plate-fill: var(--fill-resource); }
+.sh-marker.edge .sh-marker-glyph { width: 20px; height: 20px; left: -10px; top: -10px; }
+/* The target off the screen: its plate slid to the edge, centred back along its bearing (--plate-x, --plate-y), and
+   one of its corners at the edge pointing out, coloured as the frame's corners are. */
+.sh-marker[data-edge-plate] .sh-marker-plate,
+.sh-marker[data-edge-plate].selected .sh-marker-plate {
+  top: 0; bottom: auto; transform: translate(calc(-50% + var(--plate-x)), calc(-50% + var(--plate-y)));
+}
+.sh-marker[data-edge-plate] :is(.sh-kind-mark, .emblem-pointer) { display: none; }
+.sh-edge-corner { display: none; stroke: var(--neutral); stroke-width: 2.4; stroke-linecap: square; transform: rotate(var(--angle)); }
+.sh-marker[data-edge-plate] .sh-edge-corner { display: block; }
+.sh-marker[data-edge-plate][data-disposition="hostile"] .sh-edge-corner { stroke: var(--hostile); }
+.sh-marker[data-edge-plate][data-tapped] .sh-edge-corner { stroke: var(--dim); }
+/* An enemy fighting you, off the screen: a stance-coloured arrow with its name and distance, no symbol. */
+.sh-marker.edge[data-fighting] { --mark-body: var(--tone); }
+.sh-marker.edge[data-fighting] .sh-kind-mark { display: none; }
+.sh-marker.edge[data-fighting] .emblem-pointer { inset: -1px; width: 22px; height: 22px; }
+.sh-marker.edge[data-fighting] .sh-marker-name { top: -28px; }
+.sh-marker.edge[data-fighting] .sh-marker-distance { top: 16px; }
+
+/* The one helm interaction above the flight block, like the ground's interact prompt (hud.css). */
+.sh-prompts { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sh-prompt {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 34px; padding: 4px 6px; pointer-events: auto;
+  font: 500 var(--type-body)/1 var(--font); color: var(--text); white-space: nowrap;
+}
+.sh-prompt kbd {
+  min-width: 24px; padding: 0 6px; text-align: center; font: 600 var(--type-label)/22px var(--font); text-transform: uppercase;
+}
+/* The flight HUD stays visible behind every information window, including the star map. */
+/* Target frame beside self; target brackets and the independent guns-arc cue stay in viewport coordinates. */
+.ground-hud.space-target .space-target-frame { width: 100%; }
+.space-target-bars { display: grid; gap: 4px; }
+:root .space-target-frame .meter.health .track { height: 24px; }
+:root .space-target-frame .meter.health .fill { background: var(--fill-resource); }
+:root .space-target-frame[data-tapped] .meter.health .fill { background: var(--fill-dim); }
+.space-target-world { zoom: 1; }
+.space-target-brackets { position: absolute; left: 0; top: 0; width: 0; height: 0; --tone: var(--neutral); }
+.space-target-brackets[data-disposition="hostile"] { --tone: var(--hostile); }
+/* Tapped by a pilot outside your party: greyed. */
+.space-target-brackets[data-tapped] { --tone: var(--dim); }
+.space-target-brackets svg {
+  position: absolute; left: calc(-1 * var(--size)); top: calc(-1 * var(--size)); width: calc(2 * var(--size)); height: calc(2 * var(--size)); overflow: visible;
+  fill: none; stroke: var(--tone); stroke-width: 2px;
+}
+.space-target-brackets path { vector-effect: non-scaling-stroke; }
+.space-arc-cue { position: absolute; left: 0; top: 0; width: 0; height: 0; --tone: var(--neutral); }
+.space-arc-cue[data-disposition="hostile"] { --tone: var(--hostile); }
+.space-arc-cue[data-tapped] { --tone: var(--dim); }
+.space-arc-cue::after {
+  content: ""; position: absolute; left: -10px; top: -6px; width: 12px; height: 12px;
+  border-top: 3px solid var(--tone); border-right: 3px solid var(--tone); transform: rotate(45deg); filter: drop-shadow(0 0 2px color-mix(in srgb, var(--panel-solid) 80%, transparent));
+}
+.space-tile { color: var(--text); }
+.space-map kbd {
+  display: inline-block; min-width: 18px; padding: 1px 5px; border-radius: var(--control-radius); text-align: center;
+  font: 600 var(--type-small)/1.4 var(--font); color: var(--text); background: var(--panel); border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+/* The star map is the map window (style.css .map-window); its scene layer lifts over the HUD while it is open. */
+#scene-layer:has(.space-map:not([hidden])) { z-index: var(--z-panel); }
+/* The chart's dark well, lit warm from the sun's edge (starmap.ts places it), under a faint fixed starfield. */
+.sm-chart { background: radial-gradient(circle at var(--sm-sun-x, 50%) var(--sm-sun-y, 50%), #ffe2ad1f, #f1b35b0a 45%, transparent 80%), var(--chart-well); }
+.sm-stars circle { fill: var(--white); }
+.sm-stars .warm { fill: #ffe2ad; }
+.sm-stars .cool { fill: #bcd4ff; }
+.sm-hidden { display: none; }
+/* Shared planetary artwork sits behind navigation; this disc carries only its rim: lit on hover, gold as the course. */
+.sm-disc { fill: transparent; stroke: none; }
+.sm-disc.lit { stroke: var(--text); stroke-width: 1.5; }
+.sm-disc.selected { stroke: var(--ochre); stroke-width: 3; }
+.sm-world-art { pointer-events: none; }
+.sm-route-line { fill: none; stroke: var(--ochre); stroke-width: calc(2.5px * var(--sm-dot, 1)); stroke-dasharray: calc(8px * var(--sm-dot, 1)) calc(5px * var(--sm-dot, 1)); }
+/* Silhouettes describe physical places; callout dots retain crowded places' true anchors. Of a crowded course only that
+   dot is gold, so the eye lands where to fly rather than on the callout or its leader. A quest's place carries its badge
+   alone: gold marks only the course the captain chose. */
+.sm-stop { --mark-body: var(--muted); }
+.sm-stop-hit { fill: transparent; }
+.sm-stop-badge { fill: none; stroke: none; }
+.sm-stop.lit .sm-stop-badge, .sm-label.lit .sm-stop-badge { stroke: var(--text); stroke-width: 1.5; }
+.sm-stop.body > .sm-stop-badge { display: none; }
+/* --sm-dot (starmap.ts) undoes the chart's zoom, so dots and their lines keep one screen size and zooming parts them. A
+   crowded place's dot and leader read as one pin into its callout; hover lights dot, line and callout ring together. */
+.sm-anchor { fill: var(--muted); stroke: var(--outline); stroke-width: calc(1.5px * var(--sm-dot, 1)); r: calc(3px * var(--sm-dot, 1)); }
+.sm-stop.crowded > use { display: none; }
+/* A crowded place's group is its dot alone, so it takes the pointer only over that dot, never over a neighbour's. */
+.sm-stop.crowded > .sm-stop-hit { r: calc(5px * var(--sm-dot, 1)); }
+.sm-anchor.lit { fill: var(--text); r: calc(4.5px * var(--sm-dot, 1)); }
+.sm-anchor.selected { fill: var(--ochre); r: calc(5.5px * var(--sm-dot, 1)); }
+.sm-leader { fill: none; stroke: var(--muted); stroke-width: calc(1.5px * var(--sm-dot, 1)); stroke-linecap: round; }
+.sm-leader.lit { stroke: var(--text); stroke-width: calc(2.5px * var(--sm-dot, 1)); }
+.sm-label { pointer-events: auto; }
+.sm-label-hit { fill: transparent; }
+.sm-label.unknown { color: var(--muted); }
+.sm-course-ring { fill: none; stroke: var(--ochre); stroke-width: 3; }
+/* Other regions' worlds on the chart's edge read as the chart's own worlds do: the world's artwork alone, its rim lit
+   on hover, a gold ring as the course; an arrow outward at its bearing says it lies beyond the chart. */
+.sm-edge { cursor: pointer; }
+.sm-edge-hit { fill: transparent; }
+.sm-edge-disc { fill: transparent; stroke: none; }
+.sm-edge.lit .sm-edge-disc { stroke: var(--text); stroke-width: 1.5; }
+.sm-edge-arrow { fill: var(--muted); stroke: var(--outline); stroke-width: 1.5; stroke-linejoin: round; }
+.sm-edge.lit .sm-edge-arrow { fill: var(--text); }
+.sm-edge.selected .sm-edge-arrow { fill: var(--ochre); }
+.sm-edge-ring { fill: none; stroke: none; }
+.sm-edge-ring.selected { stroke: var(--ochre); stroke-width: 3; }
+.sm-course-edge, .sm-quest, .sm-stop-objective { --mark-body: var(--ochre); }
+/* You: the ground map's arrow in your own colour, its size (hud.css --map-you) held at every zoom (--sm-dot). */
+.sm-ship { --mark-body: var(--self); }
+.sm-you { transform: scale(calc(var(--map-you) * var(--map-px, 1) * var(--sm-dot, 1))); }
+
+/* The flight sandbox's tuning sliders. */
+.flight-tuning { display: grid; gap: 6px; padding: 10px 12px; }
+.flight-tuning h4 { margin: 0 0 4px; font: 600 var(--type-title)/1.2 var(--font-heading); letter-spacing: var(--track-caps); color: var(--text); }
+.ft-row { display: grid; grid-template-columns: 130px 1fr 74px; align-items: center; gap: 8px; font-size: var(--type-label); }
+.ft-row label { color: var(--muted); }
+.ft-row output { text-align: right; color: var(--text); }
+.ft-row.changed label { color: var(--ochre); }
+.flight-tuning input[type="range"] { width: 100%; }
+.flight-tuning button { justify-self: start; font-size: var(--type-button); padding: 6px 12px; }
+
+/* Headings and instrument numerals share the wide, tracked HUD display face. */
+:is(.sh-speed-value, .flight-tuning h4) {
+  font-family: var(--font-heading);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-explorer-plating.png",
+  "sha256": "8275bd5f4cca5503575f0a713c9d095fc1f0269307361402b8991935564c81b4",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

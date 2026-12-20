@@ -1,0 +1,12 @@
+{
+  "file": "audio/auto_spatter.flac",
+  "sha256": "3e50c7bac2fa0b8db2ef7dab4d65328cca30003822ef40e1dc48d315bc1e686b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

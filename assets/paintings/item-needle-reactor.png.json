@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-needle-reactor.png",
+  "sha256": "0ab909d6bbe832ca3072d74337cc7be602cb74514e8465bf7cbdd0070a6f106a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,366 @@
+Frontier — credits and terms
+
+The MIT license in LICENSE covers the project's code and original game content, including any rights the contributors control in generated images and recordings. It does not replace third-party licenses or imply endorsement. No model weights are included. Asset JSON files identify the image providers and models where known. Audio was made with Stable Audio 3 Medium (Stability AI Community License, https://stability.ai/license).
+
+Space and map data
+
+This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+
+Credit: ESA/Gaia/DPAC. The derived faint star catalogue and sky field maps remain under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Data was filtered, transformed, combined and packed for real-time rendering as detailed below. Bright stars: ESA, The Hipparcos and Tycho Catalogues, 1997, ESA SP-1200, via CDS/VizieR. This work also used NASA's LAMBDA archive. The modified Dawn FC reflectance map of Ceres is by Stefan Schröder (DLR), https://doi.org/10.5281/zenodo.4251217, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). See below for resampling and encoding changes.
+
+data/ceres-dawn-fc-reflectance-5ppd.i16 — CC BY 4.0 (Schröder, DLR)
+https://doi.org/10.5281/zenodo.4251217
+Global map of the photometrically corrected reflectance of Ceres in the Dawn Framing Camera 2 filter F2 (555 nm): Stefan Schröder (DLR), 'Global color maps of dwarf planet (1) Ceres from Dawn Framing Camera images', Zenodo (2020), https://doi.org/10.5281/zenodo.4251217 , licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); described in Schröder et al., Icarus 288 (2017) 201-225, https://doi.org/10.1016/j.icarus.2017.01.026 . The reflectance is the observed reflectance divided by the Akimov model's for the global average Ceres over the shape model's topography, the median of the projected images, so it holds the ground's own brightness about a global mean of 1 and no baked lighting. From F2median_map.fit in Ceres_maps_FITS.zip (md5 1304ccb468afec9a4e88d05df26c5644): native 1800x900 32-bit floats, changed here by reordering its rows north to south and quantising without spatial resampling: value = round(reflectance * 5000), little-endian signed 16-bit; decode reflectance = value / 5000. 0 marks no measurement (where the sun or the camera stood more than 80 degrees off the ground, mostly poleward of 65 degrees). East longitude 0..360 from the first column, cell-centred 0.2-degree samples; measured range 0.02..5.016, Occator's Cerealia Facula the brightest.
+
+data/ceres-dawn-hamo-dtm-12ppd.i16 — public domain
+https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif
+NASA Dawn Framing Camera 2 HAMO stereo-photogrammetric digital terrain model of Ceres, Preusker et al. (2016), DLR; PDS data set DAWN-A-FC2-5-CERESHAMODTMSPG-V1.0, distributed by USGS Astrogeology with no access constraints and the request to cite its authors. Description: https://astrogeology.usgs.gov/search/map/ceres_dawn_fc2_hamo_global_dtm_137m . Abstract: https://www.hou.usra.edu/meetings/lpsc2016/pdf/1954.pdf . Source sha256 81da73151b4353c03d7ca18fa85972d1cb9c8530b3c5496df9ade7cb75af1915: native 21600x10800 signed 16-bit heights in metres above a 470 km sphere (planetary radius = value + 470000 m), not shaded imagery. Each sample here is the rounded mean of a 5x5 block of source samples, leaving out the source's one no-data row at the south pole; little-endian signed 16-bit, 4320x2160. East longitude 0..360 from the first column, north to south, cell-centred samples of 1/12 degree; range -27947..17042 m, most of it Ceres's flattening (an ellipsoid of 482.1 km equatorial and 445.9 km polar radius fits these samples best). No invented relief. build/textures/ceres.ts takes the ellipsoid out and derives unlit surface normals before quantising height.
+
+data/earth-band.ktx2 — public domain
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.A1.jpg
+Two layers of one grid. Layer 0, the fields: The land's painted fields from NASA Blue Marble Next Generation, July 2004 cloud-free monthly MODIS surface colour without shaded relief (NASA/Goddard Space Flight Center, Reto Stockli), public-domain U.S. Government imagery, 7200x1920 north-to-south equirectangular over (west,south,east,north) (-180, -6, 180, 90), area means of a Lanczos-resampled grid twice as fine. R: dryness, G: forest, B: ice, each from the colour's luminance, saturation and red over green, Gaussian-softened over 1500 m. A: water, from the colour's dark blue fields and NOAA ETOPO 2022 depth. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Layer 1, the terrain: 7200x1920 north-to-south equirectangular over (west,south,east,north) (-180, -6, 180, 90) (the fields' grid). R: NOAA NCEI ETOPO 2022 v1 ice-surface elevation and bathymetry (U.S. Government public-domain data), area means, as 0.5 + 0.5 sign(h) sqrt(min(|h|, 6000 m) / 6000 m). G: cloud density of NASA GIBS VIIRS SNPP corrected-reflectance true colour for 2025-08-12 (public-domain NASA data) over the Blue Marble colour, area means over 2500 m, Gaussian-softened over 4000 m, bicubic back to this resolution. BA: the clouds' band direction as 0.5 + 0.5 (cos 2a, sin 2a) times coherence, from the density's structure tensor over 60000 m. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Sources: https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.A1.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.B1.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.C1.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.D1.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.A2.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.B2.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.C2.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.D2.jpg ; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/ ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif ; https://www.ncei.noaa.gov/products/etopo-global-relief-model ; https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2025-08-12&BBOX=-6,-180.0,90,0.0&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&WIDTH=7200&HEIGHT=3840 ; https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2025-08-12&BBOX=-6,0.0,90,180.0&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&WIDTH=7200&HEIGHT=3840 ; https://earthdata.nasa.gov/gibs.
+
+data/earth-global-fields.ktx2 — public domain
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x10800.jpg
+The land's painted fields from NASA Blue Marble Next Generation, July 2004 cloud-free monthly MODIS surface colour without shaded relief (NASA/Goddard Space Flight Center, Reto Stockli), public-domain U.S. Government imagery, 2048x1024 north-to-south equirectangular over (west,south,east,north) (-180, -90, 180, 90), area means of a Lanczos-resampled grid twice as fine. R: dryness, G: forest, B: ice, each from the colour's luminance, saturation and red over green, Gaussian-softened over 1500 m. A: water, from the colour's dark blue fields and NOAA ETOPO 2022 depth. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Sources: https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x10800.jpg ; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/.
+
+data/earth-global-terrain.ktx2 — public domain
+https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif
+4096x2048 north-to-south equirectangular over (west,south,east,north) (-180, -90, 180, 90) (2 times the fields' grid, so the clouds' edges are finer). R: NOAA NCEI ETOPO 2022 v1 ice-surface elevation and bathymetry (U.S. Government public-domain data), area means, as 0.5 + 0.5 sign(h) sqrt(min(|h|, 6000 m) / 6000 m). G: cloud density of NASA GIBS VIIRS SNPP corrected-reflectance true colour for 2025-08-12 (public-domain NASA data) over the Blue Marble colour, area means over 2500 m, Gaussian-softened over 4000 m, bicubic back to this resolution. BA: the clouds' band direction as 0.5 + 0.5 (cos 2a, sin 2a) times coherence, from the density's structure tensor over 60000 m. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Sources: https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif ; https://www.ncei.noaa.gov/products/etopo-global-relief-model ; https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2025-08-12&BBOX=-90,-180.0,90,180.0&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&WIDTH=8192&HEIGHT=4096 ; https://earthdata.nasa.gov/gibs.
+
+data/earth-near.ktx2 — public domain
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.B1.jpg
+Two layers of one grid. Layer 0, the fields: The land's painted fields from NASA Blue Marble Next Generation, July 2004 cloud-free monthly MODIS surface colour without shaded relief (NASA/Goddard Space Flight Center, Reto Stockli), public-domain U.S. Government imagery, 2160x1440 north-to-south equirectangular over (west,south,east,north) (-4, 42, 14, 54), area means of a Lanczos-resampled grid twice as fine. R: dryness, G: forest, B: ice, each from the colour's luminance, saturation and red over green, Gaussian-softened over 1500 m. A: water, from the colour's dark blue fields and NOAA ETOPO 2022 depth. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Layer 1, the terrain: 2160x1440 north-to-south equirectangular over (west,south,east,north) (-4, 42, 14, 54) (the fields' grid). R: NOAA NCEI ETOPO 2022 v1 ice-surface elevation and bathymetry (U.S. Government public-domain data), area means, as 0.5 + 0.5 sign(h) sqrt(min(|h|, 6000 m) / 6000 m). G: cloud density of NASA GIBS VIIRS SNPP corrected-reflectance true colour for 2025-08-12 (public-domain NASA data) over the Blue Marble colour, area means over 2500 m, Gaussian-softened over 4000 m, bicubic back to this resolution. BA: the clouds' band direction as 0.5 + 0.5 (cos 2a, sin 2a) times coherence, from the density's structure tensor over 60000 m. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Sources: https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.B1.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.C1.jpg ; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/ ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E000_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60W015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E000_surface.tif ; https://www.ncei.noaa.gov/products/etopo-global-relief-model ; https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2025-08-12&BBOX=42,-4.0,54,14.0&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&WIDTH=4320&HEIGHT=2880 ; https://earthdata.nasa.gov/gibs.
+
+data/earth-night.ktx2 — public domain
+https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2016-01-01&BBOX=-90,-180,90,180&LAYERS=VIIRS_Black_Marble&WIDTH=8192&HEIGHT=4096
+NASA Black Marble 2016 VIIRS night lights (public domain) via NASA GIBS: the warm city light only, 2048x1024 north-to-south equirectangular, grey. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain. Sources: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2016-01-01&BBOX=-90,-180,90,180&LAYERS=VIIRS_Black_Marble&WIDTH=8192&HEIGHT=4096 ; https://science.nasa.gov/earth/earth-observatory/earth-at-night/. Existing Basis KTX2 SHA-256 bd3dd0b82998c2fe9e2f422c6a6471da1902b17d4879115ee0b6eadb72d01911 converted offline with basisu -export_dds BC7; exported BC7 blocks and every mip retained byte-for-byte (no recompression).
+
+data/earth-region.ktx2 — public domain
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.B1.jpg
+Two layers of one grid. Layer 0, the fields: The land's painted fields from NASA Blue Marble Next Generation, July 2004 cloud-free monthly MODIS surface colour without shaded relief (NASA/Goddard Space Flight Center, Reto Stockli), public-domain U.S. Government imagery, 2800x1440 north-to-south equirectangular over (west,south,east,north) (-30, 30, 40, 66), area means of a Lanczos-resampled grid twice as fine. R: dryness, G: forest, B: ice, each from the colour's luminance, saturation and red over green, Gaussian-softened over 1500 m. A: water, from the colour's dark blue fields and NOAA ETOPO 2022 depth. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Layer 1, the terrain: 2800x1440 north-to-south equirectangular over (west,south,east,north) (-30, 30, 40, 66) (the fields' grid). R: NOAA NCEI ETOPO 2022 v1 ice-surface elevation and bathymetry (U.S. Government public-domain data), area means, as 0.5 + 0.5 sign(h) sqrt(min(|h|, 6000 m) / 6000 m). G: cloud density of NASA GIBS VIIRS SNPP corrected-reflectance true colour for 2025-08-12 (public-domain NASA data) over the Blue Marble colour, area means over 2500 m, Gaussian-softened over 4000 m, bicubic back to this resolution. BA: the clouds' band direction as 0.5 + 0.5 (cos 2a, sin 2a) times coherence, from the density's structure tensor over 60000 m. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Sources: https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.B1.jpg ; https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.C1.jpg ; https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/ ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W030_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E000_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E030_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60W030_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60W015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E000_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E030_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75W030_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75W015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75E000_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75E015_surface.tif ; https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75E030_surface.tif ; https://www.ncei.noaa.gov/products/etopo-global-relief-model ; https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2025-08-12&BBOX=30,-30.0,66,40.0&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&WIDTH=5600&HEIGHT=2880 ; https://earthdata.nasa.gov/gibs.
+
+data/luna-lola-16ppd.i16 — public domain
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img
+NASA Lunar Reconnaissance Orbiter, Lunar Orbiter Laser Altimeter gridded shape of the Moon LDEM_16, product version 3.1 (altimetry through mission phase LRO_ES_52), PDS data set LRO-L-LOLA-4-GDR-V1.0, LOLA team, Goddard Space Flight Center (Smith et al., https://doi.org/10.1007/s11214-009-9512-y ). The archive's file byte for byte: 5760x2880 little-endian signed 16-bit samples, height in metres = sample x 0.5 above a 1737.4 km sphere, simple cylindrical, 16 samples a degree, east longitude 0..360 from the first column, north to south, cell-centred, mean Earth/polar axis. Laser ranges, not shaded imagery. Sources: https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.lbl.
+
+data/luna-wac-reflectance-16ppd.i16 — public domain
+https://data.lroc.im-ldi.com/lroc/view_rdr/WAC_EMP
+The Moon's own brightness with no baked lighting. Between 60 S and 60 N: NASA Lunar Reconnaissance Orbiter Camera, Wide Angle Camera empirically normalized 643 nm reflectance mosaic WAC_EMP_643NM, product version 1.2, PDS data set LRO-L-LROC-5-RDR-V1.0, LROC team, Arizona State University (Boyd et al. 2012, http://www.lpi.usra.edu/meetings/lpsc2012/pdf/2795.pdf ): the median of 137,400 images, each normalized to 30 degrees incidence, 0 emission and 30 phase over the GLD100 terrain model. Its eight 64-sample-a-degree cylindrical tiles (E300N0450 ... E300S3150), each cell here the mean of the 4x4 measured source samples. Beyond 60 degrees: the Lunar Orbiter Laser Altimeter's 1064 nm normal albedo LDAM_10_FLOAT (Lucey et al. 2014, https://doi.org/10.1002/2013JE004592 ; Lemelin et al. 2016), PDS data set LRO-L-LOLA-4-GDR-V1.0, each sample the median of the 20 km of ground east to west about it (its meridional orbit-track stripes are narrower), resampled bilinearly from 10 samples a degree, read in the camera's units by rank over the ground both measure between 40 and 60 degrees, and each row poleward of 52 degrees scaled so its highlands' median is the camera's highlands' between 52 and 60 (the laser's albedo climbs toward the poles, where the camera's standard geometry would not); the camera's gives way to it over the 8 degrees short of 60, and it fills the camera's few unmeasured cells. 5760x2880 little-endian signed 16-bit samples, reflectance = sample / 50000, simple cylindrical, 16 samples a degree, east longitude 0..360 from the first column, north to south, cell-centred. Sources: https://data.lroc.im-ldi.com/lroc/view_rdr/WAC_EMP ; https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/MDR/WAC_EMP/WAC_EMP_README.TXT ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/float_img/ldam_10_float.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/float_img/ldam_10_float.lbl.
+
+data/mars-mola-16ppd.i16 — public domain
+https://pds-geosciences.wustl.edu/mgs/urn-nasa-pds-mgs_mola_topography_derived/meg016/megt90n000eb.img
+NASA/GSFC Mars Global Surveyor MOLA MEGDR topography, product MEGT90N000EB, version 2.0 (2003). Native 5760x2880 elevation above the GMM3 areoid in metres, not shaded imagery. Converted from big-endian to little-endian signed 16-bit integers and rotated by 2880 columns from 0..360 to -180..180 east longitude. North to south, cell-centred 0.0625-degree samples; range -8177..21171 m. No resampling or invented relief. Label: https://pds-geosciences.wustl.edu/mgs/urn-nasa-pds-mgs_mola_topography_derived/meg016/megt90n000eb.lbl . Description: https://pds-geosciences.wustl.edu/missions/mgs/megdr.html . build/textures/mars.ts derives unlit surface normals before quantising height.
+
+data/mars-tes-albedo-8ppd.u8 — public domain
+https://planetarymaps.usgs.gov/mosaic/Mars_MGS_TES_Albedo_mosaic_global_7410m.tif
+Mars Global Surveyor Thermal Emission Spectrometer global bolometric Lambert albedo, Christensen et al. (2001), Arizona State University; distributed by USGS Astrogeology with public-domain access and the request to cite its authors. DOI: https://doi.org/10.1029/2000JE001370 . Instrument-team description: https://www.mars.asu.edu/data/tes_albedo/ . Native 2880x1440 float GeoTIFF quantised without spatial resampling: byte = round(clamp((albedo - 0.06) / 0.26, 0, 1) * 255). Decode albedo = 0.06 + byte * 0.26 / 255. East longitude -180..180, north to south, cell-centred 0.125-degree samples. All original samples finite, range 0.06..0.32. Contains no baked lighting.
+
+data/paint-tiles-a.ktx2 — own work
+
+The paint's tiles, array A (colour, sRGB, and cavity): 14 layers of 1024², every mip level painted at its own footprint by src/engine/paint.ts from src/shared/recipes.ts, BC7 without supercompression. Reproduce with bun run build --tiles.
+
+data/paint-tiles-b.ktx2 — own work
+
+The paint's tiles, array B (bend, roughness and metalness): 14 layers of 1024², every mip level painted at its own footprint by src/engine/paint.ts from src/shared/recipes.ts, BC7 without supercompression. Reproduce with bun run build --tiles.
+
+data/sky-fields.ktx2 — CC BY-SA 3.0 IGO (Gaia); public domain (NASA LAMBDA)
+https://www.cosmos.esa.int/web/gaia/dr3
+The measured sky's fields: a 1024-texel cube in galactic axes (x the Galaxy's centre, y longitude 90, z its north pole), faces in WebGPU's order, area means of 2 x 2 samples. R: log10 of the summed Gaia DR3 G-band flux of every source with G >= 13 per HEALPix level-9 pixel (ESA/Gaia/DPAC; archive query: SELECT GAIA_HEALPIX_INDEX(9, source_id) AS hpx, SUM(phot_g_mean_flux) AS g, SUM(phot_bp_mean_flux) AS bp, SUM(phot_rp_mean_flux) AS rp FROM gaiadr3.gaia_source WHERE phot_g_mean_mag >= 13 GROUP BY hpx), over its 99.99th percentile, from -3.8 to 0.3. G: that light's BP-RP (the BP and RP flux sums' ratio with DR3's zero points) from 0.0 to 3.0 mag. B: log10 E(B-V) of Schlegel, Finkbeiner & Davis 1998 (IRAS/COBE DIRBE) from -2.5 to 1.5. A: log10 of Finkbeiner 2003's H-alpha (rayleighs, 6' FWHM) from -0.5 to 3.2. Raw BC7 KTX2, linear (vkFormat 145), six layers, no supercompression, full mip chains; encoded offline as BC7 DDS by basisu 2.50. Sources: https://www.cosmos.esa.int/web/gaia/dr3 ; https://gea.esac.esa.int/tap-server/tap/async ; https://lambda.gsfc.nasa.gov/data/foregrounds/SFD/lambda_sfd_ebv.fits ; https://lambda.gsfc.nasa.gov/data/foregrounds/halpha/lambda_halpha_fwhm06_0512.fits.
+
+data/sky-stars-faint.bin — CC BY-SA 3.0 IGO (Gaia)
+https://www.cosmos.esa.int/web/gaia/dr3
+The 856161 Gaia DR3 stars with V from 8.5 to 11.0 (ESA/Gaia/DPAC; archive query: SELECT ra, dec, phot_g_mean_mag AS g, bp_rp FROM gaiadr3.gaia_source WHERE phot_g_mean_mag BETWEEN 8.0 AND 11.5): V from G and BP-RP by Gaia DR3's colour relation, B-V as 0.78 of BP-RP (0.8 BP-RP where unmeasured), galactic directions from ICRS (the Hipparcos catalogue's matrix), each binned in its cell of a cube of 256 cells a face side in galactic axes (src/shared/sky-data.ts FAINT_STARS): a u32 header (stars, cells, 0, 0), a u8 count for every cell in face, row, column order padded to 4 bytes, then the stars sorted by cell, each two u32: its place in the cell (u across, v down, 16 bits each, in 65536ths) and V and B-V as f16. Sources: https://www.cosmos.esa.int/web/gaia/dr3 ; https://gea.esac.esa.int/tap-server/tap/async.
+
+data/sky-stars.bin — ESA Hipparcos catalogue (free use with acknowledgement)
+https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239
+The Hipparcos Main Catalogue's 61701 stars with V <= 8.5 (ESA 1997, via CDS VizieR I/239): galactic unit directions from ICRS (the catalogue's own matrix), V and B-V (0.6 where unmeasured) as packed f16, binned on a cube of 128 cells a face side in galactic axes (src/shared/sky-data.ts STARS), each cell's stars stored in it: every star within its reach (0.004 rad faint, 0.014 rad bright) of the cell. Sources: https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239 ; https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP&-out=RAICRS&-out=DEICRS&-out=Vmag&-out=B-V&-out.max=200000&Vmag=%3C9.5.
+
+data/tycho-lola-512ppd.i16 — public domain
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_45s_00s_270_360.img
+NASA Lunar Reconnaissance Orbiter, Lunar Orbiter Laser Altimeter gridded shape of the Moon LDEM_512, product version 3.0, PDS data set LRO-L-LOLA-4-GDR-V1.0, LOLA team, Goddard Space Flight Center (Smith et al., https://doi.org/10.1007/s11214-009-9512-y ): Tycho crater and the ground round it, the archive's own samples without resampling, cut from the two tiles that meet at 45 S. 2944x2112 little-endian signed 16-bit samples, height in metres = sample x 0.5 above a 1737.4 km sphere, simple cylindrical, 512 samples a degree, north to south from 41.25 S to 45.375 S and west to east from 345.75 E to 351.5 E, cell-centred. Laser ranges, not shaded imagery. Sources: https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_45s_00s_270_360.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_90s_45s_270_360.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_45s_00s_270_360.lbl.
+
+data/venus-magellan-topography-8192.i16 — public domain
+https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif
+NASA Magellan GTDR-SINUS.3;2 version 2 (1997), Peter Ford, Gordon Pettengill, Fang Liu and Joan Quigley (MIT), Magellan Team; distributed by USGS Astrogeology. Product and attribution: https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m . This is separate measured radar altimetry, not SAR intensity or a shaded photoproduct. Native 8192x4096 signed 16-bit metre elevations above the 6,051,000 m Venus reference sphere, converted to little-endian; range -2951..11687 m. USGS Simple Cylindrical / Equirectangular, planetocentric latitude, east-positive longitude -180..180, north to south, cell-centred 360/8192-degree spacing. Original GeoTIFF affine: [4641.0589,0,-19009777.2544,0,-4641.0589,9504888.6272]; bounds round to +/-180.00000102 degrees. No spatial resampling of measured cells. Original nodata -32768 covers 8.288097381591797 percent of cells. Only missing cells are filled by GDAL four-direction inverse-distance interpolation, maximum search distance 1024 pixels, three smoothing iterations, with 1024-column periodic longitude halos. Measured latitude coverage occupies rows 87..4009 inclusive. Unmeasured polar rows linearly fade the nearest filled boundary row toward its longitude mean at each pole, adding no terrain detail. Interpolated swaths and caps are rendering estimates, not new observations; all measured cells remain unchanged. Rounded to metre precision after filling. build/textures/venus.ts derives normals before packed-height quantization, using fourfold vertical exaggeration, height=metres*4/6051000 radii; alpha=0.5+height/0.02. No radar-derived elevation or baked optical illumination.
+
+Unicode case folding data (© 2025 Unicode, Inc.)
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+sql.js — https://github.com/sql-js/sql.js
+
+MIT license
+===========
+
+Copyright (c) 2017 sql.js authors (see AUTHORS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+# Some portions of the Makefile taken from:
+Copyright 2017 Ryusei Yamaguchi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Oxanium
+
+Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Sofia Sans
+
+Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

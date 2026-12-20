@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-weld-tip.png",
+  "sha256": "b20017ae67fe5df1c11c6497386083d8018f0741a002eb3d854f127fe04d6a9d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

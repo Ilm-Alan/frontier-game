@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nomad-rider-stabiliser.png",
+  "sha256": "95d8480ed684d5df6bc0b30a37513f5a2b2975b92615ebd3b6ef32aaddfc8cae",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

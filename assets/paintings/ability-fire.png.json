@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-fire.png",
+  "sha256": "07fb5b7d000dc05eda9cd258e59b10417e3a86be3d36a6a4cb9ddcfccc548424",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

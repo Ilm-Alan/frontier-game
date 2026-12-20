@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-field-reactor.png",
+  "sha256": "2b329cd3d4117af95aa3839c62a8398e065f792b4ecb67bfe1a1a1fbcc73ea0b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

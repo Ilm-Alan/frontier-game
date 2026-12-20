@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-charged-shot.png",
+  "sha256": "d989873ea91a8e863428cee10e02ddd5d653e65239d3fe7cca253ffec4b756d8",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

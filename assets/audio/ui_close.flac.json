@@ -1,0 +1,12 @@
+{
+  "file": "audio/ui_close.flac",
+  "sha256": "a84523f1a17cbfd1cfe32c2a5e8a193c875c6e5914a5f302eee562bc91c51be5",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

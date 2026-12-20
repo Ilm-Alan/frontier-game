@@ -1,0 +1,12 @@
+{
+  "file": "audio/disoriented_loop.flac",
+  "sha256": "ebb103f2aae4bce0c7932d5bbddd83bb3185dd93c7e07cbfa5c9a4a50f72996c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

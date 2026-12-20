@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-matrix.png",
+  "sha256": "7b7bb0134c450d6a97f0b3203b02b84d879ba435844f7564731558dc01cf4c1e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

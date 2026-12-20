@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-plating.png",
+  "sha256": "03f177fcedf3ec859e4fa7a26b7c14ba694dafca8eb4fa5f1a115ad9ba60fa45",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

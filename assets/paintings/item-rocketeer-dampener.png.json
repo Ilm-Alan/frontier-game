@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rocketeer-dampener.png",
+  "sha256": "29a7017396509cea5a8ae40b7530a117a017afc76cc69f75e5fbb26352dfecf5",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

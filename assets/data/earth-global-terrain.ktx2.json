@@ -1,0 +1,10 @@
+{
+  "file": "data/earth-global-terrain.ktx2",
+  "sha256": "c73a8576cb1f5ef7f008d637efde2640fb5baf21e866039cbda2c1813c8e776d",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif"
+  },
+  "note": "4096x2048 north-to-south equirectangular over (west,south,east,north) (-180, -90, 180, 90) (2 times the fields' grid, so the clouds' edges are finer). R: NOAA NCEI ETOPO 2022 v1 ice-surface elevation and bathymetry (U.S. Government public-domain data), area means, as 0.5 + 0.5 sign(h) sqrt(min(|h|, 6000 m) / 6000 m). G: cloud density of NASA GIBS VIIRS SNPP corrected-reflectance true colour for 2025-08-12 (public-domain NASA data) over the Blue Marble colour, area means over 2500 m, Gaussian-softened over 4000 m, bicubic back to this resolution. BA: the clouds' band direction as 0.5 + 0.5 (cos 2a, sin 2a) times coherence, from the density's structure tensor over 60000 m. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain; encoded offline as BC7 DDS by basisu 2.50. Sources: https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif ; https://www.ncei.noaa.gov/products/etopo-global-relief-model ; https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2025-08-12&BBOX=-90,-180.0,90,180.0&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&WIDTH=8192&HEIGHT=4096 ; https://earthdata.nasa.gov/gibs."
+}

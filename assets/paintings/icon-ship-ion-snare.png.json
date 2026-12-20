@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-ion-snare.png",
+  "sha256": "2add3e32a2d985d97e02a372eea15cd181e1d4930c1e334169654b8355b8c028",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

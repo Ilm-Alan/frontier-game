@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-pad-tycho-landing-pad.png",
+  "sha256": "5daedf715bc9bf349c6a52a9acedde1583622b887dc543871a3ca2f1e48a023b",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

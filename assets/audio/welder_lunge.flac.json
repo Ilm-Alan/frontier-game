@@ -1,0 +1,12 @@
+{
+  "file": "audio/welder_lunge.flac",
+  "sha256": "e90a5ad4caf6ca6e991c89a3f07688795a0906f2f7ae1fd0ac2fba7d2be02bd0",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

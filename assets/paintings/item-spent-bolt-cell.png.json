@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-spent-bolt-cell.png",
+  "sha256": "4a61912707e0abee068f710e2c6e864b0a9920d7ebbe132b8325187da264934f",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "black-forest-labs/flux.2-klein-4b"
+}

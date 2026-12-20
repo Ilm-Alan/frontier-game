@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pump-valve.png",
+  "sha256": "a39ed282c1379349035d25934e23be23ed71a006569577b2b4cef0a3f01cfe8d",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

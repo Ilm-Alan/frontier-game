@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-watchmaker-escapement.png",
+  "sha256": "107141eaab288de8e6ff09f448cd5817fada0973159aec0eaaa63ee3626ffb9b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

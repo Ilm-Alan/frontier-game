@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-galvanize.png",
+  "sha256": "c9e20e2b5c370f00b3dd30fa0bd275638637521047c3e15eeb358e7efb0ffe7d",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

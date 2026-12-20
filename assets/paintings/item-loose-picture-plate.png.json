@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-loose-picture-plate.png",
+  "sha256": "b5853d9e57f3e30a5c98ca8c3f8ecb67ce724b0af445c6e5777399de7ed19817",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

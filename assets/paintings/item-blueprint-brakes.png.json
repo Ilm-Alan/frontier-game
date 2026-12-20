@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-brakes.png",
+  "sha256": "50f2560250926f041558250864120ec6a84e63f3352c02ec27564a045a679561",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-admiralty-pathfinder.png",
+  "sha256": "bae24490c8ff15292aded7d4ef205d1b1b64ed63597ff2a8bca2c84d723d2a40",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

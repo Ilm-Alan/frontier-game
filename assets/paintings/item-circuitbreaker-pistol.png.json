@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-circuitbreaker-pistol.png",
+  "sha256": "bb00767e038323653217bba0f865fa950384dd65508c40e7a810ea10671c7396",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      95,
+      815
+    ]
+  }
+}

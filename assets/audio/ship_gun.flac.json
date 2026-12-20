@@ -1,0 +1,12 @@
+{
+  "file": "audio/ship_gun.flac",
+  "sha256": "88cecee5cfcdcd44276d49b8aaba5b68d1754c446818e9e833b8a6317430ec5a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

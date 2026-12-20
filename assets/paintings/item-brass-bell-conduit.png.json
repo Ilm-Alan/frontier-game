@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-brass-bell-conduit.png",
+  "sha256": "29a258b7c377e8a9d0abca5f010e33611f45148aebcd26c8a508f5b420a492d3",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

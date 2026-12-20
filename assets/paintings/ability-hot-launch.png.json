@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-hot-launch.png",
+  "sha256": "196b6f4dffb0e27fdb1794a4d08bc45815eb0472bed8c6393162aa1e6295d10c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

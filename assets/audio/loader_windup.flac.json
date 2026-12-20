@@ -1,0 +1,12 @@
+{
+  "file": "audio/loader_windup.flac",
+  "sha256": "25ac3413ead9b3052f1236a840e776216579ef5874cf92bf0d642e08f96e547e",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

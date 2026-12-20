@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-warp.png",
+  "sha256": "1b44721755330c32c70873b7508798bc7e12b2e6ec17d8480fc42b60c690ba99",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

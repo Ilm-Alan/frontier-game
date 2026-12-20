@@ -1,0 +1,7 @@
+{
+  "file": "paintings/screen-frontier-helm-desk-c.png",
+  "sha256": "4ba1837dc3353a4a76ca4a23daf7e1f41b89bcd8f92e64f32ef31ed48cfd265a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

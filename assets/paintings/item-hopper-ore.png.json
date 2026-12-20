@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hopper-ore.png",
+  "sha256": "03d1d29b464152994684a3bb3ddcaa8846f2ff66177e2fe0c0dbfc4de3060a65",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

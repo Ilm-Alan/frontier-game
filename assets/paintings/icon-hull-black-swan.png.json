@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-black-swan.png",
+  "sha256": "6f0fb55b8bb72293ab4715122412322609f467b466d0ebe8cf7bbad4dff1f4a5",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

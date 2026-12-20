@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-kickstart-reactor.png",
+  "sha256": "48ceb93ad2984909c1048b5806f83803a64f818440be393bf1ddebddda10a908",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

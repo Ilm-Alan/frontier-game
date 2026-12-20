@@ -1,0 +1,12 @@
+{
+  "file": "audio/hoist_sweep.flac",
+  "sha256": "1dc21ffba031495e47f1ec09962d5fd0fab22c76fe93c72f356b1c670716f281",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

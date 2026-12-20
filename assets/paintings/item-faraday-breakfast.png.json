@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-faraday-breakfast.png",
+  "sha256": "a469a893c9724bc24043bee05c08f62a3d89b59fb203b2ee7d18413b80b18609",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

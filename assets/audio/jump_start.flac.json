@@ -1,0 +1,12 @@
+{
+  "file": "audio/jump_start.flac",
+  "sha256": "9e205083f2d592f567e4dd3b56556a4d1a0ed2f3a6da6758fcd076b6aaf455a7",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

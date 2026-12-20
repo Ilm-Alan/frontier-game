@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-warden-conduit.png",
+  "sha256": "c3be403a53930ed543f9fcc0824feaa86dc1195821c8798ef49d7449f3f94197",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

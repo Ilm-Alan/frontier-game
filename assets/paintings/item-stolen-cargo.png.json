@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-stolen-cargo.png",
+  "sha256": "08ab9a86776880a41e7ae64edd2bf2c957fd0e76265186ee942c2161bfe28098",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

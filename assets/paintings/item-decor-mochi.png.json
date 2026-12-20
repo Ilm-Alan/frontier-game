@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-mochi.png",
+  "sha256": "bf4acd57f9761a5051b58b88a79f6861b960e3a21d22ed0ad7b3887dc1237753",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

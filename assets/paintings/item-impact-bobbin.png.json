@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-impact-bobbin.png",
+  "sha256": "b83b27ccc855ee7fe2d237ea57183b03dd53452f933bae7e618405a9475108e7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hammer-reactor.png",
+  "sha256": "1cbb36e5cb9fb9a658a4d121a5c946749c32fd533aefccafe62a4e372b7b493e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

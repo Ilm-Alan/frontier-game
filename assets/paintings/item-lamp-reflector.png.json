@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lamp-reflector.png",
+  "sha256": "01abad0dc9dc6643a6f80cc9607b3e3df7f7e72fbe398fb16ebeebddf073c76e",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

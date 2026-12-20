@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-hull-wayfarer.png",
+  "sha256": "b57fe806c10f4c74c64979b29963df9bc862174d6a96111fe60b60ff9e3aeb87",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

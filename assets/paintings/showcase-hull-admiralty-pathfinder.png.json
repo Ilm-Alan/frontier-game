@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-admiralty-pathfinder.png",
+  "sha256": "d72da30bca6856e25b1712517f3271fb6d23d6e6a46fac65f2aa9a213a67a77b",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

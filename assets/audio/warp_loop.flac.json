@@ -1,0 +1,12 @@
+{
+  "file": "audio/warp_loop.flac",
+  "sha256": "6b73c1655bf125572a2912b3be5b2a1590855c1ac8239fc6e5c0b96fcd5659ce",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

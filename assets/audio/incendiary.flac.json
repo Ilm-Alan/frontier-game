@@ -1,0 +1,12 @@
+{
+  "file": "audio/incendiary.flac",
+  "sha256": "f2ed18c12f6a2730201bfe3cbc5a0e9814bffd9800a9f9ec36fdd9db43d0f16f",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

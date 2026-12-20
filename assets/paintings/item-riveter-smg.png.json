@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-riveter-smg.png",
+  "sha256": "daa35298dc193bae47860e194ead85833d291def75fc246d6b3191dce2b7766c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      69,
+      934
+    ]
+  }
+}

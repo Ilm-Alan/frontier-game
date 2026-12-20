@@ -1,0 +1,12 @@
+{
+  "file": "audio/travel_plasma.flac",
+  "sha256": "7079dd29340b09723f1cfbaa1eec22d4a68fa9df0f68aa6b9261ef984d022415",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

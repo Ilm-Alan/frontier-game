@@ -1,0 +1,12 @@
+{
+  "file": "audio/sting_fight_start.flac",
+  "sha256": "cca8a0c30439860d0a0b6dee7289cd03d4ced90252eefde9e7ee0927cda832b1",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

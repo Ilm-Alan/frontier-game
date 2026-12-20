@@ -1,0 +1,12 @@
+{
+  "file": "audio/disruptor.flac",
+  "sha256": "846cf2653fa7ea55f326073ef4d056b99277395bae454fa1f3f06aa9394f9eb3",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

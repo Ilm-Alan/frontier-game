@@ -1,0 +1,12 @@
+{
+  "file": "audio/race_start.flac",
+  "sha256": "9b56db3eaddd6f819bee3268718632c03fffdc6147f4fb53ee9fbe09f645d95d",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

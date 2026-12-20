@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- A phone: the page fills the display under its cut-outs and home bar (the HUD stands inside them, hud.css
+         --safe-*), never zooms (a focused field would zoom it in and leave it there), and from the Home Screen it opens
+         as an app, with none of the browser's bars. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Frontier" />
+    <!-- The browser's own first frames (before main.css, while the page loads) are the game's black, never white. -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08090a" />
+    <style>html { background: #08090a; }</style>
+    <title>Frontier</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/main.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <canvas id="world" tabindex="-1"></canvas>
+    <div id="world-markers"></div>
+    <div id="scene-layer"></div>
+    <main id="auth" hidden>
+      <header class="auth-mark">
+        <h1><img src="/assets/wordmark-frontier.webp" width="1755" height="246" fetchpriority="high" /></h1>
+      </header>
+      <section id="credentials" class="panel auth-card">
+        <div id="play-modes" hidden>
+          <button id="play-local" class="btn primary hero" type="button">Play offline</button>
+          <button id="play-server" class="btn primary hero" type="button" hidden>Play online</button>
+          <div class="save-actions">
+            <button id="keep-offline" type="button" hidden></button>
+            <button id="save-import" type="button">Import save</button>
+            <input id="save-file" type="file" accept=".json,application/json" hidden />
+            <button id="save-export" type="button" hidden>Export save</button>
+            <a id="source-link" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+          </div>
+          <p id="play-info" class="auth-caption"></p>
+          <p id="play-status" class="auth-caption" role="status"></p>
+        </div>
+        <div id="auth-choice">
+          <button id="auth-new" class="btn primary hero" type="button">New player</button>
+          <button id="auth-returning" class="btn primary hero" type="button">Returning player</button>
+          <button id="modes-back" class="btn primary hero quiet" type="button" hidden>Back</button>
+        </div>
+        <form id="auth-form" novalidate hidden>
+          <p id="auth-caption" class="auth-caption"></p>
+          <label>Username<input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" /></label>
+          <label>Password<input id="password" name="password" type="password" autocomplete="current-password" /></label>
+          <label id="confirm-label" hidden>Confirm password<input id="confirm" name="confirm" type="password" autocomplete="new-password" disabled /></label>
+          <p id="auth-error"></p>
+          <div class="auth-actions">
+            <button id="auth-back" class="btn primary hero quiet" type="button"><span class="mark-slot" data-mark="back"></span></button>
+            <button id="auth-submit" class="btn primary hero" type="submit">Sign in</button>
+          </div>
+        </form>
+        <div id="auth-restoration" hidden>
+          <p id="restoration-status"></p>
+          <p id="restoration-error"></p>
+          <button id="auth-another-account" class="btn primary hero quiet" type="button">Use another account</button>
+        </div>
+      </section>
+      <section id="auth-update" class="panel auth-card" hidden>
+        <p class="auth-caption">Update ready</p>
+        <button id="auth-reload" class="btn primary hero" type="button">Reload game</button>
+      </section>
+      <section id="creation" class="panel auth-card creation-card" hidden>
+        <header class="panel-head"><h2>Create captain</h2></header>
+        <form id="creation-form" novalidate>
+          <input id="name" name="name" aria-label="Captain's name" autocomplete="nickname" spellcheck="false" />
+          <p id="creation-error"></p>
+          <section class="creation-section">
+            <div id="creation-slot-list" class="creation-slot-list"></div>
+          </section>
+          <section id="creation-picker" class="creation-section">
+            <header class="creation-head"><p id="picker-name" class="picker-name"></p><button id="creation-randomize" class="btn primary hero quiet" type="button">Randomize</button></header>
+            <div id="picker-swatches" class="picker-swatches"></div>
+            <div class="picker-rgb">
+              <label><span>R</span><input id="picker-r" type="number" min="0" max="255" step="1" inputmode="numeric" /></label>
+              <label><span>G</span><input id="picker-g" type="number" min="0" max="255" step="1" inputmode="numeric" /></label>
+              <label><span>B</span><input id="picker-b" type="number" min="0" max="255" step="1" inputmode="numeric" /></label>
+            </div>
+          </section>
+          <div class="auth-actions">
+            <button id="creation-back" class="btn primary hero quiet" type="button"><span class="mark-slot" data-mark="back"></span></button>
+            <button id="creation-begin" class="btn primary hero" type="submit">Begin</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <div id="hud"></div>
+    <div id="shell" hidden>
+      <nav id="buttons">
+        <button type="button" class="btn" data-button="menu" data-hint="System">
+          <span class="mark-slot" data-mark="menu"></span><kbd>Esc</kbd>
+        </button>
+        <button type="button" class="btn" data-button="social" data-hint="Friends">
+          <span class="mark-slot" data-mark="social"></span><kbd data-key="social"></kbd>
+        </button>
+        <button type="button" class="btn" data-button="progress" data-hint="Progress">
+          <span class="mark-slot" data-mark="progress"></span><kbd data-key="progress"></kbd>
+        </button>
+        <button type="button" class="btn" data-button="map" data-hint="Map">
+          <span class="mark-slot" data-mark="map"></span><kbd data-key="map"></kbd>
+        </button>
+        <button type="button" class="btn" data-button="log" data-hint="Quests">
+          <span class="mark-slot" data-mark="log"></span><kbd data-key="questLog"></kbd>
+        </button>
+        <button type="button" class="btn" data-button="ship" data-hint="Ship">
+          <span class="mark-slot" data-mark="ship"></span><kbd data-key="ship"></kbd>
+        </button>
+        <button type="button" class="btn" data-button="bags" data-hint="Inventory">
+          <span class="mark-slot" data-mark="bags"></span><kbd data-key="bag"></kbd>
+        </button>
+        <button type="button" class="btn" data-button="character" data-hint="Character">
+          <span class="mark-slot" data-mark="character"></span><kbd data-key="character"></kbd>
+        </button>
+      </nav>
+      <div id="party-slot"></div>
+      <div id="chat-slot"></div>
+    </div>
+    <div id="dev-layer"></div>
+    <div id="notice" hidden></div>
+    <div id="transition" hidden><div class="loading-orbit" hidden><span class="orbit-trail"><span><span></span></span></span><span class="orbit-trail"><span><span></span></span></span><span class="orbit-world" data-mark="earth"></span><span class="orbit-arm"><i data-mark="luna"></i></span></div></div>
+    <div id="loading"><div class="loading-orbit"><span class="orbit-trail"><span><span></span></span></span><span class="orbit-trail"><span><span></span></span></span><span class="orbit-world" data-mark="earth"></span><span class="orbit-arm"><i data-mark="luna"></i></span></div><button id="loading-another-account" class="secondary" type="button" hidden>Use another account</button></div>
+  </body>
+</html>

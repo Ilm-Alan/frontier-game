@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-scrapper-cell.png",
+  "sha256": "d6caeb3e4340552dfd09c50bf63c1265417234653103d51b62509e4adda6c279",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

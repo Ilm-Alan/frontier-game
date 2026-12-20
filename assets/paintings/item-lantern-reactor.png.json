@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lantern-reactor.png",
+  "sha256": "31b7c07e22c6c8de7578ad19591f73bbabe8cbea969559681e56cc1650d65ebe",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

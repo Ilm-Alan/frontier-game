@@ -1,0 +1,12 @@
+{
+  "file": "audio/travel_shell.flac",
+  "sha256": "d1283df247f885d88af491e4daef2d0a3b48d90f94f149a713cff790fdc50370",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

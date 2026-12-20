@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pulse-capacitor.png",
+  "sha256": "f8386d146865392efc5c88ee9250dcbb785fbac8d04f7136751851fbbe1a47de",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

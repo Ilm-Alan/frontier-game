@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-load-clamp.png",
+  "sha256": "bbc2fba5c161dd579c460653dbf08002b34df61b388f53d9a1da6b4fd7f0b101",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

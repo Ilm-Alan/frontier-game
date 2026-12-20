@@ -1,0 +1,12 @@
+{
+  "file": "audio/dog_yip.flac",
+  "sha256": "23a87ad4c689202d79f002d2c2fa548ef3dbcd168b558917b5967f416abd347d",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

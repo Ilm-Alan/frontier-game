@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-redlander-belt.png",
+  "sha256": "9ff990424813fe8866a1a782c4865241eaac1362e131a50687924213e3cd2fda",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

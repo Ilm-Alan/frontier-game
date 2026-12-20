@@ -1,0 +1,12 @@
+{
+  "file": "audio/rocket_charge.flac",
+  "sha256": "b20a50b3c5e44820f97c83f5dc2352cc9108dfee6b2a275ef523896b1f3c2a3d",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

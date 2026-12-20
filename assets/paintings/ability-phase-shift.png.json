@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-phase-shift.png",
+  "sha256": "1657e2db4fb5a8649ee75e11f83e66e7ff3a76aad6b87315493a203b79c5cb0e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

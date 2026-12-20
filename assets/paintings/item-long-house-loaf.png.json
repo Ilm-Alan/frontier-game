@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-long-house-loaf.png",
+  "sha256": "3fd35f1b460eee0d95ff0f49afddaef9c550bd7345d56de5c9c85f1e2496a4f4",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

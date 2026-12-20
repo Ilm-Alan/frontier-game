@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-mining.png",
+  "sha256": "8a88a33eed8b87e7b7593243427d292bfb5d8a11546ef815298a451f937861cf",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

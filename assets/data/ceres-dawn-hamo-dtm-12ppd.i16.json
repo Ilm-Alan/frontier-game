@@ -1,0 +1,10 @@
+{
+  "file": "data/ceres-dawn-hamo-dtm-12ppd.i16",
+  "sha256": "7807f410093b6b9e9bc41609978da911173dbdf4e419d163206432d39ea8522a",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif"
+  },
+  "note": "NASA Dawn Framing Camera 2 HAMO stereo-photogrammetric digital terrain model of Ceres, Preusker et al. (2016), DLR; PDS data set DAWN-A-FC2-5-CERESHAMODTMSPG-V1.0, distributed by USGS Astrogeology with no access constraints and the request to cite its authors. Description: https://astrogeology.usgs.gov/search/map/ceres_dawn_fc2_hamo_global_dtm_137m . Abstract: https://www.hou.usra.edu/meetings/lpsc2016/pdf/1954.pdf . Source sha256 81da73151b4353c03d7ca18fa85972d1cb9c8530b3c5496df9ade7cb75af1915: native 21600x10800 signed 16-bit heights in metres above a 470 km sphere (planetary radius = value + 470000 m), not shaded imagery. Each sample here is the rounded mean of a 5x5 block of source samples, leaving out the source's one no-data row at the south pole; little-endian signed 16-bit, 4320x2160. East longitude 0..360 from the first column, north to south, cell-centred samples of 1/12 degree; range -27947..17042 m, most of it Ceres's flattening (an ellipsoid of 482.1 km equatorial and 445.9 km polar radius fits these samples best). No invented relief. build/textures/ceres.ts takes the ellipsoid out and derives unlit surface normals before quantising height."
+}

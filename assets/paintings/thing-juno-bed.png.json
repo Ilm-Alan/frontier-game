@@ -1,0 +1,7 @@
+{
+  "file": "paintings/thing-juno-bed.png",
+  "sha256": "4a1047390f251010c30b14289a0502e61432e0fd98b7a7e4df34327d14a6100d",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

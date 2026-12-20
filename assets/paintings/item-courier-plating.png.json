@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-courier-plating.png",
+  "sha256": "fb778d9f2a6499e2f9aa838d6cb41f19df5a55960f81f03f9ca0e36e52ef51e7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

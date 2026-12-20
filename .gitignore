@@ -1,0 +1,8 @@
+node_modules/
+.generated/
+.local/
+dist/
+state/
+.env*
+*.sqlite*
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-governor-bypass.png",
+  "sha256": "cbe4fe5d380d548fbcb0f8bea03a72b0a6bc2f9cee262efc67009f211ec123cd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

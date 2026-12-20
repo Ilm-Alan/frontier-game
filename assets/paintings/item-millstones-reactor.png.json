@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-millstones-reactor.png",
+  "sha256": "7831300241fdc5a02c16969dbc5d800759aec4cc621c814fd0ce127ace526fd5",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

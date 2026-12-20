@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-lightning-rod.png",
+  "sha256": "ea190b9c48599d7af9f8342c7789ef87dae9f8ee1806ebad5ac04e2d0fe77007",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

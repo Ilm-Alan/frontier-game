@@ -1,0 +1,10 @@
+{
+  "file": "data/ceres-dawn-fc-reflectance-5ppd.i16",
+  "sha256": "8b80d0a6227cadbe66a0bd1b2495819ce44045f0eff0c56e99c3bce942d1ce24",
+  "kind": "data",
+  "license": {
+    "name": "CC BY 4.0 (Schröder, DLR)",
+    "source": "https://doi.org/10.5281/zenodo.4251217"
+  },
+  "note": "Global map of the photometrically corrected reflectance of Ceres in the Dawn Framing Camera 2 filter F2 (555 nm): Stefan Schröder (DLR), 'Global color maps of dwarf planet (1) Ceres from Dawn Framing Camera images', Zenodo (2020), https://doi.org/10.5281/zenodo.4251217 , licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); described in Schröder et al., Icarus 288 (2017) 201-225, https://doi.org/10.1016/j.icarus.2017.01.026 . The reflectance is the observed reflectance divided by the Akimov model's for the global average Ceres over the shape model's topography, the median of the projected images, so it holds the ground's own brightness about a global mean of 1 and no baked lighting. From F2median_map.fit in Ceres_maps_FITS.zip (md5 1304ccb468afec9a4e88d05df26c5644): native 1800x900 32-bit floats, changed here by reordering its rows north to south and quantising without spatial resampling: value = round(reflectance * 5000), little-endian signed 16-bit; decode reflectance = value / 5000. 0 marks no measurement (where the sun or the camera stood more than 80 degrees off the ground, mostly poleward of 65 degrees). East longitude 0..360 from the first column, cell-centred 0.2-degree samples; measured range 0.02..5.016, Occator's Cerealia Facula the brightest."
+}

@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-dustrunner-smg.png",
+  "sha256": "b3fe2b8277502cd580a6a131bd92ac381f1cd120705e34f44d4d6a4540f08385",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      212,
+      812
+    ]
+  }
+}

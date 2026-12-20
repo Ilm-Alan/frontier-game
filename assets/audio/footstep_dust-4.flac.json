@@ -1,0 +1,12 @@
+{
+  "file": "audio/footstep_dust-4.flac",
+  "sha256": "2a4cbeca315c9b2c191c2375b50369a828a3738dd9bfa6a05ab3384402d06c6f",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

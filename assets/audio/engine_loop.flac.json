@@ -1,0 +1,12 @@
+{
+  "file": "audio/engine_loop.flac",
+  "sha256": "94d77c2692452ec1b839730c48e7dda043400ac62e168de59771aaca2b1c98c1",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

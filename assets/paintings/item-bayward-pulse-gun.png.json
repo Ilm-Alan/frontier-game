@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-bayward-pulse-gun.png",
+  "sha256": "9d9a5e8cfdb5d9bbfbc3cebf62065f0a9c6c969b08bdb5fd5d9d4dc07425b075",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      93,
+      930
+    ]
+  }
+}

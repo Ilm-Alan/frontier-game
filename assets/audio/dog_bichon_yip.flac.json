@@ -1,0 +1,12 @@
+{
+  "file": "audio/dog_bichon_yip.flac",
+  "sha256": "ea25c603aa7785b8a0a1358e3787e2177ba0e4ad14e33c1db5a57312bf9db7a0",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

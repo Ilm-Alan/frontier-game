@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tycho-plum-jar.png",
+  "sha256": "33dfb6682700c1fe6a8e4ee6185b357fe0f5ca7371f360fa8c900dabde8bbee3",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

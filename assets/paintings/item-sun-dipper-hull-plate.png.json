@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-sun-dipper-hull-plate.png",
+  "sha256": "96190c63e40a379da591bb8f6954578f83cb6e19381b0341a32dbde2cef72dc0",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

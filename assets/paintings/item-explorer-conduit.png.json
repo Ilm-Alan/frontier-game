@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-explorer-conduit.png",
+  "sha256": "be9b714067b609f0730482065780dadc85be396f12a28151abe74b93038bb3d1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

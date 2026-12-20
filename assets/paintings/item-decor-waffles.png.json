@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-waffles.png",
+  "sha256": "815710263437379023caa05667c201754603e2f47010b8f2c655a1e12d2befcd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

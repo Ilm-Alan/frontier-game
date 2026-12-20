@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-long-watch-rocket-launcher.png",
+  "sha256": "a53a0a535049ed33e64f1b4b9202d25a1b078841d942d7d2f4d2aa0f804b6f6b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      164,
+      764
+    ]
+  }
+}

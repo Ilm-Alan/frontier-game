@@ -1,0 +1,12 @@
+{
+  "file": "audio/machine_idle.flac",
+  "sha256": "468103d5a687e4e9750002f72bfaf333aa9ee32bcaca7661d190f0c9141a0b34",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-ships-biscuit.png",
+  "sha256": "924d3106f325ab0e4830e599a40bedb9191f6c353603ceb47f5386a2682c4e71",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

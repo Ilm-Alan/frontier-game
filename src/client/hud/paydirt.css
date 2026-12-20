@@ -1,0 +1,115 @@
+/* ------------------------------------------------------------------------------------------------ pay dirt */
+
+@font-face { font-family: "Pay Dirt"; src: url("./fonts/paydirt.woff2") format("woff2"); }
+.paydirt-stage, :root[data-arcade="PAY_DIRT"] #chat-panel { --paydirt-font: "Pay Dirt", var(--font); }
+.paydirt-stage { background: radial-gradient(ellipse 70% 60% at 50% 45%, #15121f, #050409 75%); }
+.paydirt-cabinet { position: absolute; inset: 0; }
+/* The glass: the bezel round it in rings of the cabinet's black, and the screen's light falling faintly on them. */
+.paydirt-glass {
+  position: absolute; overflow: hidden; border-radius: calc(var(--paydirt-pixel) * 6); background: #07060f;
+  box-shadow: 0 0 0 calc(var(--paydirt-pixel) * 4) #050409, 0 0 0 calc(var(--paydirt-pixel) * 4 + 2px) #221d33,
+    0 0 calc(var(--paydirt-pixel) * 24) calc(var(--paydirt-pixel) * 6) #86dcf012;
+}
+.paydirt-glass canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.paydirt-screen { image-rendering: pixelated; }
+/* The glow: the same picture blurred, its light added over the sharp one. */
+.paydirt-bloom { image-rendering: auto; filter: blur(calc(var(--paydirt-pixel) * 1.6)) saturate(1.3); opacity: .55; mix-blend-mode: screen; pointer-events: none; }
+/* The scanlines, a dark band the height of `--paydirt-scan` along the foot of every row of the screen's pixels, and the
+   tube's darker corners. */
+.paydirt-glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 75% at 50% 50%, transparent 60%, #00000066),
+    repeating-linear-gradient(transparent 0 calc(var(--paydirt-pixel) - var(--paydirt-scan)), #0000004d 0 var(--paydirt-pixel));
+  box-shadow: inset 0 0 calc(var(--paydirt-pixel) * 10) #0000008c;
+}
+/* Exit: a push button of the cabinet's, beside the screen's top left corner (hud/paydirt.ts places it), EXIT in the
+   screen's gold at the screen's own pixel; pressed, it goes down into the cabinet. */
+.paydirt-stage .paydirt-exit {
+  position: absolute; min-height: 0; padding: calc(var(--paydirt-pixel) * 3) calc(var(--paydirt-pixel) * 5) calc(var(--paydirt-pixel) * 2);
+  border: 0; border-radius: calc(var(--paydirt-pixel) * 2); background: #07060f;
+  box-shadow: 0 0 0 calc(var(--paydirt-pixel)) #050409, 0 0 0 calc(var(--paydirt-pixel) + 2px) #221d33, 0 calc(var(--paydirt-pixel) * 2) 0 calc(var(--paydirt-pixel)) #050409;
+  color: #f5c63a; font: calc(var(--paydirt-pixel) * 10)/1 var(--paydirt-font); font-synthesis: none; -webkit-font-smoothing: none; letter-spacing: 0;
+  text-shadow: var(--paydirt-pixel) var(--paydirt-pixel) 0 #0d0b1a; text-transform: uppercase;
+}
+.paydirt-stage .paydirt-exit:hover { color: #f6efdc; }
+.paydirt-stage .paydirt-exit:active { translate: 0 calc(var(--paydirt-pixel) * 2); box-shadow: 0 0 0 calc(var(--paydirt-pixel)) #050409, 0 0 0 calc(var(--paydirt-pixel) + 2px) #221d33; }
+/* By touch the cabinet grows its stick and button: a cross of four keys under the left thumb, the cable under the right,
+   over the screen's lower corners. Shown by touch alone. */
+.paydirt-pad { position: absolute; inset: auto 14px 14px; display: none; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+:root[data-touch] .paydirt-pad { display: flex; }
+.paydirt-stick { display: grid; grid-template: repeat(3, 54px) / repeat(3, 54px); }
+.paydirt-key {
+  pointer-events: auto; touch-action: none; padding: 0; border: 1px solid var(--outline); border-radius: 12px;
+  background: linear-gradient(#4b4366cc, #2a2440cc); box-shadow: inset 0 1px 0 #8f7fc066, 0 2px 0 #0008;
+  display: grid; place-items: center;
+}
+.paydirt-key:active { translate: 0 2px; background: linear-gradient(#6a5c96cc, #3a3160cc); }
+.paydirt-key::before { content: ""; border: 9px solid transparent; }
+.paydirt-key-up { grid-area: 1 / 2; }
+.paydirt-key-up::before { border-bottom-color: #f2e8d5; translate: 0 -4px; }
+.paydirt-key-left { grid-area: 2 / 1; }
+.paydirt-key-left::before { border-right-color: #f2e8d5; translate: -4px 0; }
+.paydirt-key-right { grid-area: 2 / 3; }
+.paydirt-key-right::before { border-left-color: #f2e8d5; translate: 4px 0; }
+.paydirt-key-down { grid-area: 3 / 2; }
+.paydirt-key-down::before { border-top-color: #f2e8d5; translate: 0 4px; }
+.paydirt-key-fire { width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f29a4acc, #b3541ccc 70%); }
+.paydirt-key-fire::before { border: 0; width: 26px; height: 26px; border-radius: 50%; background: #f2e8d5; }
+/* A phone on its side has no height to spare: the keys drop into the corners. */
+@media (max-height: 520px) {
+  .paydirt-pad { inset: auto 10px 10px; }
+}
+
+/* Chat at Pay Dirt, placed by hud/paydirt.ts (`data-paydirt-chat`): in capitals in the cabinet's font and palette
+   (names gold, the party cyan, everyone orange, whispers pink) with the screen's one-pixel shadow, its entry a strip of
+   the night under a gold prompt. On the glass it lies over the screen's bottom rows, which the attract pages leave clear,
+   at the screen's own pixel: three lines, each on its own strip of the night, shown while new and gone a few seconds
+   after the last, or while chat is used. Beside the screen it stands on a lit panel of the cabinet at half that pixel,
+   its lines always shown. Its rules outrank the transparent chat every other game rests as (style.css), hence the
+   repeated :root. */
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-panel {
+  --chat-rest: 1; --local: #f6efdc; --party: #86dcf0; --global: #f0872a; --whisper: #ee86a8; --system: #b8b2a2;
+  position: fixed; left: var(--paydirt-chat-left); bottom: var(--paydirt-chat-bottom); width: var(--paydirt-chat-width); margin: 0;
+}
+:root:root:root:root[data-arcade="PAY_DIRT"] :is(#chat-messages, #chat-input) {
+  font: calc(var(--paydirt-pixel) * 10)/1 var(--paydirt-font); font-synthesis: none; -webkit-font-smoothing: none; letter-spacing: 0;
+  text-transform: uppercase; text-shadow: var(--paydirt-pixel) var(--paydirt-pixel) 0 #0d0b1a;
+}
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-messages { --chat-leading: 1; --chat-gap: calc(var(--paydirt-pixel) * 3); padding-inline: 0; }
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-messages :is(b, .name) { font: inherit; color: #f5c63a; }
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-messages .chat-emote { font-style: normal; }
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-panel .chat-entry { min-height: calc(var(--paydirt-pixel) * 12); background: #07060f; box-shadow: none; }
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-form { min-height: calc(var(--paydirt-pixel) * 12); }
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-form::before {
+  content: ">"; align-self: center; padding-left: calc(var(--paydirt-pixel) * 2); color: #f5c63a;
+  font: calc(var(--paydirt-pixel) * 10)/1 var(--paydirt-font); -webkit-font-smoothing: none; text-shadow: var(--paydirt-pixel) var(--paydirt-pixel) 0 #0d0b1a;
+}
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-input { padding: 0 calc(var(--paydirt-pixel) * 2); caret-color: #f5c63a; }
+:root:root:root:root[data-arcade="PAY_DIRT"] .chat-grip::after { background: none; }
+:root:root:root:root[data-arcade="PAY_DIRT"] #chat-messages::-webkit-scrollbar-thumb { background: #3a2f60; box-shadow: none; }
+
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] #chat-panel { --chat-lines: 3; padding: 0; }
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] #chat-panel::before { display: none; }
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] .chat-grip { display: none; }
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] #chat-messages { --chat-gap: calc(var(--paydirt-pixel) * 2); margin: 0 0 calc(var(--paydirt-pixel) * 2); scrollbar-width: none; }
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] #chat-messages li {
+  width: fit-content; max-width: 100%; box-sizing: border-box; padding: 0 calc(var(--paydirt-pixel) * 2) 0 var(--paydirt-pixel); background: #07060f;
+  opacity: 0; transition: opacity 1.2s ease-out;
+}
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] #chat-panel:is(:hover, :focus-within, [data-open], [data-fresh]) #chat-messages li { opacity: 1; transition-duration: .15s; }
+/* Lit as the screen is: its glow round every letter, and its scanlines cut through the lines and the entry alike, rows
+   counted up from the foot of each, which stands on a row's edge of the screen (hud/paydirt.ts). */
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] :is(#chat-messages, #chat-input) {
+  text-shadow: var(--paydirt-pixel) var(--paydirt-pixel) 0 #0d0b1a, 0 0 calc(var(--paydirt-pixel) * 2) color-mix(in srgb, currentColor 45%, transparent);
+}
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="glass"] :is(#chat-messages, .chat-entry) {
+  mask: repeating-linear-gradient(to top, #000000b3 0 var(--paydirt-scan), #000 0 var(--paydirt-pixel));
+}
+
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="side"] #chat-panel { padding: calc(var(--paydirt-pixel) * 6) calc(var(--paydirt-pixel) * 5) calc(var(--paydirt-pixel) * 5); }
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="side"] #chat-panel::before {
+  inset: 0; mask: none; opacity: 1; border-radius: 6px; background: #0d0b1a;
+  box-shadow: 0 0 0 3px #050409, 0 0 0 5px #221d33;
+}
+:root:root:root:root[data-arcade="PAY_DIRT"][data-paydirt-chat="side"] #chat-messages { margin-bottom: calc(var(--paydirt-pixel) * 3); }

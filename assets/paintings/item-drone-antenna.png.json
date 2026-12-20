@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-drone-antenna.png",
+  "sha256": "bf17e13465939c9c8a6b8f2b489121b89805438bc7a8cf01187b1e2613a53982",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "black-forest-labs/flux.2-klein-4b"
+}

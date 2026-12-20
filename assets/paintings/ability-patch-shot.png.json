@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-patch-shot.png",
+  "sha256": "3ae46fd7033000d91020e684ae380b57ed264fff14c776bd4a86aac1236c2b13",
+  "kind": "image",
+  "provider": "huggingface-space",
+  "model": "Tongyi-MAI/Z-Image-Turbo"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/power_burst.flac",
+  "sha256": "9cbcec2a2bcd4d8476ec0439570ca08f525c2cb1275a6a90e3d6e61183e89371",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

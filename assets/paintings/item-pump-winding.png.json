@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pump-winding.png",
+  "sha256": "82a4a28c93ee3ca7b8691f0527fa83c50760a632b027aea90aa714fa3588d93e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

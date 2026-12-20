@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/engine-gl/**/*.ts",
+    "src/client/runtime.ts",
+    "src/client/env.d.ts",
+    "src/engine/webgpu.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".generated",
+    "state"
+  ]
+}

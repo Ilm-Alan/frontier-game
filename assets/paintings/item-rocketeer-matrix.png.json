@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rocketeer-matrix.png",
+  "sha256": "fef4421300c44623734f7797c2f47077d80fbb7b83176a73e586803cac4687da",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

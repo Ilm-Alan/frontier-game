@@ -1,0 +1,10 @@
+{
+  "file": "data/mars-tes-albedo-8ppd.u8",
+  "sha256": "ea1421f810a60b9c7a0d120a024bcb795581bdbc9e838425c4ceb71df3a8dca4",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://planetarymaps.usgs.gov/mosaic/Mars_MGS_TES_Albedo_mosaic_global_7410m.tif"
+  },
+  "note": "Mars Global Surveyor Thermal Emission Spectrometer global bolometric Lambert albedo, Christensen et al. (2001), Arizona State University; distributed by USGS Astrogeology with public-domain access and the request to cite its authors. DOI: https://doi.org/10.1029/2000JE001370 . Instrument-team description: https://www.mars.asu.edu/data/tes_albedo/ . Native 2880x1440 float GeoTIFF quantised without spatial resampling: byte = round(clamp((albedo - 0.06) / 0.26, 0, 1) * 255). Decode albedo = 0.06 + byte * 0.26 / 255. East longitude -180..180, north to south, cell-centred 0.125-degree samples. All original samples finite, range 0.06..0.32. Contains no baked lighting."
+}

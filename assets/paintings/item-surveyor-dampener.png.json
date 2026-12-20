@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-dampener.png",
+  "sha256": "6624c29ca2ec1aa464790929320326fffed7a70208beebec8bc97a2e1d4375ed",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

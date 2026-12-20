@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-rimwalker-pistol.png",
+  "sha256": "4dcf0c70bb02c0c12df93f276ba74713a7d6478c537f05cedf875223890dd1ed",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      185,
+      852
+    ]
+  }
+}

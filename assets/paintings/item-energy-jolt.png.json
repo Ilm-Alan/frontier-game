@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-energy-jolt.png",
+  "sha256": "909eccced7b449a3af76e6dc3cdf971e81b34b21fd83b19d44e2cd327970aeb6",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

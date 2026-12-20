@@ -1,0 +1,12 @@
+{
+  "file": "audio/fortify.flac",
+  "sha256": "1e4e70688782431a6749c4ca503c5d754a0396d435f872f7a6f04d87bcac331b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

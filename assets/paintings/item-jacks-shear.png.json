@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-jacks-shear.png",
+  "sha256": "2feaf43775dfd7c00330ce2cafa1fbecd1f35372bd715086a0d3909508108fc5",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-quickwire-tonic.png",
+  "sha256": "fd4eb69991cce810c15086824b96698621d0734e480b2708aa8a661f9c9154cc",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

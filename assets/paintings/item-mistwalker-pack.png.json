@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-mistwalker-pack.png",
+  "sha256": "c54c7438d62faaf04d8e7b6caca391d0265fb559990eec28b4abc6aab19b7fa6",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-chain-arc.png",
+  "sha256": "2421f1c148f86d0a70801cf8a1eba93eba3fb10ff780cfb82efe7c1f0f34ff82",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

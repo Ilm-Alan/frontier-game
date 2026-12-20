@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-prospector.png",
+  "sha256": "a9960cd7493fd6abc95ad2ea53d887465f5e48e1d672b955ba20899ee042a412",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

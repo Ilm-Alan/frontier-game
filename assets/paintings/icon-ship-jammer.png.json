@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-jammer.png",
+  "sha256": "d3e4c653ff7e7a82fe8ab346a9eb399ff6bd7239466bcc82d7ab3486935faa20",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

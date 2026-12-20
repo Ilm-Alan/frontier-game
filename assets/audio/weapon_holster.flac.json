@@ -1,0 +1,12 @@
+{
+  "file": "audio/weapon_holster.flac",
+  "sha256": "c965c46f4dc7cefebcd9f9cc917b9c7f26df2959a527b237b207fcbf8e54945b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

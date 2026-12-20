@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-loadmasters-manifest.png",
+  "sha256": "69230832e6e0611076041f46f9ef15143c7bf018402def421d1d9293570fb50a",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-orbital-differential.png",
+  "sha256": "24e3a97f55df7a050f069c2b48e57f7aeb60ef9caaf1b6b67cce8c85b16ec078",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

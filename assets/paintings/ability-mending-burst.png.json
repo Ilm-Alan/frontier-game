@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-mending-burst.png",
+  "sha256": "55eff23a3ee95a4dd77079dbfd693c13392d40ce0eda8490f3a394719078397c",
+  "kind": "image",
+  "provider": "huggingface-space",
+  "model": "Tongyi-MAI/Z-Image-Turbo"
+}

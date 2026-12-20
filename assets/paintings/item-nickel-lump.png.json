@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nickel-lump.png",
+  "sha256": "af1b7ccb59e10095d91725b56609ba6f1c5c4185ec3b64f493631866b862f9d3",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

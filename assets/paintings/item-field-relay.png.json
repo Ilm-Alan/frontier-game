@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-field-relay.png",
+  "sha256": "ccf0b317426386a2c5d5b91145f5c1bfe44c1c1130c4fd93e199f955de87e46d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

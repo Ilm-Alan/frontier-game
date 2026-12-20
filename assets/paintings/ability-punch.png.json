@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-punch.png",
+  "sha256": "71b0b1a070b7ef37ee1bb4ecbf4729776a49724734b260fdac2d9f65ab7517a1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

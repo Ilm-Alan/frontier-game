@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-basket-bed.png",
+  "sha256": "3bb9da063e6c6b11285b0915cdb5537556a4e0e9e3f3355b38d90d571e2f8d7b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

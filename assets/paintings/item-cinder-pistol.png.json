@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-cinder-pistol.png",
+  "sha256": "1483d327c00698203f6606ea881139e6be77eb69fa9fb50c13f3a67fdba66005",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      69,
+      835
+    ]
+  }
+}

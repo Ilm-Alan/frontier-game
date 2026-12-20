@@ -1,0 +1,12 @@
+{
+  "file": "audio/machine_step-2.flac",
+  "sha256": "74d66b36ab9effcffbdea8a4f898b2dcdbaf10ceda1e71438378b5ce360f617a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

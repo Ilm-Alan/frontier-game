@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-pulse-rounds.png",
+  "sha256": "f6544b6950630d12aacf7c901728f7a48123032a32cdb268d71098f013b79a4e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

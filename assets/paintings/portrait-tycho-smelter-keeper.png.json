@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-smelter-keeper.png",
+  "sha256": "10d95a0b25c2992bf4eb8c020030b18405fc971d042bef7ad2ea6afeefb193f3",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

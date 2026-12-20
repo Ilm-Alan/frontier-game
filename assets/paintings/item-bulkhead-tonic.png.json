@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-bulkhead-tonic.png",
+  "sha256": "a78bb8e264fd27ce2345126e2057037dedf533c5b192c2f9a8657d5f659569f9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

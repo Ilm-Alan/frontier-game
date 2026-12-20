@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-smelter-hand-cannon.png",
+  "sha256": "b1beeb3304bfe10b4493886eaa37d3ba8477cf9f50a1b49871a40b15dba045a9",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      150,
+      834
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pig-iron-servos.png",
+  "sha256": "152138b4dbbd0fb93396ce135957cf49a039ecd1f99c2a0284e2e19268ece95e",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

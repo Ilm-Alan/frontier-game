@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-accel.png",
+  "sha256": "3de1f2b8811be85e65052f4d49dec90f0545dbafdc5834e7a8695b0943d27478",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-fire-rate.png",
+  "sha256": "840c155601d229c4adc23dfdbb1789a940d95e603a895946b59309352cf03e0c",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-smugglers-charts.png",
+  "sha256": "2ffb3d7ccb199d69eb3692903c90dfc571dbb7679e4366ce60ef1b5b5c10eb1a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

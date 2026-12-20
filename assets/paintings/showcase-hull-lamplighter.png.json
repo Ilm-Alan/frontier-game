@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-lamplighter.png",
+  "sha256": "4fc44323902eb52490d87a9e45e4bf8703532efc9c412f9178bf28f35e338f45",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

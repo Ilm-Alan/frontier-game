@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-guns.png",
+  "sha256": "560e838a9a6c2116431d4928c9c597060091372a98f0cdaefbd2fa298b0d8dac",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

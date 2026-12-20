@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-overdrive.png",
+  "sha256": "22c3b64a77dea0dccef43303ac32235c0c8bdd7748e1716e2361a3ef4e898d54",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

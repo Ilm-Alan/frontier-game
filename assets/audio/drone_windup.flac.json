@@ -1,0 +1,12 @@
+{
+  "file": "audio/drone_windup.flac",
+  "sha256": "35c8e651e8e1343eca0aa045b992f191a6173e501eda6239eb9aa1717bd82107",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/pulse_hit.flac",
+  "sha256": "23f4c3101114b7f3bdf6e50fccfab4802d70b5497e60107538f3e56d49eea4c4",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

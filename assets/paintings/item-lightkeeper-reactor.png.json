@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lightkeeper-reactor.png",
+  "sha256": "1d61877e5e50c9d9432083bbb60dcfd4c467db7afa76188da4148928bf4c9341",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "tongyi-mai/z-image-turbo"
+}

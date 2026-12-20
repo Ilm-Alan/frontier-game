@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-gantry-pie.png",
+  "sha256": "eb48010aa2339264bb39107b9f76641a4fe0439ce60857deedea21a13535d95b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-bitter-orange.png",
+  "sha256": "4604c5f39826a2aef73dd3b094f0f52053848b299d40e583250f7d03e10d8b5e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

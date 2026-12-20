@@ -1,0 +1,12 @@
+{
+  "file": "audio/ship_hull_hit.flac",
+  "sha256": "0fb9a1bccde76ec0368aadbe868dfcada615698d293013717a49d170aafb309f",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

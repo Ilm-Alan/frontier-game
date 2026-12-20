@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-yardstripe-reactor.png",
+  "sha256": "134c50ae80e07c7f2e2ee89f325018c03cd20c8f83a60ab68623e69beaccfa65",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

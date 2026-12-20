@@ -1,0 +1,12 @@
+{
+  "file": "audio/interrupt.flac",
+  "sha256": "3faadecce3f168f58942963d57398ba753ef3dcd755e886aea63e046f9f03ebd",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

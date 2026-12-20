@@ -1,0 +1,43 @@
+/* A plate: the name and bar a thing wears over its head. The ground's nameplates (view/labels.ts) and the helm's markers
+   (space/hud.ts) are one look; only the target's growth differs (the ground scales its type by --plate-scale, the helm
+   scales the plate). */
+:root .plate-text {
+  font: 650 calc(12px * var(--plate-scale, 1)) / calc(18px * var(--plate-scale, 1)) var(--font);
+  -webkit-text-stroke: calc(3px * var(--plate-scale, 1)) var(--outline); paint-order: stroke fill; text-shadow: var(--halo);
+}
+/* The bar under the name: an ink-edged well and its fill, the share in --fill. */
+.plate-bar {
+  display: block; box-sizing: border-box; flex: none; width: calc(96px * var(--plate-scale, 1)); height: calc(6px * var(--plate-scale, 1));
+  border: 1px solid var(--outline); background: var(--panel-sunk);
+}
+.plate-fill { position: absolute; inset: 0; display: block; transform-origin: left; transform: scaleX(var(--fill, 1)); background: var(--fill-sheen), var(--plate-fill); }
+
+/* The ground's nameplate: one style for every plate, selected or not; the target's plate grows whole (name, level, gem,
+   title and bar) by --plate-scale, never restyled. */
+.nameplate { --plate-fill: var(--fill-friendly); --plate-scale: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 0 calc(8px * var(--plate-scale)); color: var(--plate-tone, var(--text)); }
+.nameplate-contact { --plate-tone: var(--ochre); }
+.nameplate-hostile { --plate-tone: var(--hostile); --plate-fill: var(--fill-hostile); }
+.nameplate-neutral { --plate-tone: var(--neutral); --plate-fill: var(--fill-neutral); }
+.nameplate-down { --plate-tone: var(--muted); --plate-fill: var(--fill-dim); }
+/* The target's growth, 1.15 (PLATE_SELECTED_SCALE in hud/plate.ts, which places its contact mark by it). */
+.nameplate.selected { --plate-scale: 1.15; }
+.nameplate .world-marker-contact { position: static; inset: auto; flex: none; transform: none; translate: none;
+  margin-bottom: calc(4px * var(--plate-scale)); width: calc(32px * var(--contact-scale) * var(--plate-scale));
+  height: calc(32px * var(--contact-scale) * var(--plate-scale)); }
+.nameplate .world-marker-contact .emblem { width: 100%; height: 100%; }
+.nameplate-name { position: relative; display: block; }
+/* A plate's level before the name, in its difficulty tone (hud/units.ts levelTone): the ground's and the helm's alike. */
+.plate-level { display: inline; margin-right: calc(5px * var(--plate-scale, 1)); color: var(--text); font-size: calc(12px * var(--plate-scale, 1));
+  font-weight: 700; font-variant-numeric: tabular-nums; }
+.plate-level[data-tone="trivial"] { color: var(--level-trivial); }
+.plate-level[data-tone="easy"] { color: var(--friendly); }
+.plate-level[data-tone="hard"] { color: var(--level-hard); }
+.plate-level[data-tone="deadly"] { color: var(--hostile); }
+/* An enemy's rank star (marks.ts) left of its name, centred on the name's line and taller than its capitals, so its
+   silhouette reads at a glance; it never adds to the plate's height. A target frame wears it at its name row's size. */
+.plate-rank { display: flex; align-items: center; flex: none; }
+.plate-rank .emblem { width: calc(18px * var(--plate-scale, 1)); height: calc(18px * var(--plate-scale, 1)); }
+.nameplate-name > .plate-rank { position: absolute; top: 0; bottom: 0; right: calc(100% + 3px * var(--plate-scale)); }
+.nameplate-title { display: block; font-size: calc(12px * var(--plate-scale)); font-weight: 500; }
+.nameplate-shields { position: relative; margin-top: calc(3px * var(--plate-scale)); }

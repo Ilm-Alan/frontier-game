@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-breakwater-reactor.png",
+  "sha256": "52e19e364ea4259cf91a2e0d87386931f065dbbd19ebed62e39ba1422399df1c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

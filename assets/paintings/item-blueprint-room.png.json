@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-room.png",
+  "sha256": "262187f7a9d8a1d8c41ab8cc4492521f56198ed7f5687042c4c0d7bc9e1b16bc",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-shears-cab-plate.png",
+  "sha256": "f56753dc54eed07f828f4b4e7731599bab5914e8d5890bb4c45c59b19d4ca37c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

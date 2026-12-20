@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-golden-phonograph-disc.png",
+  "sha256": "fe0f3df30b53bcdc85f3713799259c795ede19d44e02e9faee18687dc75bb35b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

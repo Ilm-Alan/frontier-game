@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-maiden-wayfarer.png",
+  "sha256": "7de38a42900fb471bccc6d778f6408b32cde626042fa304db95e2b489139c168",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tycho-plum.png",
+  "sha256": "e3a892dba2d985d2ec0af897e14e629ce1fc5d76b9df7e3fccc8a5e3404ca49a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

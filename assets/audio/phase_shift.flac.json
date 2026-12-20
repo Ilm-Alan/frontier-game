@@ -1,0 +1,12 @@
+{
+  "file": "audio/phase_shift.flac",
+  "sha256": "9f84d98a223cb181ac7cf932100431e9ccd52d6f1ed37b0fa4e4e8c8885255b2",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

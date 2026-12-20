@@ -1,0 +1,12 @@
+{
+  "file": "audio/cutter_spool.flac",
+  "sha256": "89e7ca733008e80b363a0b742e4d865d4b03367a13a83eed900ffd236c5fdf31",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

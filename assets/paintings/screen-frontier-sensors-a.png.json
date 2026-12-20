@@ -1,0 +1,7 @@
+{
+  "file": "paintings/screen-frontier-sensors-a.png",
+  "sha256": "c2ddf737074f2ab467ed7adb3a15576a853f73a1dcdfec31790ec18e6516be44",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

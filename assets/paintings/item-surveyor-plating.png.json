@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-plating.png",
+  "sha256": "90054c064c7e6da2fe9c5aef41b21aeb9519819b38aa712f1443079ddb223433",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

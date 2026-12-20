@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-yard-gyro.png",
+  "sha256": "f5587a99c38b4ae8e90611bfa218c9cd1c176c39fa0cd2a05f53005cb1b7fef9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

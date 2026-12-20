@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-iron-core-sample.png",
+  "sha256": "c9ebce7df73f964052934230298190a4123aeb7688f65c7ea9a88f2e80be1f4c",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "tongyi-mai/z-image-turbo"
+}

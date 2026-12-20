@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-cook.png",
+  "sha256": "a48d456d165f5d89ddd8f1f1049447628a43eb4bcdd40c3704a750acf8f7e028",
+  "kind": "image",
+  "provider": "google",
+  "model": "Gemini app image mode (Nano Banana)"
+}

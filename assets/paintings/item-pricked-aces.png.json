@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pricked-aces.png",
+  "sha256": "dc16669be9814f2865739b0d897965aa96441fa32c0db880ca986e132f3410a2",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

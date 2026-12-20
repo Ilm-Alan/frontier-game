@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-slipstream-plating.png",
+  "sha256": "0af7b89dff9bc3c54c53b72b31ab98250bd1873e909833039df083bc83bd43fa",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

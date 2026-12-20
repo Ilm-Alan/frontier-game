@@ -1,0 +1,12 @@
+{
+  "file": "audio/loader_slam.flac",
+  "sha256": "721a28c3c94e9198b1b8b7c99ebde639014b6c17d4d2130fc9fc056872a312c5",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/hold_sold.flac",
+  "sha256": "914c59291c0e511abcfe22da272081fe960fd38dc27e33bbb61bde43aa841c84",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/blinding_burst.flac",
+  "sha256": "e7ffc7d3469a6a590291014e468ab2d1133c43f21a95601018a9b8273483bc78",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

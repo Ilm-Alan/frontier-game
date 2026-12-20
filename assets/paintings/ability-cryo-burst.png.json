@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-cryo-burst.png",
+  "sha256": "b998e00c425f465d06dbdc5808460970f14cf50efb4ab2f8ba0475860b140ace",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

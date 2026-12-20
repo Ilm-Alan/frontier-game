@@ -1,0 +1,12 @@
+{
+  "file": "audio/cryo_rocket.flac",
+  "sha256": "304571c7c76a786883a22114cb9f162a92ee0f1f66a53954a64cb1d66baf250e",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

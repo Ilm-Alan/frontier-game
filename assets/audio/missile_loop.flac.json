@@ -1,0 +1,12 @@
+{
+  "file": "audio/missile_loop.flac",
+  "sha256": "a7ed9b707326f4e701ad927cc16c078ee1287d3dc229897163e8db96238ddaab",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

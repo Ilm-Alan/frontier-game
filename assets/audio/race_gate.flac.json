@@ -1,0 +1,12 @@
+{
+  "file": "audio/race_gate.flac",
+  "sha256": "bb40318f7b44740587ad99f83d4e2242b7ef46d6f1c58050cc739e38f4f8a831",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

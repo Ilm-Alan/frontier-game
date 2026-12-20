@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-stabiliser.png",
+  "sha256": "fa003985f8fbe9ddd5f3ba170bde441d40cb93d4ef8415a88079d20e7324f4e7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

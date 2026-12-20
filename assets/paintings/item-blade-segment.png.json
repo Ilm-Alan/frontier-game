@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blade-segment.png",
+  "sha256": "9c2b9255a9b05fbc08adaadd757c94e3877c33613a09bb2cf9404bf96b2c27da",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

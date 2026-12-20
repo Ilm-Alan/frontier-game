@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cold-start-tonic.png",
+  "sha256": "f6260c7b2ae774851499302f947850e6b9cce52c54a42c02ba09c35b70ab1e9c",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

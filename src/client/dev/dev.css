@@ -1,0 +1,93 @@
+/* Sandbox panels dock left under the player's frame and above the chat, where the HUD leaves the screen free (the
+   tracker and the bags hold the right); the dev bar stands on the floor beside Comms (hud/layout.ts).
+   Dark, compact, readable. */
+.dev-bar, .dev-panel {
+  pointer-events: auto;
+  font: var(--type-label)/1.35 "SFMono-Regular", Consolas, "Liberation Mono", monospace; color: #e8e2d4;
+  background: rgba(14, 19, 22, .94); border: 1px solid #ffffff26; border-radius: 6px;
+  box-shadow: 0 6px 24px #0008;
+}
+/* Its buttons wrap their words when the floor beside Comms is narrower than one. */
+.dev-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 3px 4px 3px 8px; }
+.dev-bar-title { color: var(--dev-accent); font-weight: 700; letter-spacing: .1em; margin-right: 4px; }
+.dev-panel {
+  position: fixed; left: 20px; z-index: var(--z-dev);
+  top: var(--dev-panel-top, 144px); width: 400px; max-height: max(96px, calc(var(--screen-h) - var(--dev-panel-top, 144px) - 270px)); overflow: hidden auto; display: flex; flex-direction: column;
+}
+.dev-panel button, .dev-bar button, .dev-bar select, .dev-panel input, .dev-panel select {
+  font: inherit; color: inherit; background: #ffffff10; border: 1px solid #ffffff2e; border-radius: 3px; padding: 2px 6px;
+}
+.dev-panel button { white-space: nowrap; }
+.dev-panel button:hover, .dev-bar button:hover { background: #ffffff22; }
+.dev-panel button.dev-on, .dev-bar button.dev-on { background: var(--dev-accent); border-color: var(--dev-accent); color: #14181a; }
+.dev-panel input:focus, .dev-panel select:focus, .dev-bar select:focus { outline: 1px solid #7fdcd0; border-color: #7fdcd0; }
+.dev-panel input[type="number"] { width: 64px; flex: none; }
+.dev-panel select option, .dev-bar select option { background: #14181a; }
+.dev-panel select option:checked, .dev-bar select option:checked { background: var(--dev-accent); color: #14181a; }
+.dev-head {
+  display: flex; justify-content: space-between; align-items: center; padding: 6px 8px;
+  border-bottom: 1px solid #ffffff1c; font-weight: 700; color: var(--dev-accent); position: sticky; top: 0; background: #0e1316;
+}
+.dev-panel .dev-close { border: none; background: none; font-size: 15px; padding: 0 4px; }
+.dev-panel .dev-close .emblem { display: block; }
+.dev-notice { margin: 8px; padding: 6px 8px; border-left: 2px solid var(--dev-accent); color: #c2c8bc; }
+.dev-body { padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
+.dev-body[hidden], .dev-notice[hidden] { display: none; }
+.dev-foot { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px 8px; border-top: 1px solid #ffffff1c; }
+.dev-status { margin: 0; padding: 0 8px 6px; min-height: 16px; color: #8fa67a; overflow-wrap: anywhere; }
+.dev-status.dev-error { color: #ff7a5c; }
+.dev-row { display: flex; gap: 4px; align-items: center; }
+.dev-row select { flex: 1; min-width: 0; }
+.dev-label { width: 80px; flex: none; color: #c2c8bc; }
+.dev-small { color: #9aa196; }
+.dev-buttons { flex-wrap: wrap; }
+.dev-stack { display: flex; flex-direction: column; gap: 4px; }
+.dev-list { width: 100%; }
+.dev-kit { margin: 6px 0 0; font-size: var(--type-label); color: #7fdcd0; border-top: 1px solid #ffffff1c; padding-top: 6px; }
+.dev-ability { border: 1px solid #ffffff1a; border-radius: 4px; padding: 4px 6px; }
+.dev-ability-head { display: flex; gap: 6px; align-items: baseline; margin-bottom: 4px; }
+.dev-ability-head > :first-child { font-weight: 700; }
+.dev-ability-head button { margin-left: auto; }
+.dev-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; }
+.dev-field { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-width: 0; color: #c2c8bc; }
+.dev-field input[type="number"] { width: 54px; }
+.dev-field span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dev-panel input.dev-over { color: var(--dev-accent); border-color: var(--dev-accent); }
+.dev-tuning:empty { display: none; }
+/* The look lab (dev/look.ts): its A/B grid in the panel; over the view, unzoomed, the split's divider and labels, the
+   loupe and the frame readout. */
+.look-grid { display: grid; grid-template-columns: 96px 1fr 1fr; gap: 3px 8px; align-items: center; }
+.look-grid .dev-label { width: auto; }
+.look-grid select { min-width: 0; }
+.look-grid input[type="checkbox"] { justify-self: start; }
+.look-side { color: var(--dev-accent); font-weight: 700; }
+.look-grid.look-whole > :nth-child(3n) { opacity: .45; }
+.look-divider {
+  position: fixed; top: 0; bottom: 0; width: 16px; margin-left: -8px; z-index: var(--z-dev-grip); cursor: ew-resize; pointer-events: auto;
+  display: flex; justify-content: center; touch-action: none;
+}
+.look-divider::before { content: ""; width: 1px; height: 100%; background: #e0a54ecc; box-shadow: 0 0 0 1px #0006; }
+.look-grip {
+  position: absolute; top: 50%; width: 14px; height: 44px; margin-top: -22px; border-radius: 7px;
+  background: var(--dev-accent); border: 1px solid #14181a;
+}
+.look-divider[hidden], .look-tag[hidden], .look-loupe[hidden] { display: none; }
+.look-tag {
+  position: fixed; top: 60px; z-index: var(--z-dev-grip); pointer-events: none; padding: 2px 8px; margin: 0 10px;
+  font: var(--type-label)/1.35 "SFMono-Regular", Consolas, "Liberation Mono", monospace; color: #e8e2d4;
+  background: rgba(14, 19, 22, .85); border: 1px solid #ffffff26; border-radius: 4px; white-space: nowrap;
+}
+.look-tag.look-tag-whole { right: auto; left: 50%; transform: translateX(-50%); margin: 0; }
+.look-loupe {
+  position: fixed; left: 0; top: 0; width: 240px; height: 240px; z-index: var(--z-dev-readout); pointer-events: none;
+  border: 1px solid var(--dev-accent); box-shadow: 0 6px 24px #000a; image-rendering: pixelated;
+}
+.look-readout {
+  position: fixed; top: 34px; left: 50%; transform: translateX(-50%); z-index: var(--z-dev-grip); pointer-events: none;
+  font: var(--type-label)/1.35 "SFMono-Regular", Consolas, "Liberation Mono", monospace; color: #7fdcd0;
+  background: rgba(14, 19, 22, .85); border: 1px solid #ffffff26; border-radius: 4px; padding: 2px 8px; white-space: nowrap;
+}
+.look-panel input[type="checkbox"], .flight-tuning input[type="checkbox"] {
+  appearance: auto; -webkit-appearance: checkbox; display: inline-block; width: 14px; height: 14px; margin: 0; padding: 0;
+  flex: none; accent-color: var(--dev-accent);
+}

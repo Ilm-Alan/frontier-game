@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-mistwalker-belt.png",
+  "sha256": "18b7dd1b1c3cfa9fac7ec746a16d17c5960f11b0f70b66cb6892b09ffcc9b275",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

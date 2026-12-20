@@ -1,0 +1,14 @@
+{
+  "file": "paintings/item-mirror-rocket-launcher.png",
+  "sha256": "cdf502f971bba52e7689de0c03011ba44dbdf58b1e2055dc811142f510cb164d",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      118,
+      876
+    ],
+    "scene": true
+  }
+}

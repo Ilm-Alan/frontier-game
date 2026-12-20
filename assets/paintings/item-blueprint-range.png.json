@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-range.png",
+  "sha256": "d29daed873aeeb8a8cfe51ba694631fd42759a1109eb291843eb838ce2e0702d",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

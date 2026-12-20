@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-chewed-cable.png",
+  "sha256": "d7ec7ab19c5723e639f2c2abab0c159d4c31fad6575212803f815311b2feb1f9",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

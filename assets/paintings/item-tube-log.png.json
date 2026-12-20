@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tube-log.png",
+  "sha256": "cc42e6b4c9f74301b0abcfc6f5d1dcce93e1da375987bece6cc45080b8b05fce",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

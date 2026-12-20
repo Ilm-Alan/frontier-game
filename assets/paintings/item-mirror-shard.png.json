@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-mirror-shard.png",
+  "sha256": "6c9e6a0a4ea12b51d725c58434d327e668427ef94be925073c6df4a4722a4cbc",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

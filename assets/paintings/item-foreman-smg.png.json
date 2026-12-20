@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-foreman-smg.png",
+  "sha256": "0b83cd319b6f6689b0803c0945feb927ab96afeca906e200736d52b1362bd12e",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      164,
+      815
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-scrap-plate.png",
+  "sha256": "a5ab7f6c618f7891b5ac1c24e463f474e188b5654a0801780ffd66bc282d4270",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

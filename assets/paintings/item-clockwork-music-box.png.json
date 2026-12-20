@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-clockwork-music-box.png",
+  "sha256": "78d0c6091cd98125b0f7ea158c8c66fc342f305555416e0b9a79b4a9490d7495",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

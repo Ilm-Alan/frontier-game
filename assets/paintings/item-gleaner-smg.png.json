@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-gleaner-smg.png",
+  "sha256": "834b936f5b3bfb80c29f1ef780824f8e91b8dd5cffabdb419763edd32b8e9a79",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      70,
+      930
+    ]
+  }
+}

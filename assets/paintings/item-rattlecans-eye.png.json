@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rattlecans-eye.png",
+  "sha256": "d85682a3566e68b56aa4d93ed337f344988b175ee5d773b7cf24b09088d2d37e",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

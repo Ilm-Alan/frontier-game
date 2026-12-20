@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-survey-hand.png",
+  "sha256": "fa5f3e53cf9b02da6ab7970580f3cc7d0eee2d23fa5ae7360e9f864e01e33865",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-marshmallow.png",
+  "sha256": "e10a77b66393f9a4903c2b6ea1174924e38bc8d60c7f1273f9e18ef1bc51e8d9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

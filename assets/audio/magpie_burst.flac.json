@@ -1,0 +1,12 @@
+{
+  "file": "audio/magpie_burst.flac",
+  "sha256": "e9e9abdfc991723644cdc844b1c17dac807008c6ae43efc40f8a67adca85321a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

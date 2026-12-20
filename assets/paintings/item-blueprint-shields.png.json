@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-shields.png",
+  "sha256": "b725c2a7ef476a35ae15b6affc67ac659eca07cca28776897bcdaffb87ab22e5",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

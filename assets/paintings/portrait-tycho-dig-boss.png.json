@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-dig-boss.png",
+  "sha256": "12557888a6536d3af45b8e6d1029157e756a4f3ac9193b505f31a81b3cd3c2f6",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

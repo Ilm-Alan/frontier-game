@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-glacier-voyager.png",
+  "sha256": "f52ace8b8453782965ea25212c301a0e3d22e8dafa9b36337f009e7b7b20662f",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

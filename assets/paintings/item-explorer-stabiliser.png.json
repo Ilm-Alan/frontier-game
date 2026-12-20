@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-explorer-stabiliser.png",
+  "sha256": "7b0998acfc6b22af7a0d484ec6932784d7543014ba7759cf598ffaa58200d0ee",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

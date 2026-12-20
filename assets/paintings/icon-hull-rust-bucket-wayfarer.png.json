@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-rust-bucket-wayfarer.png",
+  "sha256": "6a3cfa6baf8db372ce6f1ee7ef3c1e7807ae8c6566ea941e1cc39372bce969c0",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

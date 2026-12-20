@@ -1,0 +1,7 @@
+{
+  "file": "paintings/thing-nine-crates.png",
+  "sha256": "233744dc03ded4ed4c835440ee691906fdf65e98b09d51d138e06b89fa4584e2",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

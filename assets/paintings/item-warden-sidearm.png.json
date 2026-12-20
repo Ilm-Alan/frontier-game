@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-warden-sidearm.png",
+  "sha256": "424107b0e69e4132c82a0c492dc0047c46480faadebd800955598e30676ab416",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      50,
+      850
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-cabin.png",
+  "sha256": "a1df8ac409602273d7226b8ee9e9becfe24f54cec0d0ca1fba66c9dd42f736dd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-locked-pistol-case.png",
+  "sha256": "4a93e9d6c9ccaa48f7b5a8166291a6ebcbe64f84b9c6a826fef96d7f7d49fdfb",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "tongyi-mai/z-image-turbo"
+}

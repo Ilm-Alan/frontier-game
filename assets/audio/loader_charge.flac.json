@@ -1,0 +1,12 @@
+{
+  "file": "audio/loader_charge.flac",
+  "sha256": "1ba07a2ab656801f6a874043031fb2e84f3506a0ebc6abffbef9abc3b17dcb2a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

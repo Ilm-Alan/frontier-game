@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-explorer-dampener.png",
+  "sha256": "46e027d730b9458687c0805866bae9985dfdda28c88a111c4c0b7f88472e0740",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cobalt-ore.png",
+  "sha256": "4fd9f56a14feeb10f518af074cc4ee2e1c9106c1c8c4c78bd9f9b5c2fccf82fb",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

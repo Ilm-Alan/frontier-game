@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-rust-bucket-wayfarer.png",
+  "sha256": "906854322c4ac1ae87a110d77c78d0ceb3d65b334d308c7a504aac4736eb32e4",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/respawn.flac",
+  "sha256": "b13f88ced90b84c56a125fa8b6eb9b0dd5c14d528c3bcfa230b8a01449d28d4a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

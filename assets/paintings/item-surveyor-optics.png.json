@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-optics.png",
+  "sha256": "eee1e3f1597704a304fbb4b0855a1ce57225ac8376aeb6e1bde1b917b17a31d7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

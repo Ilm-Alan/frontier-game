@@ -1,0 +1,411 @@
+/* One zoomed grid. In-play HUD fits; marked menu bodies and Comms history scroll vertically. */
+.hud-layout {
+  position: fixed; inset: 0; z-index: var(--z-shell); zoom: var(--ui-scale, 1);
+  display: grid; grid-template-columns: minmax(0, min(36%, 520px)) minmax(0, 1fr) minmax(0, min(28%, 360px));
+  gap: 16px; padding: 20px; box-sizing: border-box; pointer-events: none;
+  font: 400 var(--type-body)/1.4 var(--font); color: var(--text); font-variant-numeric: tabular-nums lining-nums;
+  container-type: size;
+}
+.hud-column { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+/* Comms and the menu row riding on it sit on the left rail's floor out of flow; the window row stands just above them. */
+[data-hud-slot="left-bottom"] { position: absolute; left: 0; right: 0; bottom: 0; }
+/* The dev bar (dev/index.ts) stands on that floor right of Comms, over a window reaching that low; layout.ts sets its
+   left and keeps it short of the centre band. */
+:root .hud-layout [data-hud-slot="left-bottom"] .dev-bar[data-hud-region] { position: absolute; bottom: 0; z-index: var(--z-chrome); width: max-content; }
+.hud-column-centre { justify-content: space-between; }
+:root .hud-layout :is(.top-left, .target-frame, #party-frames) {
+  max-width: min(520px, calc(var(--screen-w) * .36 - 14.4px));
+}
+[data-hud-slot] { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; overflow: visible; }
+[data-hud-slot$="-top"], [data-hud-slot$="-bottom"] { flex: none; }
+[data-hud-slot$="-body"] { flex: 1 1 0; }
+[data-hud-slot="right-body"] { position: relative; }
+/* Inventory grows upward from the bags corner, expanding leftward when the centred ground bar leaves room.
+   All eight columns remain visible: bags.ts measures the non-grid chrome, and the row-height bound converts back
+   to width using the current insets and seven four-pixel column gaps. */
+:root .hud-layout .bags-panel[data-hud-region] {
+  max-width: none;
+  width: min(max(min(28cqw, 360px), min(524px, 50cqw - 372px)),
+    calc(8 * (var(--hud-dock-room, var(--screen-h)) - var(--bag-chrome, 0px) + 4px) / var(--bag-rows, 1) + 2 * var(--window-pad) - 4px));
+}
+/* In build mode they stand above the build catalog (layout.ts `--hud-bags-floor`), never over it. */
+:root .hud-layout [data-hud-slot="right-body"] .bags-panel[data-hud-region] {
+  position: absolute; inset: auto 0 var(--hud-bags-floor, 0px) auto; z-index: var(--z-lift-2); transform-origin: bottom right; box-sizing: border-box;
+}
+/* A race beacon's briefing stands at the top of the rail over the tracker, as bags may, moving nothing; bags draw over it.
+   It keeps the full rail's width, and layout.ts zooms it whole into a narrower rail. */
+:root .hud-layout [data-hud-slot="right-body"] .rc-card[data-hud-region] {
+  position: absolute; inset: 0 0 auto auto; width: 360px; max-width: none; z-index: var(--z-lift); max-height: 100%; min-height: 0;
+}
+/* The centre column's top and footer share one band centred on the screen, not on the column between unequal rails
+   (layout.ts sets its width and shift). */
+:is([data-hud-slot="centre-top"], [data-hud-slot="centre-bottom"]) { align-self: center; width: 100%; max-width: var(--hud-centre-width, 100%); translate: var(--hud-centre-shift, 0px) 0; }
+/* Its first rows are one band in every scene: the instruments (the helm's heading, as tall as it is, nothing on foot),
+   the race row (a run's clock, where a gate's split flashes over it), then the zero-height anchor Feedback and
+   Discovery hang from. What appears in one row never moves another, and nothing depends on the scene. */
+[data-hud-slot="centre-top"] { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto var(--flash-room) 0; align-items: start; align-content: start; }
+[data-hud-slot="centre-top"] :is(.sh-heading, .hl-card, .rc-run, .rc-flash, #notice) { grid-column: 1 / -1; }
+/* The log-out countdown stands in the row under that band, centred, in every scene. */
+:root .hud-layout [data-hud-slot="centre-top"] .logout-countdown[data-hud-region] { grid-column: 1 / -1; justify-self: center; width: 300px; }
+/* Holds the band's cells, so auto-placed surfaces (prompts, cards, the countdown) start under it even when it is empty. */
+[data-hud-slot="centre-top"]::before { content: ""; grid-area: 1 / 1 / 4 / -1; }
+[data-hud-slot="centre-top"] .sh-heading { grid-row: 1; align-self: start; }
+:root .hud-layout [data-hud-slot="centre-top"] :is(.rc-run, .rc-flash)[data-hud-region] { grid-row: 2; }
+:root .hud-layout [data-hud-slot="centre-top"] #notice[data-hud-region] { grid-row: 3; position: relative; height: 0; pointer-events: none; }
+/* Invitations keep their centred width and stand below Feedback; layout.ts measures wrapped warning text. */
+:root .hud-layout [data-hud-slot="centre-top"] .party-prompt { order: 1; grid-column: 1 / -1; justify-self: center; width: min(100%, 300px); margin-top: 32px; }
+[data-hud-slot="centre-bottom"] { display: flex; align-items: center; margin-top: 12px; gap: 8px; }
+/* A carry lays the ability bar's empty slots out as drop targets without moving the window row (layout.ts), so the footer
+   stands over the windows until the carry ends, every target in reach. */
+body[data-carrying] .hud-layout [data-hud-slot="centre-bottom"] { z-index: var(--z-panel); }
+/* What floats over the footer (loss recaps, the tutorial's goal line, interaction hints, casts) stands in one stack hung
+   from the footer's top edge: the recaps on top, the goal line, the hints under it, the cast nearest the footer. None
+   moves the footer or the window row (layout.ts `above-footer`). */
+[data-hud-slot="centre-bottom"] { position: relative; }
+[data-hud-slot="above-footer"] { position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; align-items: center; gap: 8px; }
+:root .hud-layout [data-hud-slot="above-footer"] [data-hud-region] { width: max-content; max-width: 100%; order: 2; }
+:root .hud-layout [data-hud-slot="above-footer"] :is(.ship-loss, .defeat)[data-hud-region] { max-width: min(100%, 420px); order: 0; }
+/* The tutorial's goal line stands over the prompt in every scene, words only, clicked through. A prompt keeps its place
+   whether or not a goal shows, and the goal keeps its own: with no prompt under it (a hint here, or the helm's over the
+   flight block) it holds a one-line prompt's row open, 34 px and the gap. Played by touch the prompts stand in the right
+   thumb's corner instead, so the goal holds that row whatever they show. */
+:root .hud-layout [data-hud-slot="above-footer"] .tutorial-goal[data-hud-region] { order: 1; min-height: 35px; pointer-events: none; }
+:root .hud-layout:not(:has([data-hud-slot="above-footer"] > [data-hud-context]:not([hidden]) > :is(.interact-prompt, .cabin-prompt, .build-keys):not([hidden]), [data-hud-slot="centre-bottom"] > [data-hud-context]:not([hidden]) > .sh-prompts > :not([hidden]))) [data-hud-slot="above-footer"] .tutorial-goal[data-hud-region] { margin-bottom: 42px; }
+:root .hud-layout [data-hud-slot="above-footer"] .cast-bar[data-hud-region] { width: 300px; order: 3; }
+/* The helm's interact prompt stands over the flight block, where the ground's stands over the ability bar. */
+[data-hud-slot="centre-bottom"] .sh-prompts { order: -3; }
+:root .hud-layout .sh-prompts:not(:has(> :not([hidden]))) { display: none; }
+[data-hud-slot="centre-bottom"] .sh-flight { order: -2; }
+[data-hud-slot="centre-bottom"] .space-bar { order: 1; }
+[data-hud-slot="centre-bottom"] .xp-bar { order: 2; }
+/* Centred unit frames (Settings › Interface), on foot and at the helm: your frame left of the screen's centre and your
+   target's right of it, in one band over the ability bar. The band keeps its height and each frame its place whatever
+   either shows: a target, its cast, a status or a resource more moves nothing. Each frame's rows are the name (the
+   target's alone), the shields bars at one height, then your resources or its cast; statuses stand outward of each
+   frame beside its shields, yours to the left, the target's to the right. */
+[data-hud-slot="centre-frames"] { display: grid; grid-template-columns: repeat(2, 190px); column-gap: 24px; justify-content: center; align-items: start; order: -1; width: 100%; height: 76px; }
+[data-hud-slot="centre-frames"]:not(:has(> [data-hud-context]:not([hidden]) > [data-hud-region]:not([hidden]))) { display: none; }
+:root .hud-layout [data-hud-slot="centre-frames"] [data-hud-region] {
+  position: relative; display: grid; grid-template-rows: 20px 18px; grid-auto-rows: auto; row-gap: 3px; align-content: start;
+  grid-row: 1; width: 190px; height: 76px; padding: 0; overflow: visible;
+}
+:root .hud-layout [data-hud-slot="centre-frames"] :is(.self-bar, .fh-compact) { grid-column: 1; }
+:root .hud-layout [data-hud-slot="centre-frames"] .target-frame { grid-column: 2; }
+[data-hud-slot="centre-frames"] [data-hud-region] > .unit-head { grid-row: 1; min-height: 0; height: 20px; gap: 5px; }
+[data-hud-slot="centre-frames"] .fh-compact > .unit-head { visibility: hidden; }
+[data-hud-slot="centre-frames"] [data-hud-region] > :is(.meter, .self-shields, .space-target-bars) { grid-row: 2; }
+[data-hud-slot="centre-frames"] [data-hud-region] > :is(.player-resources, .target-cast, .fh-deep-space) { grid-row: 3; }
+/* The frames speak in the HUD's own steps: the name at the body size, every number and word in a bar at the label's. */
+[data-hud-slot="centre-frames"] .unit-head .name { font-size: var(--type-body); line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+[data-hud-slot="centre-frames"] .unit-head .level { font-size: var(--type-label); }
+[data-hud-slot="centre-frames"] .unit-head > .plate-rank .emblem { width: 16px; height: 16px; }
+[data-hud-slot="centre-frames"] .unit-head .level-label { display: none; }
+/* Bars carry a small percent alone; a wreck's keeps its word. */
+:root .hud-layout [data-hud-slot="centre-frames"] .meter:is(.shields, .health) .track { height: 18px; }
+[data-hud-slot="centre-frames"] .self-shields, [data-hud-slot="centre-frames"] .self-shields .meter { display: block; width: 100%; }
+[data-hud-slot="centre-frames"] .space-target-bars { gap: 3px; }
+:root .hud-layout [data-hud-slot="centre-frames"] .meter:is(.shields, .health) .reading { display: none; }
+:root .hud-layout [data-hud-slot="centre-frames"] .target-frame[data-disposition="wreck"] .meter .reading { display: flex; inset: 0 5px; font-size: var(--type-label); }
+:root .hud-layout [data-hud-slot="centre-frames"] .meter .percent { inset: 0 5px; font-size: var(--type-label); }
+/* Your resource reads as on the full frame, its name and what is left, small. */
+[data-hud-slot="centre-frames"] .player-resources { gap: 2px; width: 100%; }
+:root .hud-layout [data-hud-slot="centre-frames"] .player-resources .meter:is(.focus, .energy) .track { height: 16px; }
+:root .hud-layout [data-hud-slot="centre-frames"] .player-resources .meter:is(.focus, .energy) .reading { inset: 0 5px; font-size: var(--type-label); }
+[data-hud-slot="centre-frames"] .surge { justify-content: flex-start; min-height: 0; padding: 1px 2px; }
+[data-hud-slot="centre-frames"] .surge .pips { gap: 5px; padding: 1px; }
+[data-hud-slot="centre-frames"] .surge .pip { width: 7px; height: 7px; }
+[data-hud-slot="centre-frames"] .fh-deep-space { padding: 0; font-size: var(--type-label); }
+:root .hud-layout [data-hud-slot="centre-frames"] .target-cast { min-height: 16px; grid-template-columns: minmax(0, 1fr); }
+[data-hud-slot="centre-frames"] .target-cast .cast-art { display: none; }
+:root .hud-layout [data-hud-slot="centre-frames"] .target-cast :is(.track, .cast-head) { grid-area: 1 / 1; min-height: 16px; }
+[data-hud-slot="centre-frames"] .target-cast .cast-head { padding: 0 5px; font-size: var(--type-label); line-height: 1; }
+[data-hud-slot="centre-frames"] .cast-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+:root .hud-layout [data-hud-slot="centre-frames"] .statuses { --chip: 22px; position: absolute; top: 21px; display: flex; width: 130px; }
+:root .hud-layout [data-hud-slot="centre-frames"] .statuses > .status { --chip: 22px; }
+[data-hud-slot="centre-frames"] .self-bar > .statuses { right: calc(100% + 8px); flex-direction: row-reverse; }
+[data-hud-slot="centre-frames"] .target-frame > .statuses { left: calc(100% + 8px); }
+/* Your own cast, over the band, names its ability at the size your target's cast does beside it. */
+:root .hud-layout[data-centred] .cast-bar[data-hud-region] .cast-head { font-size: var(--type-label); }
+/* The ship's frame holds its deep-space line's place while out of deep space, so crossing over moves nothing. */
+:root .hud-layout .fh-defense > .fh-deep-space[hidden] { display: block !important; visibility: hidden; }
+:root [data-hud-context] { display: contents !important; position: static; zoom: 1; }
+:root [data-hud-context][hidden], .hud-layout [hidden] { display: none !important; }
+:root .hud-layout [data-hud-region] {
+  position: relative; inset: auto; translate: none; transform: none; zoom: 1;
+  width: 100%; max-width: 100%; min-width: 0; min-height: 0; margin: 0;
+  box-sizing: border-box; overflow: visible; pointer-events: auto; flex-shrink: 0;
+}
+.hud-layout [data-hud-region] > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+/* The title strip reaches the casing's inner edge through the content inset. */
+:root .hud-layout [data-hud-region] > .panel-head { max-width: none; }
+:root .hud-layout :is(.panel, .hud-tracker-rail)[data-hud-region] {
+  display: flex; flex-direction: column; flex: none; min-height: 0; max-height: none;
+  container-type: inline-size;
+}
+/* Reference windows and loot stack from the left at the board's width.
+   The menu is centred. Inventory retains its own corner.
+   Windows share one top edge just under the player frames' bars, over their buffs, and draw over the HUD beneath it. */
+.hud-layout { --window-width: 480px; }
+:root .hud-layout :is(.dialog-panel, .questlog-panel, .transporter-panel, .vendor-panel, .trade-panel, .loot-panel, #social-panel)[data-hud-region] {
+  --window-width: min(440px, calc(var(--hud-window-room, var(--screen-h)) - 72px + 2 * var(--window-pad) + 20px));
+}
+/* A person's conversation and shop carry their framed portrait (hud.css .conversation-split): wider by its width. The
+   rule above takes #social-panel's id weight through :is(), so this one names the same id to outrank it. */
+:root .hud-layout :is(.dialog-panel, .vendor-panel):not(#social-panel)[data-hud-region]:has(.portrait-column:not([hidden])) {
+  --window-width: min(640px, calc(var(--hud-window-room, var(--screen-h)) - 72px + 2 * var(--window-pad) + 216px));
+}
+/* A thing worked carries its smaller square picture, so its window is narrower than a person's. */
+:root .hud-layout .dialog-panel:not(#social-panel)[data-hud-region]:has(.portrait-column.thing-picture:not([hidden])) {
+  --window-width: min(520px, calc(var(--hud-window-room, var(--screen-h)) - 72px + 2 * var(--window-pad) + 176px));
+}
+
+:root .hud-layout [data-hud-slot="windows"] :is(.dialog-panel, .vendor-panel):not(#social-panel)[data-hud-region]:has(.portrait-column:not([hidden], .item-offer-icon)) {
+  align-self: center;
+}
+/* The character (580 wide) and Ship (720) windows are their boards' fixed arrangements; where the row's width, or the
+   character board's reach under the row (it may cover Comms, never a footer the row ends above) or the Ship window's
+   room above the menu buttons, cannot hold one, index.ts zooms the whole window down to fit. */
+:root .hud-layout .character-panel[data-hud-region] { --window-width: 580px; max-width: none; }
+:root .hud-layout .ship-panel[data-hud-region] { --window-width: 720px; max-width: none; }
+[data-hud-slot^="windows"] { position: absolute; z-index: var(--z-windows); flex-direction: row; gap: 16px; }
+[data-hud-slot="windows"] {
+  left: 20px; top: var(--hud-windows-top, 20px); right: var(--hud-windows-right, 20px);
+  bottom: var(--hud-windows-bottom, 20px); justify-content: flex-start; align-items: flex-start;
+}
+[data-hud-slot="windows-centre"] { z-index: var(--z-panel); inset: 20px; align-items: center; justify-content: center; }
+/* Windows fit their content up to the dock's height; a merchant caps at its shelf limit and scrolls its stock. */
+:root .hud-layout [data-hud-slot^="windows"] .panel[data-hud-region] { flex: none; width: var(--window-width); height: auto; max-height: 100%; }
+:root .hud-layout [data-hud-slot^="windows"] .completion-panel[data-hud-region] { --window-width: 580px; height: min(540px, var(--hud-dock-room, 100%)); max-width: 100%; }
+:root .hud-layout .ground-hud[data-scene="helm"] .top-left > *,
+:root .hud-layout .ground-hud:not([data-scene="zone"]) .top-centre > :not(.logout-countdown) { display: none; }
+:root .hud-layout .panel[data-hud-region] { padding: var(--window-pad); gap: 8px; }
+:root .hud-layout .panel[data-hud-region] { min-height: 0; }
+[data-hud-slot="left-top"] { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px; }
+[data-hud-slot="left-units"] { grid-column: 1; flex: none; order: 1; }
+:root .hud-layout [data-hud-slot="left-top"] > [data-hud-context] > :is(.top-left, .fh-defense) { grid-column: 1; grid-row: 1; }
+:root .hud-layout [data-hud-slot="left-top"] .target-frame[data-hud-region] { position: absolute; top: 0; left: calc(50% + 4px); width: calc(50% - 4px); }
+:root .hud-layout .top-left { display: flex; flex-direction: column; }
+/* The self frame is the band layout.ts reserves for it (FRAME_BAND) whatever it shows, so the party frames under it
+   never move; further rows run on over them. Aboard, its one buff row is held even when empty. */
+:root .hud-layout .top-left > .player-frame:not([data-aboard]) { height: var(--hud-frame-band); }
+:root .hud-layout .player-frame[data-aboard] > .statuses { display: flex; min-height: 30px; }
+:root .hud-layout:is([data-scene="HELM"], [data-scene="INTERIOR"]) [data-hud-slot="left-top"] > [data-hud-context] > .top-left { grid-column: 1 / -1; grid-row: 2; }
+/* Fixed-page docks reserve their intrinsic height before neighbours share the rail. */
+:root .hud-layout :is(.character-panel, .ship-panel, .trade-panel)[data-hud-region] {
+  flex: none; min-height: max-content; max-height: none;
+}
+:root .hud-layout :is(.character-panel, .ship-panel, .trade-panel) > .hud-panel-body {
+  padding: 0; margin: 0;
+}
+:root .hud-layout :is(.character-panel, .ship-panel)[data-hud-region] { gap: 8px; }
+:root .hud-layout :is(.character-panel, .ship-panel) .hud-panel-body { overflow: visible; scrollbar-gutter: auto; flex: none; gap: 4px; }
+.character-panel .panel-head h2 { overflow-wrap: anywhere; }
+:root .hud-layout .rc-card > .hud-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+:root .hud-layout .rc-card > .hud-panel-body > * { flex-shrink: 0; }
+/* Tall menus keep their headers and actions outside a bounded, scrolling body. */
+:root .hud-layout :is(.dialog-panel, .questlog-panel, .vendor-panel, .transporter-panel, .loot-panel, .completion-panel, #social-panel)[data-hud-region] {
+  max-height: var(--hud-dock-room, 100%); min-height: 0;
+}
+:root .hud-layout :is(.dialog-panel, .questlog-panel, .vendor-panel, .transporter-panel, .loot-panel, .completion-panel, #social-panel) > .hud-panel-body {
+  flex: 1 1 auto; min-height: 0;
+}
+:root .hud-layout :is(.dialog-panel, .questlog-panel, .vendor-panel, .transporter-panel, .loot-panel, .completion-panel, #social-panel) > .hud-panel-body > :is([data-scroll], .dialog-body, .log-body, .friends-section, .completion-book) {
+  flex: 1 1 auto; min-height: 0;
+}
+:root .hud-layout [data-scroll] {
+  min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden;
+  pointer-events: auto;
+  grid-auto-rows: max-content;
+}
+/* Keep the vertical grab lane stable and inside the five-pixel window casing. The body may recover only the
+   unused content inset, never the rim; narrow insets cannot turn that recovery into a positive margin. */
+:root .hud-layout .panel > .hud-panel-body:has([data-scroll]),
+:root #settings-panel > .settings-section { max-width: none; margin-right: calc(-1 * min(var(--scrollbar), max(0px, var(--window-pad) - 5px))); }
+/* Settings' tab strip and footer end where its groups do: short of the window's inset by the part of the lane the
+   section could not recover. Its end tabs stand flush with the groups' edges, so the strip has no end padding. */
+:root #settings-panel > :is(.settings-tabs, .settings-foot) { margin-right: calc(var(--scrollbar) - min(var(--scrollbar), max(0px, var(--window-pad) - 5px))); }
+:root #settings-panel > .settings-tabs { padding: 0; }
+/* Only the reading surface recovers the scrollbar inset; introductions and the book keep symmetric edges. The Ship
+   window's only scroller is its left list, so recovering the inset would push its right panels into the rim. */
+:root .hud-layout :is(.completion-panel, .ship-panel) > .hud-panel-body:has([data-scroll]) { margin-right: 0; }
+:root .hud-layout :is(.dialog-panel, .vendor-panel) > .hud-panel-body:has([data-scroll]) { padding-right: min(var(--scrollbar), max(0px, var(--window-pad) - 5px)); }
+:root .hud-layout :is(.dialog-panel .quest-sections, .dialog-panel .conversation-menu, .vendor-panel .offer-list) { margin-right: calc(-1 * min(var(--scrollbar), max(0px, var(--window-pad) - 5px))); }
+/* A person's menu scrolls inside their window's fixed height, as a quest's sections do. */
+:root .hud-layout .dialog-body > .conversation-menu { flex: 1 1 auto; min-height: 0; }
+:root .hud-layout .dialog-body > :not(.quest-sections, .npc-quest-detail, .conversation-menu),
+:root .hud-layout .log-detail > :not(.quest-sections) { flex: none; }
+/* A merchant fits its stock: a short shelf list stays a short window, and only a catalogue beyond the band's height
+   scrolls under its heading. */
+:root .hud-layout .panel.vendor-panel[data-hud-region] { max-height: min(600px, var(--hud-dock-room, 100%)); }
+:root .hud-layout .vendor-panel > .hud-panel-body > .offer-list { flex: 1 1 auto; min-height: 0; min-width: 0; }
+:root .hud-layout .completion-panel .panel-head h2 { flex: 1; }
+:root .hud-layout .panel :is(.panel-head, .panel-foot) { flex: none; }
+.hud-panel-body {
+  display: flex; flex: none; flex-direction: column; gap: 8px; min-height: 0; min-width: 0;
+  overflow: visible; overflow-wrap: anywhere; padding: 0; margin: 0;
+}
+.hud-panel-body > * { flex-shrink: 0; min-width: 0; max-width: 100%; }
+/* The panel body's gap already separates category tabs from their content. */
+:root .hud-layout .panel .tabs { margin: 0; }
+:root .hud-layout .hud-tracker-rail { flex: none; }
+:root .hud-layout .quest-tracker { min-height: 0; overflow: visible; padding: 4px 0; }
+:root .hud-layout #party-frames { width: 100%; }
+:root .hud-layout #chat-panel { display: flex; flex-direction: column; height: auto; }
+:root .hud-layout #chat-messages { flex: none; min-width: 0; overflow-y: auto; overflow-x: hidden; overflow-wrap: anywhere; }
+/* Menu buttons sit directly above Comms and span exactly its width, both edges flush with its casing; the square buttons
+   share what the gaps leave. */
+:root .hud-layout #buttons {
+  display: flex; flex-wrap: nowrap; box-sizing: border-box; width: min(100%, var(--chat-width)); order: -1;
+  gap: 8px; padding: 0; margin-bottom: -6px;
+}
+:root .hud-layout #buttons button { flex: 1 1 0; width: auto; min-width: 0; min-height: 0; aspect-ratio: 1; }
+:root[data-buttons-hidden] .hud-layout #buttons { display: none; }
+:root .hud-layout :is(.party-prompt, .sh-prompts, .sh-prompt, .interact-prompt, .hl-card, .rc-card) { overflow-wrap: anywhere; white-space: normal; }
+:root .hud-layout .party-prompt-buttons button { flex: 0 1 auto; width: auto; }
+:root .hud-layout .top-centre { align-items: stretch; }
+:root .hud-layout #notice .discovery { width: fit-content; max-width: 100%; }
+:root .hud-layout .rc-flash:not(.shown) { display: none; }
+:root .hud-layout .sh-tape { width: 100%; }
+/* Centre plates keep their own silhouette without losing the grid's narrow-screen bound. The heading ruler stays small
+   beside the throttle ladder: heading is glanced at, speed watched. */
+:root .hud-layout .sh-heading { width: min(100%, 360px); justify-self: center; }
+:root .hud-layout [data-hud-slot="centre-top"] .hl-card {
+  grid-column: 1 / -1; width: fit-content; max-width: min(100%, 480px); justify-self: center; overflow-wrap: anywhere;
+}
+:root .hud-layout [data-hud-slot="centre-top"] .hl-card { min-width: min(100%, 420px); }
+:root .hud-layout .sh-prompts .sh-prompt { max-width: 100%; white-space: normal; text-align: center; }
+:root .hud-layout :is(.sh-prompt, .interact-prompt) kbd { flex: none; }
+:root .hud-layout .sh-flight { padding-inline: 12px; }
+:root .hud-layout .space-bar { flex-wrap: wrap; }
+
+:root .hud-layout [data-hud-slot="centre-bottom"] .xp-bar { width: var(--bar-width); min-width: 0; max-width: 100%; }
+:root .hud-layout .sh-flight { max-width: 380px; justify-self: center; }
+:root .hud-layout .fh-defense { max-width: 100%; }
+:root .hud-layout :is(.hud-bar, .bar-row, .self-bar, .self-shields) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+:root .hud-layout :is(.bottom-centre > .hud-bar, .bar-row) { align-self: stretch; }
+:root .hud-layout .tiles { flex-wrap: nowrap; justify-content: center; align-self: stretch; min-width: 0; max-width: 100%; }
+:root .hud-layout .tile { flex: none; }
+:root .hud-layout :is(.player-resources, .meter.focus, .meter.energy, .self-shields .meter) { min-width: 0; max-width: 100%; }
+/* Both six-slot offers stay side by side even in the narrow left rail. */
+:root .hud-layout .trade-panel[data-hud-region] { gap: 8px; }
+:root .hud-layout .trade-panel .hud-panel-body { overflow: visible; scrollbar-gutter: auto; flex: none; gap: 8px; }
+:root .hud-layout .trade-panel .panel-head h2 { overflow-wrap: anywhere; }
+@container (max-height: 600px) {
+  :root .hud-layout .target-frame { padding: 6px; gap: 4px; }
+  :root .hud-layout :is(.trade-panel, .completion-panel)[data-hud-region] { gap: 4px; }
+  .hud-column, [data-hud-slot] { gap: 8px; }
+  :root .hud-layout [data-hud-slot="centre-top"] { gap: 4px; }
+  :root .hud-layout [data-hud-slot="centre-bottom"] { margin-top: 0; }
+  :root .hud-layout #buttons { gap: 4px; }
+  :root .hud-layout .hl-card { padding: 8px 12px; }
+  :root .hud-layout .hl-card-pay { font-size: 30px; }
+}
+/* Inventory always shows every slot, never paged or scrolled: where the dock room cannot hold full-width rows, the
+   window narrows until its rows fit (its width, above). */
+:root .hud-layout .bags-panel[data-hud-region] { gap: 4px; }
+/* A title strip needs no decorative-rule clearance above the first slot row. */
+:root .hud-layout .bags-panel .hud-panel-body { gap: 4px; }
+:root .hud-layout .bags-side { gap: 4px; }
+:root .hud-layout .bag-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; width: 100%; }
+:root .hud-layout .bags-panel .bag-grid .slot { box-sizing: border-box; min-height: 0; width: 100%; height: auto; aspect-ratio: 1; }
+:root .hud-layout .bag-sockets .slot { box-sizing: border-box; min-height: 0; width: 38px; height: 38px; }
+:root .hud-layout .bags-panel .bag-stats { gap: 2px; font-size: var(--type-label); }
+:root .hud-layout .bags-panel .salvage { padding: 0; }
+/* Narrow bags (layout.ts measures them) pack their header tighter. */
+:root .hud-layout .bags-panel[data-narrow] .panel-head { gap: 4px; }
+:root .hud-layout .bags-panel[data-narrow] .bag-stats { gap: 0; }
+:root .hud-layout .bags-panel[data-narrow] .bag-sockets { gap: 3px; }
+:root .hud-layout .bags-panel[data-narrow] .bag-sockets .slot { width: 20px; height: 20px; }
+:root .hud-layout .bags-panel[data-narrow] .close { width: 22px; min-width: 22px; }
+.tracker-heading { display: flex; align-items: start; justify-content: flex-end; gap: 8px; }
+.tracker-heading strong { flex: 0 1 auto; min-width: 0; }
+:root .hud-layout .space-bar.hud-bar { gap: 8px; padding: 0; }
+:root .hud-layout .space-bar .tile { box-sizing: border-box; }
+@container (max-height: 600px) {
+  :root .hud-layout .bags-panel .hud-panel-body,
+  :root .hud-layout .bags-side { gap: 4px; }
+}
+
+/* ------------------------------------------------------------------------------------------------ a phone's screen */
+/* The HUD stands inside the display's cut-outs and home bar (hud.css --safe-*); the world draws under them. */
+.hud-layout { inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
+[data-hud-slot="thumbs"], [data-hud-slot="touch-corner"], [data-hud-slot="touch-menu"] { display: none; }
+/* Played by touch (input/touch.ts), a thumb has a corner each. On the left rail's floor the stick stands under Comms
+   with the menu's opener beside it; on the right rail's the right thumb's corner, the pad with the ability bar round it
+   (input/touch.css sizes it), the bags above it (layout.ts). */
+:root[data-touch]:not([data-tall]) .hud-layout [data-hud-slot="left-bottom"] {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; justify-items: start; column-gap: 12px;
+}
+:root[data-touch]:not([data-tall]) .hud-layout #chat-panel[data-hud-region] { grid-area: 1 / 1 / 2 / -1; }
+:root[data-touch]:not([data-tall]) .hud-layout #touch-stick[data-hud-region] { grid-area: 2 / 1; }
+:root[data-touch]:not([data-tall]) .hud-layout #touch-menu-button[data-hud-region] { grid-area: 2 / 2; }
+:root[data-touch] .hud-layout [data-hud-slot="touch-corner"]:has(#touch-pad:not([hidden])) { display: block; flex: none; }
+[data-hud-slot="touch-corner"] { position: relative; }
+:root[data-touch] .hud-layout [data-hud-slot="right-body"] > [data-hud-slot="touch-corner"] { position: absolute; inset: auto 0 0 auto; }
+/* The menu the opener opens (touch.ts, `data-touch-menu` while open): one casing over the opener's row holding the XP
+   bar, the menu buttons and the scene's own actions, over the windows as a menu is. Its pieces are a thumb's size on any
+   screen, as the stick is (input/touch.css). */
+:root[data-touch][data-touch-menu] .hud-layout [data-hud-slot="touch-menu"] {
+  position: absolute; z-index: var(--z-menu); left: var(--touch-menu-left, 20px); bottom: var(--touch-menu-bottom, 20px);
+  display: flex; flex-direction: column; gap: calc(10px / var(--ui-scale, 1)); padding: calc(12px / var(--ui-scale, 1));
+  pointer-events: auto;
+}
+:root[data-touch] .hud-layout .build-catalog { --catalog-clear: 150px; }
+[data-hud-slot="centre-notice"] { display: none; }
+
+/* The tall layout (settings.ts tallLayout: a phone held upright) has no rails beside a centre band, so it stacks, every
+   surface keeping one place here too: the unit frames across the top with the party under yours; the instruments' band;
+   a band of fixed height with Comms on the left and the tracker on the right (it draws the quests that fit); the open
+   view, where Feedback, Discovery and invitations hang from its top and the bags stand on its floor; the footer across
+   the screen, the menu buttons under the XP bar; and last the thumbs' row: the stick with the menu's opener over it, and
+   the right thumb's corner, which the row is as tall as. */
+:root[data-tall] .hud-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 180px minmax(0, 1fr) auto auto; row-gap: 8px;
+}
+:root[data-tall] .hud-layout > .hud-column { display: contents; }
+:root[data-tall] .hud-layout [data-hud-slot="left-top"] { grid-area: 1 / 1 / 2 / -1; }
+:root[data-tall] .hud-layout :is(.top-left, .target-frame, #party-frames) { max-width: none; }
+/* A party stands two abreast under both frames: four rows down one side would take the height the view needs. */
+:root[data-tall] .hud-layout [data-hud-slot="left-units"] { grid-column: 1 / -1; }
+:root[data-tall] .hud-layout #party-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+/* On foot the instruments' band holds nothing (the heading and a race's clock are the helm's), and a tall screen has no
+   height to keep it open for them. */
+:root[data-tall] .hud-layout [data-hud-slot="centre-top"] { grid-area: 2 / 1 / 3 / -1; }
+:root[data-tall] .hud-layout:not([data-scene="HELM"]) [data-hud-slot="centre-top"] { grid-template-rows: auto 0 0; }
+:root[data-tall] .hud-layout [data-hud-slot="left-bottom"] { grid-area: 3 / 1; position: static; align-self: start; }
+:root[data-tall] .hud-layout [data-hud-slot="right-body"] { grid-area: 3 / 2; }
+:root[data-tall] .hud-layout [data-hud-slot="centre-notice"] {
+  grid-area: 4 / 1 / 5 / -1; align-self: start; position: relative; display: grid; justify-items: center; pointer-events: none;
+}
+:root[data-tall] .hud-layout [data-hud-slot="centre-notice"] #notice[data-hud-region] { position: relative; height: 0; pointer-events: none; }
+:root[data-tall] .hud-layout [data-hud-slot="centre-notice"] .party-prompt { width: min(100%, 300px); margin-top: 32px; }
+:root[data-tall] .hud-layout [data-hud-slot="centre-bottom"] { grid-area: 5 / 1 / 6 / -1; margin-top: 0; }
+:root[data-tall]:not([data-touch]) .hud-layout #buttons[data-hud-region] { order: 3; width: min(100%, 440px); margin: 0; }
+:root[data-tall] .hud-layout [data-hud-slot="thumbs"]:has(> [data-hud-context]:not([hidden]) > :not([hidden])) {
+  grid-area: 6 / 1 / 7 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; justify-items: start; gap: 8px 12px;
+}
+:root[data-tall] .hud-layout [data-hud-slot="thumbs"] #touch-menu-button[data-hud-region] { grid-area: 1 / 1; }
+:root[data-tall] .hud-layout [data-hud-slot="thumbs"] #touch-stick[data-hud-region] { grid-area: 2 / 1; }
+/* Over the corner, room for the action button's one line of words (input/touch.css), held whether or not a prompt shows;
+   at the helm more, so the words stand clear of the speed and its gauge over them. */
+:root[data-tall] .hud-layout [data-hud-slot="thumbs"] > [data-hud-slot="touch-corner"] { grid-area: 1 / 3 / 3 / 4; margin-top: 32px; }
+:root[data-tall] .hud-layout [data-hud-slot="thumbs"] > [data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]) { margin-top: 44px; }
+/* The bags open from the view's floor across the screen (layout.ts sets their floor under the band they belong to), and
+   over a window: a window and the bags cannot stand side by side here, and what is sold, traded or worn is in the bags. */
+:root[data-tall] .hud-layout .bags-panel[data-hud-region] {
+  z-index: calc(var(--z-windows) + 1);
+  width: min(100cqw - 40px, 560px,
+    calc(8 * (var(--hud-dock-room, var(--screen-h)) - var(--bag-chrome, 0px) + 4px) / var(--bag-rows, 1) + 2 * var(--window-pad) - 4px));
+}
+/* The maps take the screen's width, where the wide layout leaves them the rails' room on each side. */
+:root[data-tall] { --map-window-width: calc(var(--screen-w) - 40px); --map-window-height: min(556px, calc(var(--screen-h) - 240px)); }
+/* The build catalog stands in the action bar's place across the footer, shrinking whole to the screen's width. */
+:root[data-tall] .hud-layout .build-catalog.hud-bar {
+  --room: var(--hud-centre-width, 0px); --fit: min(1, var(--room) / var(--width));
+  position: relative; bottom: auto; left: auto; align-self: center;
+}
+/* Played by touch on a wide screen they take all the room right of the centre band, for slots a finger finds. */
+:root[data-touch]:not([data-tall]) .hud-layout .bags-panel[data-hud-region] {
+  width: min(max(min(28cqw, 360px), min(524px, 50cqw - var(--hud-centre-width, 0px) / 2 - 36px)),
+    calc(8 * (var(--hud-dock-room, var(--screen-h)) - var(--bag-chrome, 0px) + 4px) / var(--bag-rows, 1) + 2 * var(--window-pad) - 4px));
+}

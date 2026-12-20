@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-cell-dump.png",
+  "sha256": "ded2fb53ddd94e5cba77e7499f2e95658f0f17409d4429ec48b2bef84c9a2fa9",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

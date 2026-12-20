@@ -1,0 +1,12 @@
+{
+  "file": "audio/loot_take.flac",
+  "sha256": "6ee76f61ad9291d41b0b3c29416d29b3c942bbd7a2bd78f66db57a87b169ec0c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

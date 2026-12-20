@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-orchard-pioneer.png",
+  "sha256": "405cdb858cc164a8b6f9d8a90025effc2205dc8cb31dc9e8879edc338a0083f0",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

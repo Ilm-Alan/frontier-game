@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_cabin_felt.flac",
+  "sha256": "c16926aafb066e1f2935c023a75e29d0ff6332582fa28f661ce433b5014f33bd",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-palladium-ore.png",
+  "sha256": "988d7ebac3abd58cd8f544906b09014ca6b150e4004ce86662ee5654e0c40443",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

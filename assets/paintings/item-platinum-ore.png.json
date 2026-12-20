@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-platinum-ore.png",
+  "sha256": "c913f8dbe6cd249f1f7a6a964f666caa494b86ac9c03927cc02ac6ac52e200f7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-flare.png",
+  "sha256": "2052d64edf5043429b3cd9607aeb9860038c131dda03a628d8e7dcae141c2d73",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

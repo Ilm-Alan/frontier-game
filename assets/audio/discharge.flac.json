@@ -1,0 +1,12 @@
+{
+  "file": "audio/discharge.flac",
+  "sha256": "b91902ec3f3afb04149dee9d1db2bb71b85be7a0f1b577cdf0cce2bf624d2434",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

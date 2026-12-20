@@ -1,0 +1,12 @@
+{
+  "file": "audio/auto_shove.flac",
+  "sha256": "8b07bdb877df1b7b80fb23599f8a41b411bdffe51128509116cec696e301f58e",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/bolt_rock.flac",
+  "sha256": "59d0d1a58f7a5a090d9ea9919f76fae83a6333a15a60fe14b5b19a1aa201a219",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

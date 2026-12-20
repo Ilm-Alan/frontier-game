@@ -1,0 +1,12 @@
+{
+  "file": "audio/enemy_gun.flac",
+  "sha256": "6ff9d226efe9c15fc832e1b4e05cd030320e463759391c99e46966843aad0165",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

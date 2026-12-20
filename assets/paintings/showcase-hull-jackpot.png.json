@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-jackpot.png",
+  "sha256": "f94fbad27bed105027b3cd0a8a5af392a8f26c7fff4d4ff6a9eb414e19d61f07",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

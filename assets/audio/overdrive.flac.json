@@ -1,0 +1,12 @@
+{
+  "file": "audio/overdrive.flac",
+  "sha256": "87f53189b66500a7e21a626db68719193a0da3ce3a13cf5414dabe27829c921c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

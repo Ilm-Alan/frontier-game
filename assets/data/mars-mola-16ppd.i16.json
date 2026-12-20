@@ -1,0 +1,10 @@
+{
+  "file": "data/mars-mola-16ppd.i16",
+  "sha256": "d1cb5b51cdd356c30f7aab224d3f6fc3c98d1bb6b3d7f03b6d283aeb771d21b4",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://pds-geosciences.wustl.edu/mgs/urn-nasa-pds-mgs_mola_topography_derived/meg016/megt90n000eb.img"
+  },
+  "note": "NASA/GSFC Mars Global Surveyor MOLA MEGDR topography, product MEGT90N000EB, version 2.0 (2003). Native 5760x2880 elevation above the GMM3 areoid in metres, not shaded imagery. Converted from big-endian to little-endian signed 16-bit integers and rotated by 2880 columns from 0..360 to -180..180 east longitude. North to south, cell-centred 0.0625-degree samples; range -8177..21171 m. No resampling or invented relief. Label: https://pds-geosciences.wustl.edu/mgs/urn-nasa-pds-mgs_mola_topography_derived/meg016/megt90n000eb.lbl . Description: https://pds-geosciences.wustl.edu/missions/mgs/megdr.html . build/textures/mars.ts derives unlit surface normals before quantising height."
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tubewall-plating.png",
+  "sha256": "d5ac8ac530aa1ce064bf50148a1593e9070bb87c54be539b78c6ac2a712beb4a",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

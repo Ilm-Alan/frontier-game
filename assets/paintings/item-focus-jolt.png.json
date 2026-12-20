@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-focus-jolt.png",
+  "sha256": "53dfcb96e7c69805aab75e36dcb5cf65275cfdffe77a2e3559a587511e8e456e",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "black-forest-labs/flux.2-klein-4b"
+}

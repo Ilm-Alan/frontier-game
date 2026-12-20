@@ -1,0 +1,10 @@
+{
+  "file": "data/venus-magellan-topography-8192.i16",
+  "sha256": "0c8daf2e53558e9b4cf9952e340f491b7fe1b889df80e023305e9c600c3070bb",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif"
+  },
+  "note": "NASA Magellan GTDR-SINUS.3;2 version 2 (1997), Peter Ford, Gordon Pettengill, Fang Liu and Joan Quigley (MIT), Magellan Team; distributed by USGS Astrogeology. Product and attribution: https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m . This is separate measured radar altimetry, not SAR intensity or a shaded photoproduct. Native 8192x4096 signed 16-bit metre elevations above the 6,051,000 m Venus reference sphere, converted to little-endian; range -2951..11687 m. USGS Simple Cylindrical / Equirectangular, planetocentric latitude, east-positive longitude -180..180, north to south, cell-centred 360/8192-degree spacing. Original GeoTIFF affine: [4641.0589,0,-19009777.2544,0,-4641.0589,9504888.6272]; bounds round to +/-180.00000102 degrees. No spatial resampling of measured cells. Original nodata -32768 covers 8.288097381591797 percent of cells. Only missing cells are filled by GDAL four-direction inverse-distance interpolation, maximum search distance 1024 pixels, three smoothing iterations, with 1024-column periodic longitude halos. Measured latitude coverage occupies rows 87..4009 inclusive. Unmeasured polar rows linearly fade the nearest filled boundary row toward its longitude mean at each pole, adding no terrain detail. Interpolated swaths and caps are rendering estimates, not new observations; all measured cells remain unchanged. Rounded to metre precision after filling. build/textures/venus.ts derives normals before packed-height quantization, using fourfold vertical exaggeration, height=metres*4/6051000 radii; alpha=0.5+height/0.02. No radar-derived elevation or baked optical illumination."
+}

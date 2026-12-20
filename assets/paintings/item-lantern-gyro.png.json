@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lantern-gyro.png",
+  "sha256": "e69ed83a73ffdb01b6904d4f97938b027b8561fb4c8abd46449a77536bfdc41a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

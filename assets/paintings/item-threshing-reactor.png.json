@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-threshing-reactor.png",
+  "sha256": "ab9f988a84213447558cc4833180ff06b0bbb5894fbf9bd06025a67f17ce381f",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

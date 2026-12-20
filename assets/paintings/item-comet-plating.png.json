@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-comet-plating.png",
+  "sha256": "9773a439a18912caf53fc96427f5a863573c2d32e127a553347c5d0bc6637e10",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

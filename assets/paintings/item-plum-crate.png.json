@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-plum-crate.png",
+  "sha256": "1b4ec6df98a5ba66f7aef7e6a4fa2b6eedd2ec223cd744e8c1e57b7c1001b065",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

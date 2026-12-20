@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-volley.png",
+  "sha256": "d462e0221a0ff1412f9966b3bfb15d8a3a8c85c16aa8f0a481f74543e5106f58",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

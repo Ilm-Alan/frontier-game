@@ -1,0 +1,12 @@
+{
+  "file": "audio/auto_snip.flac",
+  "sha256": "5bb0ba8f027aec5ec77553ff34fffebf93d2e8422d982da2aff5ae5f40a731cc",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

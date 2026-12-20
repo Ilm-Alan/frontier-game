@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-claim-plate.png",
+  "sha256": "b8a96ee3ce8fc84053143132fbaa70958870165a88b1dbc7d33d38d59c8cda4a",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

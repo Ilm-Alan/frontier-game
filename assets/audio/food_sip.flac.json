@@ -1,0 +1,12 @@
+{
+  "file": "audio/food_sip.flac",
+  "sha256": "53a1709e4fe8d1532d436293cf9636e4762128b0b54ee5a00d4528fc8326349d",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "file": "data/sky-fields.ktx2",
+  "sha256": "6444e4f1d7088e6145febd523cc48b609981debf5b11068666fbf86056d1df16",
+  "kind": "data",
+  "license": {
+    "name": "CC BY-SA 3.0 IGO (Gaia); public domain (NASA LAMBDA)",
+    "source": "https://www.cosmos.esa.int/web/gaia/dr3"
+  },
+  "note": "The measured sky's fields: a 1024-texel cube in galactic axes (x the Galaxy's centre, y longitude 90, z its north pole), faces in WebGPU's order, area means of 2 x 2 samples. R: log10 of the summed Gaia DR3 G-band flux of every source with G >= 13 per HEALPix level-9 pixel (ESA/Gaia/DPAC; archive query: SELECT GAIA_HEALPIX_INDEX(9, source_id) AS hpx, SUM(phot_g_mean_flux) AS g, SUM(phot_bp_mean_flux) AS bp, SUM(phot_rp_mean_flux) AS rp FROM gaiadr3.gaia_source WHERE phot_g_mean_mag >= 13 GROUP BY hpx), over its 99.99th percentile, from -3.8 to 0.3. G: that light's BP-RP (the BP and RP flux sums' ratio with DR3's zero points) from 0.0 to 3.0 mag. B: log10 E(B-V) of Schlegel, Finkbeiner & Davis 1998 (IRAS/COBE DIRBE) from -2.5 to 1.5. A: log10 of Finkbeiner 2003's H-alpha (rayleighs, 6' FWHM) from -0.5 to 3.2. Raw BC7 KTX2, linear (vkFormat 145), six layers, no supercompression, full mip chains; encoded offline as BC7 DDS by basisu 2.50. Sources: https://www.cosmos.esa.int/web/gaia/dr3 ; https://gea.esac.esa.int/tap-server/tap/async ; https://lambda.gsfc.nasa.gov/data/foregrounds/SFD/lambda_sfd_ebv.fits ; https://lambda.gsfc.nasa.gov/data/foregrounds/halpha/lambda_halpha_fwhm06_0512.fits."
+}

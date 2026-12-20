@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-orchard-pioneer.png",
+  "sha256": "231fd56c4c8de592436b5ee35df05316d31c84c368fe38edcd05d45eba40511d",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

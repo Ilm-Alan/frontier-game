@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lifeboat-reactor.png",
+  "sha256": "b0531d0e9a6a4f4e7d882f4ba48737b7eddbeb07918c8c367db0bb4b0e08b599",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

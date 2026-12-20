@@ -1,0 +1,12 @@
+{
+  "file": "audio/hoist_slam.flac",
+  "sha256": "65cfece74af35210733e25540be52d8b0abde79e7d5a5f537d562cf41a915cdb",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

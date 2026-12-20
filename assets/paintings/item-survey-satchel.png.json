@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-survey-satchel.png",
+  "sha256": "1271bc2e2ba071dbe591df8f1fd3d409bc5f6744d32d62d40bc33355f959e676",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nomad-rider-plating.png",
+  "sha256": "3173efba45ebd2707354978fd6df38555afeec5b37e94222fb2e6c9fdf699372",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/equip.flac",
+  "sha256": "7cc5c71c89652b7dade75b0c358a3861d559af10b000eb2adace6beb273fbac9",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

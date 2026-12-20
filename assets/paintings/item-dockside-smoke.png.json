@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-dockside-smoke.png",
+  "sha256": "0ef2121bec8e5a289b2fad18df4441554b5dbd70b2c1c7027f9a4a6eff8a267e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

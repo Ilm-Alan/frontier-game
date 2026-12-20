@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-the-firefly.png",
+  "sha256": "cfdeb0586991b04f6200c950f456769c5bd43a2db5d0ad3bf868d32c1d288498",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      106,
+      902
+    ]
+  }
+}

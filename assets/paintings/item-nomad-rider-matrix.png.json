@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nomad-rider-matrix.png",
+  "sha256": "255f3ae52c8969bf8a5bc56c75c5321f28554d92cf1a6f47fb646dc00f066c60",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

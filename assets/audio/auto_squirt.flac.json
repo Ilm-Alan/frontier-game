@@ -1,0 +1,12 @@
+{
+  "file": "audio/auto_squirt.flac",
+  "sha256": "a2275f0c6be21ef7f75ec93467f7f5b854ae4ae507e323527109c2207a680a1a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

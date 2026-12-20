@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-lightning-gun.png",
+  "sha256": "2db2a0d36d33075813b665c578a62329ef2b250342f0ded32c78186aa0e5329e",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      108,
+      872
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-gantry-freight-crate.png",
+  "sha256": "e98ef9ea39b083eabd3433a099e10747b504692650de950f0ce1a638e12af129",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "tongyi-mai/z-image-turbo"
+}

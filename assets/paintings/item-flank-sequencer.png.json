@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-flank-sequencer.png",
+  "sha256": "2a531d249e43bca95dc837b49c5d100c19f1f24d9e744bf4659de56ee707e5b6",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

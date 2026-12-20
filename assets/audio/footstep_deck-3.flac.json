@@ -1,0 +1,12 @@
+{
+  "file": "audio/footstep_deck-3.flac",
+  "sha256": "000548cab0519050e84aed45c0297139e8a0f8ed59982f14a978044bbdbec485",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

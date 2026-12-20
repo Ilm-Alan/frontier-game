@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-electrician.png",
+  "sha256": "96684188d0c9bafc958cbe9bca6730453f19414d1219de9e3646c4cd0245edf7",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

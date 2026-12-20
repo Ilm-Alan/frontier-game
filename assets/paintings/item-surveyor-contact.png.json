@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-contact.png",
+  "sha256": "17af69b609c6b71a8b3eb66c1ac4e198ac2cc62dc79b95d4fd967e0b0bd743b7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

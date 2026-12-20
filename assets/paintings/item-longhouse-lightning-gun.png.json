@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-longhouse-lightning-gun.png",
+  "sha256": "78a52105d754efa3bd53536d1f792af4407591b56407741a0fd4bef50c53d8f6",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      140,
+      918
+    ]
+  }
+}

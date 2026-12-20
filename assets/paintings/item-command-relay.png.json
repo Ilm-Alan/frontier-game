@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-command-relay.png",
+  "sha256": "c88a066d4c4886176eb9db20f464a2d96cca5d8099151e601485f81b1aeb663b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

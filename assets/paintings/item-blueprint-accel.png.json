@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-accel.png",
+  "sha256": "63d433c4abe96db0d96fbef9cb6696b5be29822cfe1176f737f5c27ddcd9b929",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

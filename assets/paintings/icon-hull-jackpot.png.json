@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-jackpot.png",
+  "sha256": "de110fa115b67456a95979f38b06ffeeb02ea12a86e5ad3282bdceab140803c9",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

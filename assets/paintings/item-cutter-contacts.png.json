@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cutter-contacts.png",
+  "sha256": "0b84d3119b5c40f1001ff39cf01cd7310ea929a1ffc25e52a537e3a465d138cd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tempered-jaw.png",
+  "sha256": "dccc15e709b42ba7da49f3153d2d05c277ee5af5f2217b4bddd567ce17f54ed3",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-postmaster.png",
+  "sha256": "f097909403bec5742401329b439aead4b6f98816729b78073d41e40855d0f03d",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

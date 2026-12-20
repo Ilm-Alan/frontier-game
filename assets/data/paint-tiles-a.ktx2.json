@@ -1,0 +1,10 @@
+{
+  "file": "data/paint-tiles-a.ktx2",
+  "sha256": "6fdada94423e76d3eef3578217afc6fd256f333f8bda29ac16d58c7d5baadd00",
+  "kind": "data",
+  "license": {
+    "name": "own work"
+  },
+  "note": "The paint's tiles, array A (colour, sRGB, and cavity): 14 layers of 1024², every mip level painted at its own footprint by src/engine/paint.ts from src/shared/recipes.ts, BC7 without supercompression. Reproduce with bun run build --tiles.",
+  "inputs": "5adaa39303bef472ff1be0c8506a73df5a30812ce98fcbb4ac715eb413e5f945"
+}

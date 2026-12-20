@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-yardstripe-plating.png",
+  "sha256": "6ece3366a13ca9126ecbad42b5e3d8d25f481077c538abbf3646857b80124527",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

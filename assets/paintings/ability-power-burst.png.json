@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-power-burst.png",
+  "sha256": "75eda5ed25438a8784066e68df6967451b636abe2ed46e2d35eccd51a3102b23",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

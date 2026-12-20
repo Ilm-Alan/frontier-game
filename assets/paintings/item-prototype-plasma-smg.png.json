@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-prototype-plasma-smg.png",
+  "sha256": "5a2850bf82fcad44312cdb93f31fe64a82e57bd66ae0d4d1b962ba125b0a73a2",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      88,
+      928
+    ]
+  }
+}

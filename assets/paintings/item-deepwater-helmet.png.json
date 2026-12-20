@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-deepwater-helmet.png",
+  "sha256": "53e178b76cbbb1810121a5ba585031b7e329314f4d4ac49cced6664ae08f6776",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

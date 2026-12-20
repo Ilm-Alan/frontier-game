@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-speed.png",
+  "sha256": "89406366132ded713d1d92332e7c0d7b68620140f84b1acc562b3c5d0079be90",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

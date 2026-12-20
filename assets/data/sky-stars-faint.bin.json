@@ -1,0 +1,10 @@
+{
+  "file": "data/sky-stars-faint.bin",
+  "sha256": "5896a7d26ba61638cab122421e65313b033cf298f199712ea1d3511d598d057c",
+  "kind": "data",
+  "license": {
+    "name": "CC BY-SA 3.0 IGO (Gaia)",
+    "source": "https://www.cosmos.esa.int/web/gaia/dr3"
+  },
+  "note": "The 856161 Gaia DR3 stars with V from 8.5 to 11.0 (ESA/Gaia/DPAC; archive query: SELECT ra, dec, phot_g_mean_mag AS g, bp_rp FROM gaiadr3.gaia_source WHERE phot_g_mean_mag BETWEEN 8.0 AND 11.5): V from G and BP-RP by Gaia DR3's colour relation, B-V as 0.78 of BP-RP (0.8 BP-RP where unmeasured), galactic directions from ICRS (the Hipparcos catalogue's matrix), each binned in its cell of a cube of 256 cells a face side in galactic axes (src/shared/sky-data.ts FAINT_STARS): a u32 header (stars, cells, 0, 0), a u8 count for every cell in face, row, column order padded to 4 bytes, then the stars sorted by cell, each two u32: its place in the cell (u across, v down, 16 bits each, in 65536ths) and V and B-V as f16. Sources: https://www.cosmos.esa.int/web/gaia/dr3 ; https://gea.esac.esa.int/tap-server/tap/async."
+}

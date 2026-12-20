@@ -1,0 +1,64 @@
+/* Helm racing: shared noir panels, green ahead and salmon behind. */
+.space-race, .rc-run, .rc-flash, .rc-card { --ahead: var(--friendly); --behind: var(--hostile); }
+
+/* The run's clock, under the heading tape where a gate's split flashes (hud/layout.css): the split's size and line, so
+   neither moves the other; the flash takes that place while it shows. */
+.rc-run { padding-top: calc(var(--type-flash-gate) + var(--flash-gap)); text-align: center; text-shadow: var(--ink-shadow); }
+.rc-run[data-flash] { visibility: hidden; }
+.rc-run-clock { font: 600 var(--type-flash-split)/var(--flash-split-lead) var(--font); letter-spacing: .02em; color: var(--text); }
+.rc-run-clock.armed { color: var(--muted); }
+
+/* A gate's split, flashed big over the view. */
+.rc-flash {
+  text-align: center; opacity: 0;
+  text-shadow: var(--ink-shadow); transition: opacity .6s ease-in;
+}
+.rc-flash.shown { opacity: 1; transition: none; animation: rc-flash-in .15s ease-out; }
+.rc-flash-gate { font: 600 var(--type-flash-gate)/1 var(--font); letter-spacing: var(--track-caps); color: var(--text); }
+.rc-flash-split { font: 700 var(--type-flash-split)/var(--flash-split-lead) var(--font); letter-spacing: .02em; margin-top: var(--flash-gap); color: var(--text); }
+.rc-flash-split:empty { display: none; }
+.rc-flash[data-tone="AHEAD"] .rc-flash-split { color: var(--ahead); }
+.rc-flash[data-tone="BEHIND"] .rc-flash-split { color: var(--behind); }
+@keyframes rc-flash-in { from { scale: 1.25; } to { scale: 1; } }
+
+/* A beacon's briefing: information only, at the top of the right rail over the tracker (hud/layout.ts), never a window
+   in the row. Every row shares one grid so the best time, the finish pay and each medal's bonus line up. */
+.rc-medal { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; pointer-events: auto; }
+.rc-medal > .emblem { width: 100%; height: 100%; }
+
+.rc-card {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: var(--window-pad);
+  width: 100%; text-align: left; pointer-events: auto; font: 400 var(--type-body)/1.35 var(--font);
+  animation: rc-briefing-in .18s ease-out both;
+}
+.rc-card-header { flex: none; }
+.rc-card-title { margin: 0; }
+.rc-card-body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 2px; }
+.rc-well { background: var(--well); box-shadow: inset 0 0 0 1px var(--rule), var(--slot-depth); }
+.rc-label { color: var(--muted); font: 700 var(--type-small)/1.2 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; }
+/* A row's 8 px side padding lands in the shared edge tracks, so those are the medal's and the check's 18/16 px plus 8;
+   each figure sits right-aligned in its column, so coin and XP marks stand in straight lines whatever the numbers. */
+.rc-targets { display: grid; grid-template-columns: 26px 52px minmax(48px, 1fr) auto auto 24px; column-gap: 6px; row-gap: 4px; }
+.rc-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; min-height: 22px; padding: 4px 8px; }
+.rc-row > * { grid-row: 1; }
+.rc-row > .rc-medal { grid-column: 1; width: 18px; height: 18px; }
+.rc-row > .rc-label { grid-column: 1 / 4; }
+.rc-best-time { grid-column: 4 / 6; justify-self: end; color: var(--text); font: 700 var(--type-body)/1.25 var(--font); font-variant-numeric: tabular-nums; }
+.rc-row > .rc-credits { grid-column: 4; justify-self: end; }
+.rc-row > .rc-xp { grid-column: 5; justify-self: end; margin-left: 8px; }
+.rc-target { padding-block: 6px; }
+.rc-target-name { grid-column: 2; font-size: var(--type-label); font-weight: 700; }
+.rc-target-time { grid-column: 3; color: var(--text); font: 700 var(--type-body)/1.25 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-target .rc-reward-label { font-size: var(--type-label); }
+.rc-target-check { grid-column: 6; width: 16px; height: 16px; color: var(--friendly); }
+.rc-target-check > .emblem { width: 100%; height: 100%; }
+.rc-target[data-medal="GOLD"] .rc-target-name { color: var(--medal-gold); }
+.rc-target[data-medal="SILVER"] .rc-target-name { color: var(--medal-silver); }
+.rc-target[data-medal="BRONZE"] .rc-target-name { color: var(--medal-bronze); }
+.rc-card-reward { position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; pointer-events: auto; }
+.rc-reward-label { color: var(--text); font: 600 var(--type-body)/1.25 var(--font); font-variant-numeric: tabular-nums; }
+@keyframes rc-briefing-in { from { opacity: 0; } to { opacity: 1; } }
+
+:is(.rc-run-clock, .rc-flash-gate, .rc-flash-split) {
+  font-family: var(--font-heading);
+}

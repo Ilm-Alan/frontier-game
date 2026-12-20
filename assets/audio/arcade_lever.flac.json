@@ -1,0 +1,12 @@
+{
+  "file": "audio/arcade_lever.flac",
+  "sha256": "0e885acad3661947c5d2d9291c8827e21d308966da6d866c5a35458422dc3df2",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

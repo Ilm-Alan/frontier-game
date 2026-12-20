@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-disruptor-round.png",
+  "sha256": "eae18424a4089e8e8db7e8ab18dd6c37624492f724c9e7d57559ae7157dd93ca",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

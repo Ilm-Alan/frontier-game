@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-damage.png",
+  "sha256": "c8d8950d8159749747293d470f616979c850a7b6eaf927d0ca8f0f8fc52dd6fd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

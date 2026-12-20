@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-conduit.png",
+  "sha256": "cc5563d926908f525896a1001793c2eebecbc9b232d5e4e4939ecbd27c311dc7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

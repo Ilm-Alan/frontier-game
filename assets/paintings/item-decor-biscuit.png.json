@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-biscuit.png",
+  "sha256": "7610f66be041c772814c41804ac9ce331e504fb32b7f0aa193bb052d8092046f",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-capacitor.png",
+  "sha256": "ee14aac67c2c54d36368955ffa182045894b712756cee4891a1c6ea4d4dab619",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/arcade_jackpot.flac",
+  "sha256": "d20ed83a092759d31d40849927e313190e0db27f12cef6454a54c17cbc2ca610",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

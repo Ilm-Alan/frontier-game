@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-feed-screw.png",
+  "sha256": "16007e2078ee02a82da696073010f6b9b15262548d15cf4630560dede8b000e0",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

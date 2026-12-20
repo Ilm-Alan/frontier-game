@@ -1,0 +1,12 @@
+{
+  "file": "audio/heavy_warhead.flac",
+  "sha256": "6753b6a8bab6154fad149c6b49bc20f9d804aafaeb7d96c77d554429cb381b2a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

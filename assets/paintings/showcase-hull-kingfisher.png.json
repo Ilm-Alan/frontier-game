@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-kingfisher.png",
+  "sha256": "b2a3d60363de6a9d9f61e116ce64bb33d550bf82502104283cb544013695e9e1",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

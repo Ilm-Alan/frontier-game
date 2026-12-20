@@ -1,0 +1,12 @@
+{
+  "file": "audio/impact_crit.flac",
+  "sha256": "38bc5506f76a7dad3fe55d33c427772242cd731e7fbf5a19615cf7320b6b85fe",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

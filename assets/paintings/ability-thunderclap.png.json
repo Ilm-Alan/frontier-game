@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-thunderclap.png",
+  "sha256": "cd25a1f677c45a3f58dc5f540308beeed46a96ba362315f2e229f36517dfa403",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

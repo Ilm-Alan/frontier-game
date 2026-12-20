@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-threshed-seed.png",
+  "sha256": "da0d3c732d5c4237aefe2779a5f7348d0557356ce1f84c475f1b9a47d1780eaf",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-gyro.png",
+  "sha256": "4c4738196f8454e3ae772103c3b8cf6695308293de8980200c808b57f84e7d99",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

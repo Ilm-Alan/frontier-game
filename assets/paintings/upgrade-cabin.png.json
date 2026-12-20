@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-cabin.png",
+  "sha256": "31731460ab93b34cd0aebd9339e66b14e485314169e8309cc7046c811eb20071",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

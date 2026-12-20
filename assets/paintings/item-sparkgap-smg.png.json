@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-sparkgap-smg.png",
+  "sha256": "bb0241bc3f407f6aa74c1e555b50b91cc644033ac6f252debc7440f4bb868e10",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      129,
+      770
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-belt.png",
+  "sha256": "4dea8660ef0d269b3272b0612154e017210e0580aae4802987e8bf5a18d52120",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

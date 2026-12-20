@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-pad-arrivals-pad.png",
+  "sha256": "ed849be329d206216f097ed6903d9faf5461af366b4aa51d10230becd96f597a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

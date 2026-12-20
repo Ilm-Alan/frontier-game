@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-sunburst-pistol.png",
+  "sha256": "cb28dbf7d9e49544fdc076e4778ba00638892ef938a00dc6954d38de2536ae40",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      100,
+      835
+    ]
+  }
+}

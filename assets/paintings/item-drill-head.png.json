@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-drill-head.png",
+  "sha256": "f33fb3ba0e025772b2ed430dc9ed1bac9ae0b3c79b914c62902810100fcc0cda",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

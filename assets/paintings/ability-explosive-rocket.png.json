@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-explosive-rocket.png",
+  "sha256": "0913cea0e6ea541814788a93132f71dc7199309039a9ac3a174751a93c75b2f1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,1981 @@
+import type { Quest } from "../src/shared/content/types";
+
+// Zone-ending introductions guide players into the next zone without gating its work; followups and excursions stay gated.
+export const QUESTS: readonly Quest[] = [
+  {
+    id: "YARD_SPARRING", name: "Hands On", level: 1,
+    giver: "MARA_ELLIS", turnIn: "MARA_ELLIS",
+    prerequisites: [],
+    objectives: [
+      { id: "SPAR", kind: "HIT", target: "YARD_TRAINING_BAG",
+        place: { kind: "GROUND", zone: "ELLIS_YARD", target: "YARD_TRAINING_BAG" }, count: 3,
+        label: "Punch the training bag", feedback: "Training punches" },
+    ],
+    rewards: { xp: 65, credits: 8, items: [{ item: "RIVETED_PLATING", quantity: 1 }] },
+    text: {
+      offer: "Your ship's ready. Before you take her out, give that training bag a few good hits so I know you can look after yourself.",
+      complete: "You can look after yourself. Take this plating for your suit, and then we'll see how she flies.",
+    },
+  },
+  {
+    id: "YOUR_SHIP",
+    name: "First Flight",
+    level: 1,
+    giver: "MARA_ELLIS",
+    turnIn: "MARA_ELLIS",
+    prerequisites: ["YARD_SPARRING"],
+    objectives: [
+      { id: "RINGS", kind: "GO", target: "ELLIS_RINGS", place: {"kind":"SPACE","target":"ELLIS_RINGS"},
+        sequence: ["ELLIS_RINGS:0", "ELLIS_RINGS:1", "ELLIS_RINGS:2", "ELLIS_RINGS:3", "ELLIS_RINGS:4", "ELLIS_RINGS:5", "ELLIS_RINGS:6", "ELLIS_RINGS:7"], count: 8,
+      label: "Fly through the rings" },
+    ],
+    // The captain's first reactor.
+    rewards: { xp: 90, credits: 10, items: [{ item: "LIFEBOAT_REACTOR", quantity: 1 }] },
+    text: {
+      offer: "Let's take her out. I've hung some rings outside the yard. Fly through them all so I can see how she handles. The transporter pad in the berth will put you right at her helm.",
+      complete: "She handles well. Here's a reactor for your suit.",
+    },
+  },
+  {
+    id: "PAPERWORK",
+    name: "Paperwork",
+    level: 1,
+    giver: "MARA_ELLIS",
+    turnIn: "MARA_ELLIS",
+    prerequisites: ["YOUR_SHIP"],
+    objectives: [
+      { id: "SIGN", kind: "USE", target: "HULL_REGISTRY", place: {"kind":"GROUND","zone":"ELLIS_YARD","target":"HULL_REGISTRY"}, count: 1,
+      label: "Sign the ship registry", feedback: "Ship registry signed", },
+    ],
+    // A compact room for the cabin that the captain does not start with, sold at the yard's own shelf.
+    rewards: { xp: 65, credits: 8, unlocks: [{ kind: "ROOM", id: "LOFT" }] },
+    text: {
+      offer: "Before you go, sign your ship into the registry on my bench. Every ship we build goes in it, with the name of whoever flies her, and once your name is in, she belongs to you.",
+      complete: "She's in the registry under your name now. Here's a plan for a loft in her cabin, so you have a room of your own on board.",
+    },
+  },
+  {
+    // A breadcrumb: nothing to do but fly over and talk to Rosa, so no step.
+    id: "REPORT_TO_ROSA",
+    name: "A Word with Rosa",
+    level: 1,
+    giver: "MARA_ELLIS",
+    turnIn: "ROSA_ELLIS",
+    prerequisites: ["PAPERWORK"],
+    objectives: [],
+    rewards: { xp: 60, credits: 5, items: [{ item: "BAYWARD_PULSE_GUN", quantity: 1 }] },
+    text: {
+      offer: "My sister Rosa runs our counter on Faraday, the big station next door. You'll find her by the windows near the transporter. The robots there keep taking her things, and she could use your help. She's also holding a pulse gun for you.",
+      complete: "Mara said you'd be coming. Here's the pulse gun she told you about. The robots keep taking our things, so I'm glad of the help.",
+    },
+  },
+  // The drone tech's side work, met on the way to the Recovery Deck: he signs out the deck crews' sidearms (the
+  // Ferrylight, which no shelf sells) from their locker by the deck's east cradle, where he may not go while the drones
+  // are loose, locked in their cases until he opens them; and he wants the drones' order chips read. He offers both at
+  // once: the chips drop from the drones Strays shuts down, four for four, so all three finish in one visit to the deck.
+  {
+    id: "SET_ASIDE",
+    name: "Set Aside",
+    level: 1,
+    giver: "DRONE_TECH",
+    turnIn: "DRONE_TECH",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "OPEN", kind: "GET", target: "LOCKED_PISTOL_CASE", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "RECOVERY_LOCKER" }, count: 1,
+        label: "Take a locked pistol case", source: { kind: "CONTAINER", container: "RECOVERY_LOCKER" } },
+    ],
+    rewards: { xp: 45, credits: 6, items: [{ item: "FERRYLIGHT_PISTOL", quantity: 1 }] },
+    text: {
+      offer: "The robots on the deck were built to fix ships, but they hit hard if you try to stop them. The crew keep their pistols in a locker by the far cradle, and I'm not allowed in while the robots are loose. The cases are locked, so bring one back and I'll open it for you.",
+      complete: "That's the right case. I've opened it for you, so keep the pistol on you while you're out there.",
+    },
+  },
+  {
+    id: "CROSSED_WIRES",
+    name: "Crossed Wires",
+    level: 2,
+    giver: "DRONE_TECH",
+    turnIn: "DRONE_TECH",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "CHIPS", kind: "GET", target: "ORDER_CHIP", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "MAINTENANCE_DRONE" }, count: 4,
+        label: "Recover Order Chips", source: { kind: "DROP", enemies: ["MAINTENANCE_DRONE"] } },
+    ],
+    rewards: { xp: 150, credits: 16 },
+    text: {
+      offer: "Each robot on the deck carries an order chip that tells it what job to do. None of us told them to pull the deck apart, so something is wrong with those chips. When you shut a robot down, its chip comes loose. Bring me four and I'll read them.",
+      complete: "These orders came over the station's own radio. Nobody on the deck wrote them, and the robots are carrying them out.",
+    },
+  },
+  {
+    id: "STRAYS",
+    name: "Strays",
+    level: 2,
+    giver: "ROSA_ELLIS",
+    turnIn: "ROSA_ELLIS",
+    prerequisites: ["REPORT_TO_ROSA"],
+    objectives: [
+      { id: "STRAYS_DOWN", kind: "DEFEAT", target: "MAINTENANCE_DRONE", place: {"kind":"GROUND","zone":"FARADAY_STATION","target":"MAINTENANCE_DRONE"}, count: 4,
+      label: "Defeat Maintenance Drones" },
+    ],
+    rewards: { xp: 150, credits: 16, items: [{ item: "COPPER_SHUNT", quantity: 1 }] },
+    text: {
+      offer: "The robots are pulling the copper out of our repair machines. They're on the recovery deck, north through the passage from the transporter. Shut some of them down for me.",
+      complete: "Thanks. We can get some repairs done while the deck is quiet.",
+    },
+  },
+  {
+    id: "REPORT_TO_TOBIAS",
+    name: "Lost Supplies",
+    level: 2,
+    giver: "ROSA_ELLIS",
+    turnIn: "QUARTERMASTER",
+    prerequisites: ["STRAYS"],
+    objectives: [],
+    rewards: { xp: 25, credits: 3 },
+    text: {
+      offer: "Tobias, our quartermaster, has lost supplies to the robots too. He's standing right over there. Tell him you can help.",
+      complete: "I'll take any help I can get. The robots keep carrying off my stores, mostly weapon crates and power couplers, but they'll take anything they can lift.",
+    },
+  },
+  {
+    // Found, not offered: the Kestrel wreck's relay drones may carry her log tape, whatever else the captain is doing.
+    id: "ALMOST_HOME",
+    name: "Almost Home",
+    level: 3,
+    starter: { item: "KESTREL_LOG", enemies: ["RELAY_DRONE"], percent: 35 },
+    turnIn: "ROSA_ELLIS",
+    optional: true,
+    prerequisites: [],
+    cargo: [{ item: "KESTREL_LOG", quantity: 1 }],
+    objectives: [],
+    rewards: { xp: 115, credits: 11 },
+    text: {
+      offer: "The tape still plays. It's the Kestrel's log from her last trip home, and the last entry says 'Almost home.' She was built at Ellis Yard, so Rosa Ellis should have this. You'll find her at her counter on Faraday Station.",
+      complete: "This is her last log, and she broke up on the way in. I'll send the tape over to Mara for the Kestrel's page in the registry.",
+    },
+  },
+  {
+    id: "MAGPIE",
+    name: "Magpie",
+    level: 2,
+    giver: "QUARTERMASTER",
+    turnIn: "QUARTERMASTER",
+    prerequisites: ["REPORT_TO_TOBIAS"],
+    objectives: [
+      { id: "MAGPIE_DOWN", kind: "DEFEAT", target: "MAGPIE", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "MAGPIE" }, count: 1,
+        label: "Defeat Magpie" },
+    ],
+    rewards: { xp: 150, credits: 16, choice: ["LONGCOIL_BOLT_PISTOL", "CINDER_PISTOL"] },
+    text: {
+      offer: "We call it Magpie, the robot that took my weapon crates. It dragged them into the cargo corridor, north past the recovery deck. Shut it down so my crew can get them back. There's a pistol in it for you.",
+      complete: "My crew can go and get the crates now. Here's the pistol I promised you.",
+    },
+  },
+
+  {
+    id: "ROCK_HOUNDS",
+    name: "Rock Hounds",
+    level: 2,
+    giver: "ROSA_ELLIS",
+    turnIn: "ROSA_ELLIS",
+    optional: true,
+    prerequisites: ["STRAYS"],
+    objectives: [
+      { id: "SAMPLES", kind: "GET", target: "IRON_CORE_SAMPLE", place: { kind: "SPACE", target: "GANTRY_ROCKS" }, count: 4,
+        label: "Collect Iron Core Samples", source: { kind: "ROCK", ore: "IRON_ORE" } },
+    ],
+    rewards: { xp: 150, credits: 16, items: [{ item: "SURVEY_SATCHEL", quantity: 1 }] },
+    text: {
+      offer: "We need iron to fix ships, and we're short. The rocks next to Gantry Works are full of it, but we don't know yet if it's good enough for hull plates. Break a few rocks there and bring me the core samples. Any ore is yours to sell.",
+      complete: "This looks like good iron. I'll have Owen test it at the ship repair counter.",
+    },
+  },
+  {
+    id: "KESTREL_SIGNAL",
+    name: "The Kestrel's Signal",
+    level: 3,
+    giver: "ROSA_ELLIS",
+    turnIn: "ROSA_ELLIS",
+    optional: true,
+    prerequisites: ["ROCK_HOUNDS"],
+    objectives: [
+      { id: "COURIERS", kind: "DEFEAT", target: "RELAY_DRONE", place: { kind: "SPACE", target: "KESTREL_WRECK" }, count: 3,
+        label: "Destroy relay drones" },
+    ],
+    rewards: { xp: 175, credits: 16 },
+    text: {
+      offer: "Mara and I built the Kestrel. Her wreck lies off the main route to the moon, and her beacon is still calling for help. Relay drones keep it running, and the pirates follow it out to strip her. Knock out three of the drones so the beacon goes quiet.",
+      complete: "Her beacon's quiet. The pirates have already had most of her, flight computer and all, but they'll have a harder time finding what's left.",
+    },
+  },
+  {
+    id: "MARSHMALLOW",
+    name: "Marshmallow",
+    level: 3,
+    giver: "ROSA_ELLIS",
+    turnIn: "MARA_ELLIS",
+    optional: true,
+    prerequisites: ["KESTREL_SIGNAL"],
+    objectives: [],
+    rewards: { xp: 30, credits: 0, unlocks: [{ kind: "DECOR", id: "DECOR_MARSHMALLOW" }, { kind: "DECOR", id: "DECOR_BASKET_BED" }] },
+    text: {
+      offer: "Marshmallow is the recovery deck's dog, and Nikos took care of her. She can't stay on the deck with the robots loose, so Mara's looking after her at Ellis Yard. She needs a real home. If you'd like her on your ship, go and see Mara. Her basket can come too.",
+      complete: "Marshmallow's yours to take home, basket and all.",
+    },
+  },
+  {
+    id: "LOCKOUT",
+    name: "Lockout",
+    level: 2,
+    giver: "QUARTERMASTER",
+    turnIn: "QUARTERMASTER",
+    prerequisites: ["REPORT_TO_TOBIAS"],
+    objectives: [
+      { id: "WEST", kind: "USE", target: "RECOVERY_CHARGER_WEST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "RECOVERY_CHARGER_WEST" }, count: 1,
+        label: "Lock out the west charging bay", feedback: "West charging bay locked out" },
+      { id: "EAST", kind: "USE", target: "RECOVERY_CHARGER_EAST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "RECOVERY_CHARGER_EAST" }, count: 1,
+        label: "Lock out the east charging bay", feedback: "East charging bay locked out" },
+    ],
+    rewards: { xp: 100, credits: 6, items: [{ item: "YARDSTRIPE_REACTOR", quantity: 1 }] },
+    text: {
+      offer: "The robots are carrying things out of my stores, and they charge up again in the charging bays on either side of the recovery deck door, up the passage north of the transporter. Lock out both bays and they'll run flat much sooner.",
+      complete: "Now the robots have to hunt for power somewhere else, and that should slow them down.",
+    },
+  },
+  {
+    id: "SHORT_HAUL",
+    name: "Short Haul",
+    level: 2,
+    giver: "QUARTERMASTER",
+    turnIn: "GANTRY_CLERK",
+    prerequisites: ["MAGPIE", "LOCKOUT"],
+    cargo: [{ item: "SURVEY_OPTICS_CASES", quantity: 3 }],
+    objectives: [],
+    rewards: { xp: 255, credits: 16, items: [{ item: "YARDSTRIPE_PLATING", quantity: 1 }] },
+    text: {
+      offer: "Gantry Works makes our ship parts. Their clerk can check whether anyone else is ordering the same parts the robots keep stealing. That might tell us what the robots want them for. Fly these instruments over to him and ask him to look.",
+      complete: "Thanks for the instruments. I found an order for power couplers and other ship parts, all going to Faraday's heavy lift bay. Nobody signed it, and it asks for garden water to cool a ship's engines. That could be where your stolen parts are going.",
+    },
+  },
+  // Tobias's side job on the way to Gantry: Red Shadow's skiffs are picking over the wrecked hauler on the Works road.
+  {
+    id: "PICKED_OVER",
+    name: "Picked Over",
+    level: 2,
+    giver: "QUARTERMASTER",
+    turnIn: "GANTRY_CLERK",
+    optional: true,
+    prerequisites: ["MAGPIE", "LOCKOUT"],
+    objectives: [
+      { id: "CRATES", kind: "GET", target: "GANTRY_FREIGHT_CRATE", place: { kind: "SPACE", target: "HAULERS_SPILL" }, count: 3,
+        label: "Recover Gantry Freight Crates", source: { kind: "DROP", enemies: ["SCAVENGER_SKIFF"] } },
+    ],
+    rewards: { xp: 150, credits: 16 },
+    text: {
+      offer: "Pirates in small boats are picking over a wrecked hauler on the way to Gantry Works. That hauler was carrying Gantry's freight. If you're flying out there anyway, take a few crates back from the pirates and give them to the clerk. Gantry makes our ship parts, so it's worth doing them a favour.",
+      complete: "That's our freight from the wrecked hauler. Tell Tobias thank you from all of us at Gantry.",
+    },
+  },
+  // Gantry's own loaders are filling the unsigned order on the receiving floor: the arrival's fight before the way home.
+  {
+    id: "UNSIGNED_FREIGHT",
+    name: "Unsigned Freight",
+    level: 3,
+    giver: "GANTRY_CLERK",
+    turnIn: "GANTRY_CLERK",
+    prerequisites: ["SHORT_HAUL"],
+    objectives: [
+      { id: "LOADERS_DOWN", kind: "DEFEAT", target: "DOCK_LOADER", place: { kind: "GROUND", zone: "GANTRY_WORKS", target: "DOCK_LOADER" }, count: 6,
+        label: "Defeat Dock Loaders" },
+      { id: "CONSOLE", kind: "USE", target: "GANTRY_DISPATCH_CONSOLE", place: { kind: "GROUND", zone: "GANTRY_WORKS", target: "GANTRY_DISPATCH_CONSOLE" }, count: 1,
+        label: "Cancel the unsigned order", feedback: "Unsigned order cancelled" },
+    ],
+    rewards: { xp: 230, credits: 22 },
+    text: {
+      offer: "Somebody is already filling that order. Our own loaders are packing it on the receiving floor behind me, and they won't stop when I call them. Shut down six of them, then cancel the order at the dispatch console by the pier shutter so none of it ships.",
+      complete: "The order's cancelled, and none of it ships. It came from somewhere on Faraday, with no name on it.",
+    },
+  },
+  {
+    id: "REPORT_TO_JUNO",
+    name: "The Coolant Order",
+    level: 3,
+    giver: "GANTRY_CLERK",
+    turnIn: "JUNO_PARK",
+    prerequisites: ["UNSIGNED_FREIGHT"],
+    objectives: [],
+    rewards: { xp: 30, credits: 3 },
+    text: {
+      offer: "This order wants water from Faraday's garden to cool a ship's engines. Juno Park looks after that garden. Go back and ask her who agreed to it.",
+      complete: "I never agreed to send water to a ship. The watering robots are pumping it to the heavy lift bay instead of onto my plants.",
+    },
+  },
+  // Gantry's own work, offered with the delivery so a captain who arrives has something to do before flying back.
+  {
+    id: "CRACKED_HOPPER",
+    name: "The Cracked Hopper",
+    level: 3,
+    giver: "GANTRY_CLERK",
+    turnIn: "GANTRY_CLERK",
+    optional: true,
+    prerequisites: ["SHORT_HAUL"],
+    objectives: [
+      { id: "CAPACITORS", kind: "GET", target: "CRANE_CAPACITOR", place: { kind: "SPACE", target: "GANTRY_SPILLED_HOPPER" }, count: 2,
+        label: "Collect Crane Capacitors", source: { kind: "ROCK", ore: "BURNT_CAPACITOR" } },
+    ],
+    rewards: { xp: 175, credits: 16 },
+    text: {
+      offer: "An ore hopper broke loose from our dock and cracked open past the spoil stacks. Its load is drifting into the lane ships use to come in. Two burnt capacitors from our dock cranes were riding in it, going out for repair. Shoot the loose metal and bring them back to me. Any scrap you scoop up is yours to sell.",
+      complete: "Those are ours. They'll go out for repair on the next hauler.",
+    },
+  },
+  {
+    id: "INSPECTION_LINE",
+    name: "Inspection Line",
+    level: 3,
+    giver: "GANTRY_CLERK",
+    turnIn: "GANTRY_CLERK",
+    optional: true,
+    prerequisites: ["SHORT_HAUL"],
+    objectives: [
+      { id: "RINGS", kind: "GO", target: "GANTRY_INSPECTION", place: { kind: "SPACE", target: "GANTRY_INSPECTION" },
+        sequence: ["GANTRY_INSPECTION:0", "GANTRY_INSPECTION:1", "GANTRY_INSPECTION:2", "GANTRY_INSPECTION:3",
+          "GANTRY_INSPECTION:4", "GANTRY_INSPECTION:5", "GANTRY_INSPECTION:6", "GANTRY_INSPECTION:7"], count: 8,
+        label: "Fly through the inspection rings" },
+    ],
+    rewards: { xp: 115, credits: 11 },
+    text: {
+      offer: "The ore hopper that broke loose from our dock hit the Works on its way out. Our cameras sit on rings around the dish and the arms, and they only wake up when a ship flies through. Fly the whole loop so they can check every plate.",
+      complete: "All the cameras checked in. Two plates on one arm are bent, and our crew can fix those.",
+    },
+  },
+  // The level-3 weapon choice, mid-way through the level-3 work: a direct-route captain is level 3 by this turn-in.
+  // Shears and Ballast pay no weapon, so the next one is Hedda's level-4 choice, handed over before Old Hoist.
+  {
+    id: "CLEAR_THE_GARDEN_LINES",
+    name: "Clear the Garden Lines",
+    level: 3,
+    giver: "JUNO_PARK",
+    turnIn: "JUNO_PARK",
+    prerequisites: ["REPORT_TO_JUNO"],
+    objectives: [
+      { id: "SPRAYERS_DOWN", kind: "DEFEAT", target: "IRRIGATION_SPRAYER", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "IRRIGATION_SPRAYER" }, count: 6,
+        label: "Defeat Irrigation Sprayers" },
+      { id: "VALVE_WEST", kind: "USE", target: "GARDEN_VALVE_WEST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "GARDEN_VALVE_WEST" }, count: 1,
+        label: "Close the west valve", feedback: "West valve closed" },
+      { id: "VALVE_SOUTH", kind: "USE", target: "GARDEN_VALVE_SOUTH", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "GARDEN_VALVE_SOUTH" }, count: 1,
+        label: "Close the south valve", feedback: "South valve closed" },
+      { id: "VALVE_EAST", kind: "USE", target: "GARDEN_VALVE_EAST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "GARDEN_VALVE_EAST" }, count: 1,
+        label: "Close the east valve", feedback: "East valve closed" },
+    ],
+    rewards: { xp: 230, credits: 22, choice: ["FOUNDRY_HAND_CANNON", "CUTTER_CREW_SMG"] },
+    text: {
+      offer: "The watering robots are pumping our water to the heavy lift bay. Shut down six of them and close the terrace's three valves before the garden dries out.",
+      complete: "What water's left can go to my plants. Tobias left two guns with me from the crates his crew got back after you shut down Magpie. Take whichever suits you.",
+    },
+  },
+  {
+    id: "REPORT_TO_ADAM",
+    name: "Overtime",
+    level: 3,
+    giver: "JUNO_PARK",
+    turnIn: "ADAM_SOL",
+    prerequisites: ["CLEAR_THE_GARDEN_LINES"],
+    objectives: [],
+    rewards: { xp: 30, credits: 3 },
+    text: {
+      offer: "The ship parts on that order are coming out of Adam Sol's workshop, west of the transporter. Go and ask him who he's making them for.",
+      complete: "My cutters are making ship parts I never asked for, and they won't listen to me. The only thing I've changed is the flight computer I wired into my fabricator to speed up the cutting. I bought it cheap off a pirate boat.",
+    },
+  },
+  {
+    id: "OPEN_THE_HOUSING",
+    name: "Open the Housing",
+    level: 3,
+    giver: "ADAM_SOL",
+    turnIn: "ADAM_SOL",
+    prerequisites: ["REPORT_TO_ADAM"],
+    objectives: [
+      { id: "CUTTERS_DOWN", kind: "DEFEAT", target: "INDUSTRIAL_CUTTER", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "INDUSTRIAL_CUTTER" }, count: 6,
+        label: "Defeat Industrial Cutters" },
+      { id: "HOUSING", kind: "USE", target: "FABRICATOR_HOUSING", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "FABRICATOR_HOUSING" }, count: 1,
+        label: "Open the fabricator housing", feedback: "Fabricator housing opened" },
+      { id: "DESK", kind: "USE", target: "FABRICATION_STATUS_DESK", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "FABRICATION_STATUS_DESK" }, count: 1,
+        label: "Block unsigned orders", feedback: "Unsigned orders blocked" },
+    ],
+    rewards: { xp: 230, credits: 22, choice: ["PRISMATIC_PICKUP", "FLANK_SEQUENCER"] },
+    text: {
+      offer: "Shut down six of my cutters, then open the fabricator at the back so I can get at that computer. And block unsigned orders at the desk by the west door, so nothing else goes out.",
+      complete: "The computer still has its registry plate: the Kestrel, out of Ellis Yard. Her last job is still in it, to bring her home, so it's had the robots building a ship to finish the trip. Nothing more gets out of here now. I'm sorry. I should never have bought it.",
+    },
+  },
+  {
+    id: "SHEARS",
+    name: "Shears",
+    level: 3,
+    giver: "ADAM_SOL",
+    turnIn: "IKO_BRANDT",
+    prerequisites: ["OPEN_THE_HOUSING"],
+    objectives: [
+      { id: "SHEARS_DOWN", kind: "DEFEAT", target: "SHEARS", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "SHEARS" }, count: 1,
+        label: "Defeat Shears" },
+    ],
+    rewards: { xp: 230, credits: 22 },
+    text: {
+      offer: "Shears, the big cutting robot behind the workshop, is still working on an old order. Shut it down, then warn Iko Brandt, the crane boss in the heavy lift bay, that the robots plan to launch a ship.",
+      complete: "There's already a half built ship welded to my crane. If we get the crane working, I can hold it here.",
+    },
+  },
+  {
+    id: "HOT_WORK",
+    name: "Hot Work",
+    level: 4,
+    giver: "IKO_BRANDT",
+    turnIn: "IKO_BRANDT",
+    optional: true,
+    prerequisites: ["SHEARS"],
+    objectives: [
+      { id: "WELDERS_DOWN", kind: "DEFEAT", target: "WELDING_DRONE", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "WELDING_DRONE" }, count: 5,
+        label: "Defeat Welding Drones" },
+    ],
+    rewards: { xp: 200, credits: 18, items: [{ item: "SHIELD_JOLT", quantity: 2 }] },
+    text: {
+      offer: "The loaders move the cargo, then those welding robots weld it to the floor again. Shut down five of them before my whole bay ends up stuck together.",
+      complete: "Now the cargo stays loose when the loaders move it.",
+    },
+  },
+  {
+    id: "BALLAST",
+    name: "Ballast",
+    level: 4,
+    giver: "IKO_BRANDT",
+    turnIn: "IKO_BRANDT",
+    prerequisites: ["SHEARS"],
+    objectives: [
+      { id: "CELLS", kind: "GET", target: "BALLAST_CELL", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "HEAVY_LOADER" }, count: 5,
+        label: "Recover Crane Ballast Cells", source: { kind: "DROP", enemies: ["HEAVY_LOADER"] } },
+      { id: "CONSOLE", kind: "USE", target: "LIFT_CRANE_CONSOLE", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "LIFT_CRANE_CONSOLE" }, count: 1,
+        label: "Lock the crane", feedback: "Crane locked", after: "CELLS" },
+    ],
+    // Level 4 lands by this turn-in, so its level-4 plating fits at once.
+    rewards: { xp: 265, credits: 23, choice: ["SURVEYOR_PLATING", "VANGUARD_PLATING"] },
+    text: {
+      offer: "Get five ballast cells back from the loaders in the bay. They're the weights that keep my crane steady, and I need them to hold that ship. Then put them back at the console at the north end and lock the crane.",
+      complete: "That ship isn't going anywhere while the crane's locked. Take some plating from the bay's stores.",
+    },
+  },
+  {
+    id: "REPORT_TO_HEDDA",
+    name: "The Launch Cable",
+    level: 4,
+    giver: "IKO_BRANDT",
+    turnIn: "HEDDA_LARK",
+    prerequisites: ["BALLAST"],
+    objectives: [],
+    // The zone's level-4 weapon, given before the reactor room so the captain fights Old Hoist with it.
+    rewards: { xp: 65, credits: 6, choice: ["PROTOTYPE_PLASMA_SMG", "SPINE_RUNNER_SIDEARM"] },
+    text: {
+      offer: "Ask Hedda Lark, who runs the reactor, how to cut the ship's launch controls off from our reactor. She's at her screens up the bay, on the west wall past the freight lock.",
+      complete: "We need to pull out the ship's launch core, but the reactor has to keep running. You'll have to go into the reactor room for it, so take one of these guns first. Tobias sent them up for whoever went in.",
+    },
+  },
+  {
+    id: "HEART_OF_THE_STATION",
+    name: "Keep the Lights On",
+    level: 4,
+    giver: "HEDDA_LARK",
+    turnIn: "HEDDA_LARK",
+    prerequisites: ["REPORT_TO_HEDDA"],
+    objectives: [
+      { id: "HOIST_DOWN", kind: "DEFEAT", target: "OLD_HOIST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "OLD_HOIST" }, count: 1,
+        label: "Defeat Old Hoist" },
+      { id: "PUMP_NW", kind: "USE", target: "REACTOR_PUMP_NORTH_WEST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "REACTOR_PUMP_NORTH_WEST" }, count: 1,
+        label: "Drain the north-west pump", feedback: "North-west pump drained" },
+      { id: "PUMP_NE", kind: "USE", target: "REACTOR_PUMP_NORTH_EAST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "REACTOR_PUMP_NORTH_EAST" }, count: 1,
+        label: "Drain the north-east pump", feedback: "North-east pump drained" },
+      { id: "PUMP_SW", kind: "USE", target: "REACTOR_PUMP_SOUTH_WEST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "REACTOR_PUMP_SOUTH_WEST" }, count: 1,
+        label: "Drain the south-west pump", feedback: "South-west pump drained" },
+      { id: "PUMP_SE", kind: "USE", target: "REACTOR_PUMP_SOUTH_EAST", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "REACTOR_PUMP_SOUTH_EAST" }, count: 1,
+        label: "Drain the south-east pump", feedback: "South-east pump drained" },
+      { id: "CORE", kind: "USE", target: "REACTOR_CORE", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "REACTOR_CORE" }, count: 1,
+        label: "Pull the launch core", feedback: "Launch core removed", after: ["PUMP_NW", "PUMP_NE", "PUMP_SW", "PUMP_SE"] },
+    ],
+    rewards: { xp: 505, credits: 42, items: [{ item: "LIGHTKEEPER_REACTOR", quantity: 1 }] },
+    text: {
+      offer: "Old Hoist, the robot in the reactor room, attacks anyone who comes near. Shut it down and drain the coolant pumps in the four corners, then pull out the ship's launch core. That cuts the ship off without shutting down our reactor.",
+      complete: "The station still has power, and that ship can't launch. Take this reactor for your suit. I built it from the reactor room's spares.",
+    },
+  },
+  // Faraday's story ends where it began, at Rosa's counter.
+  {
+    id: "HOME_PORT",
+    name: "Home Port",
+    level: 4,
+    giver: "HEDDA_LARK",
+    turnIn: "ROSA_ELLIS",
+    prerequisites: ["HEART_OF_THE_STATION"],
+    cargo: [{ item: "FARADAY_REPORT", quantity: 1 }],
+    objectives: [],
+    rewards: { xp: 65, credits: 6 },
+    text: {
+      offer: "I copied the flight plan off that launch core. It starts at the Kestrel's wreck and ends at our own dock. That computer never knew a pirate boat had already carried it here. Rosa Ellis and her sister built the Kestrel, so take the plan down to Rosa at her counter.",
+      complete: "So it was her own computer flying that ship. Mara and I were at this window waiting for her. I'll send the plan over to Mara for the Kestrel's page in the registry.",
+    },
+  },
+  // An adventure, offered by Juno alone; her dug-up bed leads to her. Dot, by the arrivals windows, saw the robot roll
+  // past toward the recovery deck, and Nikos, a few metres from Number Nine's crates by the west bay, has seen it at
+  // work. Juno knows the robot by its plate.
+  {
+    id: "NIGHT_GARDENER",
+    name: "Seedlings",
+    level: 2,
+    tag: "ADVENTURE",
+    giver: "JUNO_PARK",
+    turnIn: "JUNO_PARK",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "GARDEN", kind: "USE", target: "NINE_CRATES", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "NINE_CRATES" }, count: 1,
+        label: "Where did Juno's seedlings go?", feedback: "Juno's seedlings found",
+        learned: "Found Juno's seedlings replanted in old parts crates on the recovery deck, tended by a little robot marked Garden Unit 9.",
+        line: "You look over the crates. These must be Juno's seedlings, replanted in neat rows. The little robot tending them has a worn plate on its side: Garden Unit 9. Juno will want to hear about this." },
+    ],
+    rewards: { xp: 450, credits: 48, unlocks: [{ kind: "DECOR", id: "DECOR_WINDOW_SHELF" }] },
+    text: {
+      offer: "Three seedlings are gone from the tree bed by my bench, dug out roots and all. Could you find out where they went?",
+      complete: "Garden Unit 9? That's our old garden robot. I thought it was scrapped. It must have moved them when the sprayers took my water. If they're growing that well over there, the robot can keep them. Take a cutting for your window.",
+    },
+    looks: [
+      { id: "BED", target: "JUNO_BED", before: true,
+        line: "You look over the tree bed. Three seedlings have been dug out of it, roots and all. The gardener working nearby might know why." },
+      { id: "BED_HOLES", target: "JUNO_BED", underway: true,
+        line: "You look over the holes in the tree bed. A few crumbs of soil lie beside them, and nothing else." },
+      { id: "CRATES", target: "NINE_CRATES", before: true,
+        line: "You look over the crates. They're full of young seedlings, and a little bucket-shaped robot is digging more in. Someone on the station might be missing these plants." },
+      { id: "CRATES_FOUND", target: "NINE_CRATES", after: "GARDEN",
+        line: "You look over the crates. The little robot is still tending Juno's seedlings. Juno will want to hear about this." },
+    ],
+    topics: [
+      { id: "TOBIAS", npc: "QUARTERMASTER", until: "GARDEN", ask: "Have you seen anyone carrying seedlings?",
+        line: "No, I haven't." },
+      { id: "ROSA", npc: "ROSA_ELLIS", until: "GARDEN", ask: "Have you seen anyone with seedlings?",
+        line: "Not that I noticed." },
+      { id: "NELL", npc: "FARADAY_STORES_KEEPER", until: "GARDEN", ask: "Has anyone been through here with plants?",
+        line: "Sorry, I haven't seen any." },
+      { id: "DOT", npc: "DOT_CALLOWAY", until: "GARDEN", ask: "Have you seen anyone carrying plants?",
+        line: "A little robot rolled past here with a seedling in its bucket. It went off toward the recovery deck." },
+      { id: "NIKOS", npc: "DRONE_TECH", until: "GARDEN", ask: "Have you seen Juno's seedlings?",
+        line: "There's a little planting robot over by my west charging bay, digging seedlings into some old crates. Are those hers?" },
+      { id: "NUMBER_NINE", npc: "JUNO_PARK", done: true, ask: "Do you still mind your seedlings being taken?",
+        line: "Not now that I know where they go." },
+    ],
+  },
+  // Juno's follow-up: the captain fills the holes Number Nine left. Her bed shows the new seedlings to a captain from
+  // the moment they plant them (content/zones/faraday-station.ts worldChanges).
+  {
+    id: "REPLANTING",
+    name: "Replanting",
+    level: 2,
+    giver: "JUNO_PARK",
+    turnIn: "JUNO_PARK",
+    optional: true,
+    prerequisites: ["NIGHT_GARDENER"],
+    cargo: [{ item: "SEEDLING_TRAY", quantity: 1 }],
+    objectives: [
+      { id: "PLANT", kind: "USE", target: "JUNO_BED", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "JUNO_BED" }, count: 1,
+        label: "Plant the seedlings in Juno's tree bed", feedback: "Seedlings planted", verb: "Planting" },
+    ],
+    rewards: { xp: 65, credits: 6 },
+    text: {
+      offer: "My tree bed still has three empty holes in it. I've been growing more seedlings on my bench, and they're ready to go in. Would you plant them for me?",
+      complete: "You've firmed them in well. I'll water them before the soil dries out.",
+    },
+  },
+  {
+    id: "BEYOND_THE_BOW",
+    name: "Beyond the Bow",
+    level: 4,
+    giver: "ROSA_ELLIS",
+    turnIn: "HIGHPORT_ARCHIVIST",
+    prerequisites: ["HOME_PORT"],
+    objectives: [],
+    rewards: { xp: 145, credits: 12, unlocks: [{ kind: "HULL", id: "POSTMASTER" }] },
+    text: {
+      offer: "If you're looking for work, Sima at Lunar Highport, out at the moon, is asking for pilots. She runs the harbour there, and pirates are stopping her cargo ships. Watch out for them on the way.",
+      complete: "I'm glad you came. I need pilots, and the lane is where I need them most.",
+    },
+  },
+  // Sima's work at Highport: the lane, then the call for help that sends captains down to Tycho.
+  {
+    id: "LANE_PIRATES",
+    name: "Lane Pirates",
+    level: 4,
+    giver: "HIGHPORT_ARCHIVIST",
+    turnIn: "HIGHPORT_ARCHIVIST",
+    prerequisites: ["BEYOND_THE_BOW"],
+    objectives: [
+      { id: "CUTTERS", kind: "DEFEAT", target: "BLOCKADE_CUTTER", place: { kind: "SPACE", target: "BREAKWATER_ICE" }, count: 3,
+        label: "Destroy blockade cutters" },
+    ],
+    rewards: { xp: 195, credits: 18, unlocks: [{ kind: "UPGRADE", id: "MISSILE_RACK" }] },
+    text: {
+      offer: "Pirates are stopping cargo ships on the lane out by the ice field, and two of our crews have had to turn back. Drive off three of their ships so our cargo ships can get through.",
+      complete: "Our cargo ships can go out again. When you're ready, I have something else for you.",
+    },
+  },
+  {
+    id: "TRANQUILITY",
+    name: "Tranquility",
+    level: 4,
+    giver: "HIGHPORT_ARCHIVIST",
+    turnIn: "HIGHPORT_ARCHIVIST",
+    prerequisites: ["LANE_PIRATES"],
+    objectives: [
+      { id: "BEARING", kind: "GO", target: "TRANQUILITY_BEACON", place: { kind: "SPACE", target: "TRANQUILITY_BEACON" }, count: 1,
+        label: "Fly to Tranquility Beacon" },
+    ],
+    rewards: { xp: 205, credits: 19, items: [{ item: "TYCHO_ROCKET_LAUNCHER", quantity: 1 }] },
+    text: {
+      offer: "Someone on the moon is calling for help, but my receiver only catches pieces of it. Tranquility Beacon has an old dish, shut down since the lane moved, that switches on when a ship comes close. Fly out to it, and with its dish awake I should hear the whole call.",
+      complete: "It's the families at Tycho crater, down on the moon. Their machines have walked off their jobs, and they're asking for captains to come and help. Take this launcher. We keep them for pilots on the lane, and you'll want one at Tycho.",
+    },
+  },
+  // Tycho, Act 1: the Landing. Sima sends a captain down, and the shelf opens in steps: Teo's two on arrival, then the
+  // batch that goes over the bluff, Marion's fast way down to Arlo at the pump station and Nan's crate at the bluff's
+  // foot, with Arlo's batch on the floor. Arlo gives the ore off the mules (its tags point at the miners), carried back
+  // up to Marion, and handing it in opens Nan's East Farm. The farm's chain ends by carrying its herd book home to
+  // Marion, and only then does she send a captain to Keith: the Landing has one way out, taken last. Teo's two need
+  // nothing first: they once needed Sima's, and a captain who flew down without it found nobody with work. Marion's
+  // ore and Nan's crate once stood open from arrival with the rest, five quests in three directions: the act's last
+  // quest was one hand-in from the pad, and the crate sent a captain down the bluff and back up the road before Marion
+  // spoke of either. Teo's two are the shelf's cable scrappers, Arlo's valves the floor's stray scrappers
+  // (content/enemies.ts).
+  {
+    id: "TYCHO_LANDING",
+    name: "Down to Tycho",
+    level: 5,
+    giver: "HIGHPORT_ARCHIVIST",
+    turnIn: "TYCHO_CHAIR",
+    prerequisites: ["TRANQUILITY"],
+    objectives: [],
+    rewards: { xp: 230, credits: 22 },
+    text: {
+      offer: "The families at Tycho run a transporter relay over the crater. Fly to it and beam down to the Landing, and ask for Marion Fletcher. She sent the call.",
+      complete: "Thank you for coming. Every machine in this crater walked off its job in the same week, and they've been running wild on the floor ever since. It was the week we ran our power off the miners' reactor, and Keith swore that would be safe. Some families have packed up for Sundown already, and I'd like to keep the rest. We need help with the scrappers in the cable trenches and the mule herds out on the floor.",
+    },
+  },
+  // An adventure from Highport's lamp keeper, down to Tycho and out to Sundown: whose lamp answered hers. Only Teo, who
+  // keeps the lights, knows whose it was; Marion sends the captain to him and Nan to Arlo, whose pumps stand by the
+  // glass pond, where Arlo and Pim saw the lamp. Its satchel there gives up the lamp only once Osamu has sent the captain.
+  {
+    id: "THREE_SHORT_ONE_LONG",
+    name: "Three Short, One Long",
+    level: 5,
+    tag: "ADVENTURE",
+    giver: "HIGHPORT_LAMP_KEEPER",
+    turnIn: "HIGHPORT_LAMP_KEEPER",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "TEO", kind: "TALK", target: "TYCHO_LINESMAN", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_LINESMAN" }, count: 1,
+        label: "Who blinked a lamp at Hester from Tycho?", feedback: "Lamp's owner named",
+        learned: "Teo says the lamp was Osamu Hasegawa's, the piano player. He flashed it at the sky from the glass pond, then left for Sundown when the machines turned.",
+        ask: "Who was blinking a lamp up at Highport?",
+        line: "That was Osamu Hasegawa, our piano player. He flashed that old lamp at the sky from the glass pond. When the machines turned, he left for Sundown." },
+      { id: "GIDEON", kind: "TALK", target: "SUNDOWN_PIANIST", place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_PIANIST" }, count: 1,
+        label: "Osamu plays piano at Sundown now", after: "TEO", feedback: "Osamu found",
+        learned: "Osamu asked you to take his lamp to Hester and tell her the piano player at Sundown says goodnight. He dropped it by the glass pond.",
+        ask: "Her name is Hester. She's the lamp keeper there.",
+        line: "So her name is Hester. I dropped my lamp by the glass pond when I ran from the scrappers. Would you take it to her, and tell her the piano player at Sundown says goodnight?" },
+      { id: "LAMP", kind: "GET", target: "GIDEONS_LAMP", source: { kind: "CONTAINER", container: "TYCHO_LAMP_SATCHEL" },
+        place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_LAMP_SATCHEL" }, count: 1, hidden: true, revealedBy: "GIDEON", after: "GIDEON",
+        label: "Osamu dropped his lamp by the glass pond",
+        learned: "Found an old brass lamp in a satchel by the glass pond, with three short marks and one long one painted on its handle." },
+    ],
+    rewards: { xp: 1080, credits: 100, unlocks: [{ kind: "DECOR", id: "DECOR_BRASS_ORRERY" }] },
+    text: {
+      offer: "Through the harbour telescope I saw a lamp in Tycho crater. It flashed three short and one long at me, and I flashed my harbour lamp back. Then it went dark, and I never found out who was on the other end. If you're going down to Tycho, would you find out if they're all right?",
+      complete: "So he's a piano player at Sundown. I'd pictured another lamp keeper. I'm glad he got out. I'll set his lamp on my sill and light it. Take my old brass orrery. You'll get more use out of it than I will.",
+    },
+    topics: [
+      // Osamu doesn't know the captain: they find out it was his lamp before they tell him whose answered it.
+      { id: "LAMP_AT_TYCHO", npc: "SUNDOWN_PIANIST", after: "TEO", ask: "Did you flash a lamp at the sky from Tycho?",
+        line: "I did, from the glass pond. Why do you ask?", then: [
+          { ask: "Someone at Highport was flashing back at you.",
+            line: "Three short and one long. I answered the same, and I never found out who it was.", then: [
+              { step: "GIDEON" },
+            ] },
+        ] },
+      // Who blinked the lamp, until Teo names Osamu (and the glass pond with him).
+      { id: "MARTA", npc: "TYCHO_CHAIR", until: "TEO", ask: "Did someone here blink a lamp at Highport?",
+        line: "Not that I know of. Teo keeps the lights on the Landing, so ask him." },
+      { id: "NAN", npc: "TYCHO_COOK", until: "TEO", ask: "Do you know who was blinking a lamp at the sky?",
+        line: "No, sorry. Ask Arlo. His pumps are right by the glass pond." },
+      { id: "IVO", npc: "TYCHO_PUMP_KEEPER", until: "TEO", ask: "Have you seen anyone blinking a lamp?",
+        line: "I saw someone out by the glass pond pointing a lamp at the sky. I never asked who." },
+      { id: "PIM", npc: "TYCHO_FARMHAND", until: "TEO", ask: "Did you see a lamp flashing out here?",
+        line: "I saw it from the out-farm. Three short and one long, from down by the glass pond." },
+      { id: "KEITH", npc: "TYCHO_FOREMAN", until: "TEO", ask: "Did anyone at your camp blink a lamp at Highport?",
+        line: "Not one of mine. My crew works under floodlights." },
+      { id: "GOODNIGHT", npc: "SUNDOWN_PIANIST", done: true, ask: "I took your lamp to Hester.",
+        line: "Thank you. Now I know who I was flashing at." },
+      // Osamu's lamp stands lit on her sill for a captain who brought it (content/zones/lunar-highport.ts worldChanges).
+      { id: "SILL", npc: "HIGHPORT_LAMP_KEEPER", done: true, ask: "Is that Osamu's lamp on your sill?",
+        line: "It is. He painted his signal on the handle, three short marks and one long." },
+    ],
+  },
+  {
+    id: "TRENCH_STRAYS",
+    name: "Strays in the Trenches",
+    level: 5,
+    giver: "TYCHO_LINESMAN",
+    turnIn: "TYCHO_LINESMAN",
+    prerequisites: [],
+    objectives: [
+      { id: "SCRAPPERS", kind: "DEFEAT", target: "CABLE_SCRAPPER", place: { kind: "GROUND", zone: "TYCHO", target: "CABLE_SCRAPPER" }, count: 12,
+        label: "Defeat Cable Scrappers" },
+    ],
+    rewards: { xp: 280, credits: 26 },
+    text: {
+      offer: "Those rusty red drones on the slopes either side of the shelf are cable scrappers. They've nested in my cable trenches and come out at anyone who walks past, so I can't get in to mend anything. Clear twelve of them out for me.",
+      complete: "Thanks. Now I can get into the trenches and mend what they've chewed.",
+    },
+  },
+  {
+    id: "CHEWED_THROUGH",
+    name: "Chewed Through",
+    level: 5,
+    giver: "TYCHO_LINESMAN",
+    turnIn: "TYCHO_LINESMAN",
+    prerequisites: [],
+    objectives: [
+      { id: "SPLICES", kind: "GET", target: "CABLE_SPLICE", place: { kind: "GROUND", zone: "TYCHO", target: "CABLE_SCRAPPER" }, count: 7,
+        label: "Recover Cable Splices", source: { kind: "DROP", enemies: ["CABLE_SCRAPPER"], percent: 60 } },
+    ],
+    rewards: { xp: 260, credits: 25 },
+    text: {
+      offer: "The scrappers strip lengths off our power line and drag them back to their nests. Each piece they take puts out another lamp on the road, and nobody wants to walk out here in the dark. Bring me back seven good lengths and I'll splice them in.",
+      complete: "Most of this is still good copper, so the road lights will stay on. Everything out here runs on my lines except the old mast up on the peak. That mast was dead until we ran our power off the miners' reactor through the old yard's cables. Now it's awake, and my radio hisses when it sends.",
+    },
+  },
+  // Teo's third: the recorder at his east line's foot, past the scrappers, and what is on it. The mast's turn comes
+  // home where his story began, on his own line.
+  {
+    id: "STATIC_ON_THE_LINE",
+    name: "Static on the Line",
+    level: 5,
+    giver: "TYCHO_LINESMAN",
+    turnIn: "TYCHO_LINESMAN",
+    prerequisites: ["TRENCH_STRAYS", "CHEWED_THROUGH"],
+    objectives: [
+      { id: "REEL", kind: "GET", target: "LINE_RECORDING", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_LINE_RECORDER" }, count: 1,
+        label: "Take the line recorder reel", source: { kind: "CONTAINER", container: "TYCHO_LINE_RECORDER" } },
+    ],
+    rewards: { xp: 240, credits: 22 },
+    text: {
+      offer: "When the mast sends, my radio hisses, and so does every cabinet on my line. I clamped a recorder in the cabinet at the foot of the east line to catch it, and the scrappers have been all over that cabinet since. Bring me its reel before they chew it.",
+      complete: "Listen. That hiss is the mast, coming down my line clear as a voice. Now watch the counter. When it sends, every scrapper on the slope stops dead and turns to face the peak, then goes back to stripping cable. They aren't chewing my line at random. They're answering that mast.",
+    },
+  },
+  {
+    id: "PLUMS_FOR_NAN",
+    name: "A Crate for the Cook",
+    level: 5,
+    giver: "TYCHO_COOK",
+    turnIn: "TYCHO_COOK",
+    prerequisites: ["TRENCH_STRAYS", "CHEWED_THROUGH"],
+    objectives: [
+      { id: "CRATE", kind: "GET", target: "PLUM_CRATE", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_PLUM_CRATE" }, count: 1,
+        label: "Take a crate of plums", source: { kind: "CONTAINER", container: "TYCHO_PLUM_CRATE" } },
+    ],
+    rewards: { xp: 230, credits: 22, items: [{ item: "TYCHO_PLUM", quantity: 5 }] },
+    text: {
+      offer: "I had a crate of plums picked for jam, and somebody knocked it over the edge by the pad. It's down on the floor below the bluff, if the scrappers haven't found it. Fetch it and you'll eat with us.",
+      complete: "They're not even bruised. Here, take a few jars from the last batch.",
+    },
+  },
+  {
+    id: "FAST_WAY_DOWN",
+    name: "The Fast Way Down",
+    level: 5,
+    giver: "TYCHO_CHAIR",
+    turnIn: "TYCHO_PUMP_KEEPER",
+    prerequisites: ["TRENCH_STRAYS", "CHEWED_THROUGH"],
+    objectives: [],
+    rewards: { xp: 230, credits: 22 },
+    text: {
+      offer: "Arlo runs our pump station on the floor below the bluff. He hasn't called in, and he isn't answering his radio. The road goes the long way round, and it's faster to go over the edge. In this gravity you'll slide most of the way down. Go and check on him.",
+      complete: "I'm all right. The scrappers pulled the aerial off my roof, so I couldn't call in. My pumps are in a bad way, though.",
+    },
+  },
+  {
+    id: "MULE_TROUBLE",
+    name: "Mule Trouble",
+    level: 5,
+    giver: "TYCHO_PUMP_KEEPER",
+    turnIn: "TYCHO_PUMP_KEEPER",
+    prerequisites: ["FAST_WAY_DOWN"],
+    objectives: [
+      { id: "MULES", kind: "DEFEAT", target: "ORE_MULE", place: { kind: "GROUND", zone: "TYCHO", target: "ORE_MULE" }, count: 9,
+        label: "Defeat Ore Mules" },
+    ],
+    rewards: { xp: 260, credits: 25 },
+    text: {
+      offer: "The ore mules wander the floor in herds now, and they walk right through my ice line. They'll leave you alone unless you attack them first. Take down nine and that should keep them off the pipe for a while.",
+      complete: "The pipe's still in one piece. The herds cross my line on the same track, heading north toward the old port.",
+    },
+  },
+  {
+    id: "STOLEN_VALVES",
+    name: "Stolen Valves",
+    level: 6,
+    giver: "TYCHO_PUMP_KEEPER",
+    turnIn: "TYCHO_PUMP_KEEPER",
+    prerequisites: ["FAST_WAY_DOWN"],
+    objectives: [
+      { id: "VALVES", kind: "GET", target: "PUMP_VALVE", place: { kind: "GROUND", zone: "TYCHO", target: "STRAY_SCRAPPER" }, count: 6,
+        label: "Recover Pump Valves", source: { kind: "DROP", enemies: ["STRAY_SCRAPPER"], percent: 50 } },
+    ],
+    rewards: { xp: 270, credits: 26 },
+    text: {
+      offer: "The scrappers around the station keep pulling the brass valves off my ice line, and every missing valve is a leak we can't afford. Get six of them back for me.",
+      complete: "That's enough to get the water moving again.",
+    },
+  },
+  {
+    id: "RATTLECAN",
+    name: "Rattlecan",
+    level: 6,
+    giver: "TYCHO_PUMP_KEEPER",
+    turnIn: "TYCHO_PUMP_KEEPER",
+    prerequisites: ["STOLEN_VALVES", "MULE_TROUBLE"],
+    objectives: [
+      { id: "RATTLECAN", kind: "DEFEAT", target: "RATTLECAN", place: { kind: "GROUND", zone: "TYCHO", target: "RATTLECAN" }, count: 1,
+        label: "Defeat Rattlecan" },
+    ],
+    rewards: { xp: 300, credits: 29, items: [{ item: "RATTLECANS_EYE", quantity: 1 }] },
+    text: {
+      offer: "There's a big scrapper in the rocks under the bluff to the west. The kids call it Rattlecan because of the way it shakes. The small scrappers carry the valves to its nest, and two of them stay there with it. When it starts shaking, hit it hard before it goes off.",
+      complete: "I went through its nest. My valves were in there, and so was the aerial off my roof.",
+    },
+  },
+  // The floor's one named mule, beside Arlo's other work and never in its way: a level above the Landing's own, for a
+  // captain who comes back past the pond from the farm. Its capacitor is its own drop (content/loot.ts).
+  {
+    id: "DUSTBACK",
+    name: "Dustback",
+    level: 7,
+    giver: "TYCHO_PUMP_KEEPER",
+    turnIn: "TYCHO_PUMP_KEEPER",
+    optional: true,
+    prerequisites: ["MULE_TROUBLE"],
+    objectives: [
+      { id: "DUSTBACK", kind: "DEFEAT", target: "DUSTBACK", place: { kind: "GROUND", zone: "TYCHO", target: "DUSTBACK" }, count: 1,
+        label: "Defeat Dustback" },
+    ],
+    rewards: { xp: 330, credits: 32 },
+    text: {
+      offer: "Dustback is the biggest mule we have, and it's standing on the west shore of the glass pond with a full hopper. That's more ore than three of the others carry between them. It won't touch you unless you hit it first, and then it hits hard. Bring it down so we can get the ore back.",
+      complete: "Its hopper was full when it walked off, and we trade that ore for our air. Thank you.",
+    },
+  },
+  {
+    id: "ORE_IN_THE_HOPPERS",
+    name: "Ore in the Hoppers",
+    level: 6,
+    giver: "TYCHO_PUMP_KEEPER",
+    turnIn: "TYCHO_CHAIR",
+    prerequisites: ["FAST_WAY_DOWN"],
+    objectives: [
+      { id: "ORE", kind: "GET", target: "HOPPER_ORE", place: { kind: "GROUND", zone: "TYCHO", target: "ORE_MULE" }, count: 6,
+        label: "Recover Hopper Ore Sacks", source: { kind: "DROP", enemies: ["ORE_MULE"], percent: 60 } },
+    ],
+    rewards: { xp: 270, credits: 26, items: [{ item: "GOVERNOR_COIL", quantity: 1 }] },
+    text: {
+      offer: "The mules were hauling our ore when they walked off, and it's still in their hoppers. Marion sells that ore to pay for our air. Get six sacks back and take them up the road to her at the Landing.",
+      complete: "These are our sacks, but look at the tags. Someone has marked them all for the miners' smelter, at their camp to the northwest. A machine can't do that, so someone's been out there among the herds.",
+    },
+  },
+  // Act 1's last: Marion's accusation carried up the haul road to Keith's camp, once the farm's herd book is home
+  // (Nineteen of Forty). Offered beside The East Farm, it walked a captain a kilometre the other way, to a camp they
+  // would not come back from. The foreman owns the tag and not the theft, and blames the families' side of the power
+  // deal; his smelter's habit of paying for any tagged sack is where Act 2 starts digging.
+  {
+    id: "AN_ANSWER_FROM_BRIGHTLINE",
+    name: "An Answer from Keith",
+    level: 6,
+    giver: "TYCHO_CHAIR",
+    turnIn: "TYCHO_FOREMAN",
+    prerequisites: ["ORE_IN_THE_HOPPERS", "NINETEEN_OF_FORTY"],
+    objectives: [],
+    rewards: { xp: 300, credits: 28 },
+    text: {
+      offer: "The miners' camp is up the haul road, past the crossroads and the boulder field. Keith Byrne runs it. Take him one of these tags and ask him why his smelter is buying our ore. The families are owed an answer, and I'd rather it came from him than from rumour.",
+      complete: "That's our smelter's tag, all right, but nobody here put it on your sacks. The smelter pays for any sack that comes in with our tag and never asks where it was dug. I'll find out who's been bringing these in. And tell Marion my machines walked off the dig the same week hers did. It was her families who wanted our power run through those old cables. If you're staying a while, I could use a hand.",
+    },
+  },
+  // Lunar orbital work over Tycho: Marion's nickel run up to Tycho Belt, and Keith Byrne's two salvage contracts
+  // clearing the belt's claim jumpers and the pirate corsairs swarming Rim Wreckage.
+  {
+    id: "BELT_NICKEL",
+    name: "Belt Ore",
+    level: 6,
+    giver: "TYCHO_CHAIR",
+    turnIn: "TYCHO_CHAIR",
+    optional: true,
+    prerequisites: ["ORE_IN_THE_HOPPERS"],
+    objectives: [
+      { id: "NICKEL", kind: "GET", target: "NICKEL_LUMP", place: { kind: "SPACE", target: "TYCHO_BELT" }, count: 4,
+        label: "Collect Nickel Lumps", source: { kind: "ROCK", ore: "NICKEL_ORE" } },
+    ],
+    rewards: { xp: 280, credits: 32 },
+    text: {
+      offer: "With the mules carrying off our ore, we are short on metal to trade for air. The rock belt above the crater has plenty of nickel, and none of the families have a ship rigged to mine it. Fly up there, break some rock and bring me four lumps clean enough to ship. Keep whatever ore you scoop.",
+      complete: "Good clean nickel. Dell can put this on the next shuttle up to Highport, and it buys us a week of air while we sort out the floor.",
+    },
+  },
+  {
+    id: "CLAIM_JUMPERS",
+    name: "Claim Jumpers",
+    level: 6,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_FOREMAN",
+    optional: true,
+    prerequisites: ["AN_ANSWER_FROM_BRIGHTLINE"],
+    objectives: [
+      { id: "DRONES", kind: "DEFEAT", target: "YARD_DRONE", place: { kind: "SPACE", target: "TYCHO_BELT" }, count: 3,
+        label: "Destroy Yard Survey Drones" },
+      { id: "SKIFFS", kind: "DEFEAT", target: "CLAIM_SKIFF", place: { kind: "SPACE", target: "TYCHO_BELT" }, count: 3,
+        label: "Destroy Claim Skiffs" },
+    ],
+    rewards: { xp: 300, credits: 28 },
+    text: {
+      offer: "Our salvage licence covers the rock belt over the crater as well as the floor. My crews up there keep running into old survey drones and pirate skiffs working the claims without a permit. Fly up to the belt and clear out three of the drones and three of the skiffs.",
+      complete: "That gives my survey crews some room to work. One of them just radioed in from a broken freighter further out past the belt. Pirate ships are swarming the hull, and my crew had to pull back to the edge of the rocks.",
+    },
+  },
+  {
+    id: "FREIGHTER_CORSAIRS",
+    name: "The Broken Freighter",
+    level: 8,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_FOREMAN",
+    optional: true,
+    prerequisites: ["CLAIM_JUMPERS"],
+    objectives: [
+      { id: "CORSAIRS", kind: "DEFEAT", target: "SHADOW_CORSAIR", place: { kind: "SPACE", target: "RIM_WRECKAGE" }, count: 4,
+        label: "Destroy Shadow Corsairs" },
+    ],
+    rewards: { xp: 360, credits: 36 },
+    text: {
+      offer: "One of my survey teams found a broken freighter drifting past the rock belt, out on the moon's rim. Pirate corsairs have moved into the wreck and chased my drones back to the edge of the rocks. Drive off four of those corsairs so my team can finish their survey.",
+      complete: "My crew got back into the hull and read her plate. She is a supply freighter out of Highport that went missing, and the pirates emptied her hold before we ever got there. I will send her number up to Sima so the harbour can close the file.",
+    },
+  },
+  // Tycho, Act 1's east leg: the farm. Nan sends a captain to her sister Oda, who gives the rows' two; her farmhand Pim
+  // is found across the trench, and his herd book from the skylight says what the tube still holds.
+  {
+    id: "OUT_FARM",
+    name: "The East Farm",
+    level: 6,
+    giver: "TYCHO_COOK",
+    turnIn: "TYCHO_FARM_KEEPER",
+    prerequisites: ["PLUMS_FOR_NAN", "ORE_IN_THE_HOPPERS"],
+    objectives: [],
+    rewards: { xp: 250, credits: 24 },
+    text: {
+      offer: "My sister Oda keeps the east farm, across the floor past the crossroads. Everyone else came in when the harvesters turned, but she wouldn't. Take the east road and make sure she's all right. And mind the green machines in the glasshouses.",
+      complete: "My sister worries too much. I've been sleeping in the seed store with the door barred since the harvesters turned, and I'm managing. If you can fight, though, I have work for you.",
+    },
+  },
+  {
+    id: "REAPERS_IN_THE_ROWS",
+    name: "Reapers in the Rows",
+    level: 6,
+    giver: "TYCHO_FARM_KEEPER",
+    turnIn: "TYCHO_FARM_KEEPER",
+    prerequisites: ["OUT_FARM"],
+    objectives: [
+      { id: "HARVESTERS", kind: "DEFEAT", target: "FERAL_HARVESTER", place: { kind: "GROUND", zone: "TYCHO", target: "FERAL_HARVESTER" }, count: 7,
+        label: "Defeat Feral Harvesters" },
+    ],
+    rewards: { xp: 270, credits: 26, items: [{ item: "REAPER_SERVOS", quantity: 1 }] },
+    text: {
+      offer: "The green machines in the glasshouses are my harvesters. They're still cutting the beds even though there's nothing left in them, and they'll cut anyone who walks in too. Take down seven so I can get back into my own fields.",
+      complete: "I counted seven from the door. I'll start clearing the beds before more of them wander in.",
+    },
+  },
+  {
+    id: "SEED_FOR_SPRING",
+    name: "Seed to Sow",
+    level: 6,
+    giver: "TYCHO_FARM_KEEPER",
+    turnIn: "TYCHO_FARM_KEEPER",
+    prerequisites: ["OUT_FARM"],
+    objectives: [
+      { id: "SEED", kind: "GET", target: "THRESHED_SEED", place: { kind: "GROUND", zone: "TYCHO", target: "FERAL_HARVESTER" }, count: 5,
+        label: "Recover Seed Sacks", source: { kind: "DROP", enemies: ["FERAL_HARVESTER"], percent: 75 } },
+    ],
+    rewards: { xp: 270, credits: 26 },
+    text: {
+      offer: "My harvesters don't unload anymore. Their hoppers are still full of seed from the last harvest, and they're hauling it off somewhere. Without that seed we can't plant again. Bring me five sacks before it's all gone.",
+      complete: "It's dry, so it'll still grow. Once the glasshouses are safe again, we can plant it.",
+    },
+  },
+  {
+    id: "PIM_IS_LATE",
+    name: "Pim Is Late",
+    level: 6,
+    giver: "TYCHO_FARM_KEEPER",
+    turnIn: "TYCHO_FARMHAND",
+    prerequisites: ["OUT_FARM"],
+    objectives: [],
+    rewards: { xp: 250, credits: 24 },
+    text: {
+      offer: "My farmhand Pim went out to switch the pump at the east well, and he hasn't come back or answered his radio. He'd have gone over the roof of the tube, the long cave where we keep our herd. The well is past the trench, east of the ford. Please find him.",
+      complete: "Tell Oda I'm all right. A harvester came at me on the tube roof and knocked the radio off my belt. I ran off the end, jumped the trench and hid in the well house, and I've been in there ever since, listening to it up by the skylight. I'm not going past it again.",
+    },
+  },
+  {
+    id: "STILL_DOWN_THERE",
+    name: "What's Still Down There",
+    level: 7,
+    giver: "TYCHO_FARMHAND",
+    turnIn: "TYCHO_FARM_KEEPER",
+    prerequisites: ["PIM_IS_LATE"],
+    objectives: [
+      { id: "BOOK", kind: "GET", target: "TUBE_LOG", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_SKYLIGHT_LOCKBOX" }, count: 1,
+        label: "Take the herd book", source: { kind: "CONTAINER", container: "TYCHO_SKYLIGHT_LOCKBOX" } },
+    ],
+    rewards: { xp: 290, credits: 28 },
+    text: {
+      offer: "The herd lives down in the tube, and I count them through the skylight. My herd book is in the lockbox next to it. Take it to Oda, and tell her I'll walk home the long way round.",
+      complete: "I'm glad Pim's all right. We put forty animals down in the tube, and his last count says nineteen. He's never found a body.",
+    },
+  },
+  {
+    id: "THE_SHEARER",
+    name: "The Shearer",
+    level: 7,
+    giver: "TYCHO_FARM_KEEPER",
+    turnIn: "TYCHO_FARM_KEEPER",
+    prerequisites: ["STILL_DOWN_THERE", "REAPERS_IN_THE_ROWS", "SEED_FOR_SPRING"],
+    objectives: [
+      { id: "JACK", kind: "DEFEAT", target: "THRESHING_JACK", place: { kind: "GROUND", zone: "TYCHO", target: "THRESHING_JACK" }, count: 1,
+        label: "Defeat Threshing Jack" },
+    ],
+    rewards: { xp: 330, credits: 32, choice: ["DROVER_PISTOL", "SHEARLINE_SMG"] },
+    text: {
+      offer: "We kept one machine down in the tube to shear the herd. It was a thresher before we fitted it with shears, so Pim named it Threshing Jack. If the harvesters turned, Jack will have too, and its arms were built to hold an animal still. Walk south along the trench bed from the ford, in under the roof, and follow the lamps to the end. When it rears back, hit it hard, and get clear when it swings.",
+      complete: "If Jack has been taking them, my herd might still be alive. Jack never hurt an animal. All it ever did was hold them and move them, so they're probably somewhere past the rock fall, deeper in. The families set these aside for whoever stopped Jack, so take one.",
+    },
+  },
+  // Beside The Shearer, the tube's other half: the stray scrappers nesting in its east bore and round den, and what
+  // their nest holds of the farm's.
+  {
+    id: "NEST_IN_THE_TUBE",
+    name: "A Nest in the Tube",
+    level: 7,
+    giver: "TYCHO_FARM_KEEPER",
+    turnIn: "TYCHO_FARM_KEEPER",
+    prerequisites: ["STILL_DOWN_THERE", "REAPERS_IN_THE_ROWS", "SEED_FOR_SPRING"],
+    objectives: [
+      { id: "SCRAPPERS", kind: "DEFEAT", target: "STRAY_SCRAPPER", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_LAVA_TUBE" }, count: 10,
+        label: "Defeat Stray Scrappers" },
+      { id: "COLLARS", kind: "GET", target: "HERD_COLLARS", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_SCRAPPER_NEST" }, count: 1,
+        label: "Take the herd collars", source: { kind: "CONTAINER", container: "TYCHO_SCRAPPER_NEST" } },
+    ],
+    rewards: { xp: 310, credits: 30 },
+    text: {
+      offer: "Pim's book says the herd stopped going into the east branch of the tube, where it loops off the main tunnel. Stray scrappers have nested in there, and they've pulled down most of the lamps along it. Clear them out, and go through their nest. Whatever they've dragged in there came off my farm.",
+      complete: "These are my herd's collars. Jack took the collars off for shearing and hung them on the pen rail, so my animals got as far as the pen, and the scrappers carried the collars off from there.",
+    },
+  },
+  // The farm reports home: Oda's last sends the herd book to Marion, so the farm's arm ends back at the Landing.
+  {
+    id: "NINETEEN_OF_FORTY",
+    name: "Nineteen of Forty",
+    level: 7,
+    giver: "TYCHO_FARM_KEEPER",
+    turnIn: "TYCHO_CHAIR",
+    prerequisites: ["THE_SHEARER", "NEST_IN_THE_TUBE"],
+    objectives: [],
+    rewards: { xp: 270, credits: 26 },
+    text: {
+      offer: "Nobody at the Landing knows what happened out here. Take Pim's herd book to Marion there. She should know half my herd is gone and I can't say where.",
+      complete: "Half her herd, and Oda wouldn't have told me herself. That's our ore gone and now our animals. I want Keith to explain those tags to the families.",
+    },
+  },
+  // Tycho, Act 2: Keith's camp. Its first leg is the Dark, the bay behind the gate's two ridges (build/terrain/dark.ts).
+  // On arrival three people each give one quest that points the same way: Keith's borers, the dig boss's drill heads
+  // off the same machines, and the electrician's five dead lamps on the way to them. Her charger is the first lightning
+  // gun, and each lamp stays lit for the captain who charged it.
+  {
+    id: "STRAYS_AT_THE_DIG",
+    name: "Strays at the Dig",
+    level: 7,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_FOREMAN",
+    prerequisites: ["AN_ANSWER_FROM_BRIGHTLINE"],
+    objectives: [
+      { id: "BORERS", kind: "DEFEAT", target: "ROCK_BORER", place: { kind: "GROUND", zone: "TYCHO", target: "ROCK_BORER" }, count: 10,
+        label: "Defeat Rock Borers" },
+    ],
+    rewards: { xp: 290, credits: 28 },
+    text: {
+      offer: "The borers never left my dig. They're on the bench in the dark under the wall, and they go for anyone who walks up to them. Take the road north out of camp and through the gap in the ridges. Put down ten of them so Kemal's crew can get back to the face.",
+      complete: "Those were the best borers I had, and they'd have gone for my crew the same as they went for you. Kemal runs that dig. He has more for you.",
+    },
+  },
+  {
+    id: "DRILL_HEADS",
+    name: "Drill Heads",
+    level: 7,
+    giver: "TYCHO_DIG_BOSS",
+    turnIn: "TYCHO_DIG_BOSS",
+    prerequisites: ["AN_ANSWER_FROM_BRIGHTLINE"],
+    objectives: [
+      { id: "HEADS", kind: "GET", target: "DRILL_HEAD", place: { kind: "GROUND", zone: "TYCHO", target: "ROCK_BORER" }, count: 6,
+        label: "Recover Drill Heads", source: { kind: "DROP", enemies: ["ROCK_BORER"], percent: 60 } },
+    ],
+    rewards: { xp: 280, credits: 27 },
+    text: {
+      offer: "Every borer on that bench is turning one of my drill heads, and the rack in the shed is empty. I can't cut rock with the machines I have left until I get some back. Bring me six heads off the ones you put down.",
+      complete: "Only one of them is chipped. They'll fit the machines I have in the shed.",
+    },
+  },
+  {
+    id: "LAMPS_IN_THE_DARK",
+    name: "Lamps in the Dark",
+    level: 7,
+    giver: "TYCHO_ELECTRICIAN",
+    turnIn: "TYCHO_ELECTRICIAN",
+    prerequisites: ["AN_ANSWER_FROM_BRIGHTLINE"],
+    objectives: [
+      { id: "LAMP_1", kind: "USE", target: "TYCHO_DARK_LAMP_1", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_DARK_LAMP_1" }, count: 1,
+        label: "Charge the lamp at the shadow's edge", feedback: "Lamp at the shadow's edge charged" },
+      { id: "LAMP_2", kind: "USE", target: "TYCHO_DARK_LAMP_2", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_DARK_LAMP_2" }, count: 1,
+        label: "Charge the lamp on the bench road", feedback: "Lamp on the bench road charged" },
+      { id: "LAMP_3", kind: "USE", target: "TYCHO_DARK_LAMP_3", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_DARK_LAMP_3" }, count: 1,
+        label: "Charge the lamp on the bench", feedback: "Lamp on the bench charged" },
+      { id: "LAMP_4", kind: "USE", target: "TYCHO_DARK_LAMP_4", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_DARK_LAMP_4" }, count: 1,
+        label: "Charge the lamp at the bench's foot", feedback: "Lamp at the bench's foot charged" },
+      { id: "LAMP_5", kind: "USE", target: "TYCHO_DARK_LAMP_5", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_DARK_LAMP_5" }, count: 1,
+        label: "Charge the lamp on the dig path", feedback: "Lamp on the dig path charged" },
+    ],
+    rewards: { xp: 280, credits: 27, items: [{ item: "LAMPLIGHTER_LIGHTNING_GUN", quantity: 1 }] },
+    text: {
+      offer: "The borers cut the line that feeds my lamps between the shadow's edge and the dig path, five posts in all. Each post has its own cell, so it only wants a charge. Take my charger, clip it to the port in the foot of each post and hold it there until the dial comes up.",
+      complete: "I saw them come on from here, one after the other. Keep the charger. It throws an arc at whatever it's pointed at, and I have a spare for the posts.",
+    },
+  },
+
+  {
+    id: "THE_CLAIM_LINE",
+    name: "The Claim Line",
+    level: 8,
+    giver: "TYCHO_DIG_BOSS",
+    turnIn: "TYCHO_DIG_BOSS",
+    prerequisites: ["DRILL_HEADS"],
+    objectives: [
+      { id: "GUARDS", kind: "DEFEAT", target: "CLAIM_GUARD", place: { kind: "GROUND", zone: "TYCHO", target: "CLAIM_GUARD" }, count: 8,
+        label: "Defeat Claim Guards" },
+    ],
+    rewards: { xp: 320, credits: 31 },
+    text: {
+      offer: "Past the last of Veda's lamps the old claim line runs down the west side of the bay, a wire on steel posts. Keith bought guards to watch it, the ones with a searchlight under a yellow hat, and they turned with everything else. They shoot at anyone who comes near the wire. Put down eight so a crew can reach the rigs.",
+      complete: "I was shot at twice trying to reach those rigs myself, so I know what that was worth.",
+    },
+  },
+  {
+    id: "CLAIM_PLATES",
+    name: "Claim Plates",
+    level: 8,
+    giver: "TYCHO_DIG_BOSS",
+    turnIn: "TYCHO_DIG_BOSS",
+    prerequisites: ["DRILL_HEADS"],
+    objectives: [
+      { id: "PLATES", kind: "GET", target: "CLAIM_PLATE", place: { kind: "GROUND", zone: "TYCHO", target: "CLAIM_GUARD" }, count: 4,
+        label: "Recover Claim Plates", source: { kind: "DROP", enemies: ["CLAIM_GUARD"], percent: 50 } },
+    ],
+    rewards: { xp: 310, credits: 30 },
+    text: {
+      offer: "Marion's families wanted their power off our reactor, through the old yard's cables, and I told Keith not to sign it. Since then the guards on the claim line pull the plates off its posts and carry them about. Each plate has our claim number on it. Get four of them back.",
+      complete: "Good, the numbers are still on them. The claim holds as long as I can show these.",
+    },
+  },
+  {
+    id: "CORE_SAMPLES",
+    name: "Core Samples",
+    level: 8,
+    giver: "TYCHO_DIG_BOSS",
+    turnIn: "TYCHO_DIG_BOSS",
+    prerequisites: ["DRILL_HEADS"],
+    objectives: [
+      { id: "CORES", kind: "GET", target: "ICE_CORE", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_ICE_CORES" }, count: 6,
+        label: "Take Ice Cores", source: { kind: "CONTAINER", container: "TYCHO_ICE_CORES" } },
+    ],
+    rewards: { xp: 310, credits: 30 },
+    text: {
+      offer: "The rigs along the claim line were pulling ice cores when they stopped. Each one has a case on its deck with the last core it cut. Keith sells this claim on what those cores show, so bring six of them back to camp before a guard shoots the cases open.",
+      complete: "The ice in these is clean. Keith can show them to his buyers while the rigs stand idle.",
+    },
+  },
+  // Then the haul trail east of the camp, once the borers are thinned (build/terrain/tycho.ts TRAIL). Keith wants the
+  // old yard's cranes off it; the smelter keeper wants the tags off the haulers' sacks, which all name one carrier,
+  // and to know what is in the crates they shed. Keith's last here is the hauler at the head of the line.
+  {
+    id: "HUNTERS_ON_THE_TRAIL",
+    name: "Hunters on the Trail",
+    level: 8,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_FOREMAN",
+    prerequisites: ["STRAYS_AT_THE_DIG"],
+    objectives: [
+      { id: "PICKERS", kind: "DEFEAT", target: "TRAIL_PICKER", place: { kind: "GROUND", zone: "TYCHO", target: "TRAIL_PICKER" }, count: 8,
+        label: "Defeat Trail Pickers" },
+    ],
+    rewards: { xp: 320, credits: 31 },
+    text: {
+      offer: "The haul trail runs east of camp and north to the old port, and my haulers are still walking it. The old yard's cranes have come down out of the port to hunt them, and they pick the sacks off a hauler's fork as it goes by. Put down eight of the pickers.",
+      complete: "That yard was dead when I took this claim. Its cranes had no business coming down onto my trail.",
+    },
+  },
+  {
+    id: "TAGGED_SACKS",
+    name: "Tagged Sacks",
+    level: 8,
+    giver: "TYCHO_SMELTER_KEEPER",
+    turnIn: "TYCHO_SMELTER_KEEPER",
+    prerequisites: ["STRAYS_AT_THE_DIG"],
+    objectives: [
+      { id: "TAGS", kind: "GET", target: "SACK_TAG", place: { kind: "GROUND", zone: "TYCHO", target: "ORE_HAULER" }, count: 8,
+        label: "Recover Sack Tags", source: { kind: "DROP", enemies: ["ORE_HAULER"] } },
+    ],
+    rewards: { xp: 320, credits: 31 },
+    text: {
+      offer: "I pay on the tag at my scale, and somebody has been tagging the families' ore as ours. The haulers on the trail east of camp are carrying tagged sacks. Bring me eight of the tags and I'll read the carrier's line on them.",
+      complete: "The carrier's line is the same on every tag. It's a hauler's name, and it isn't one I have on my books.",
+    },
+  },
+  {
+    id: "WHAT_THEY_CARRY",
+    name: "What They Carry",
+    level: 8,
+    giver: "TYCHO_SMELTER_KEEPER",
+    turnIn: "TYCHO_SMELTER_KEEPER",
+    prerequisites: ["STRAYS_AT_THE_DIG"],
+    objectives: [
+      { id: "CRATES", kind: "GET", target: "CRATE_SAMPLE", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_SHED_CRATES" }, count: 5,
+        label: "Take Crate Samples", source: { kind: "CONTAINER", container: "TYCHO_SHED_CRATES" } },
+    ],
+    rewards: { xp: 300, credits: 29 },
+    text: {
+      offer: "The haulers drop a crate whenever a picker pulls at their load, and nobody has looked in one. I'd like to know what my smelter has been paying for. Open five of the crates along the trail and bring me a scoop out of each.",
+      complete: "There's our ore in these, the families' seed, and a herd tag off one of Oda's animals. The machines are carrying off whatever they find in this crater, and somebody tags it on the way.",
+    },
+  },
+  {
+    id: "THE_LEAD_MACHINE",
+    name: "The Lead Machine",
+    level: 8,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_FOREMAN",
+    prerequisites: ["HUNTERS_ON_THE_TRAIL"],
+    objectives: [
+      { id: "LEADFOOT", kind: "DEFEAT", target: "LEADFOOT", place: { kind: "GROUND", zone: "TYCHO", target: "LEADFOOT" }, count: 1,
+        label: "Defeat Leadfoot" },
+    ],
+    rewards: { xp: 350, credits: 34, items: [{ item: "LEADFOOT_COOLANT", quantity: 1 }] },
+    text: {
+      offer: "The haulers follow the biggest one. The crews call it Leadfoot, and it carries a brass bell so the rest can find it. It walks the north end of the trail, under the ridge before the old port. Stop it, and the line behind it might stand still long enough for us to unload.",
+      complete: "I bought Leadfoot myself, and it out-hauled any two of the others. The rest are still walking the trail without it. Its radiator loop came off whole, so take that.",
+    },
+  },
+  // Then the boulder field, south-east of the camp where the trail comes up off the slopes. The tags' one hauler is no
+  // hauler: Red Shadow's fence keeps a yard there under a tall fin, his crew tags the stolen ore with irons cut to the
+  // smelter's own mark, and his ledger enters every load as taken off the old port's pad. The surveyor's markers stand
+  // on the same block tops.
+  {
+    id: "ONE_HAULER",
+    name: "One Hauler",
+    level: 8,
+    giver: "TYCHO_SMELTER_KEEPER",
+    turnIn: "TYCHO_SMELTER_KEEPER",
+    prerequisites: ["TAGGED_SACKS"],
+    objectives: [
+      { id: "BRUISERS", kind: "DEFEAT", target: "SHADOW_BRUISER", place: { kind: "GROUND", zone: "TYCHO", target: "SHADOW_BRUISER" }, count: 6,
+        label: "Defeat Shadow Bruisers" },
+      { id: "TAGGERS", kind: "DEFEAT", target: "SHADOW_TAGGER", place: { kind: "GROUND", zone: "TYCHO", target: "SHADOW_TAGGER" }, count: 4,
+        label: "Defeat Shadow Taggers" },
+    ],
+    rewards: { xp: 340, credits: 33 },
+    text: {
+      offer: "Somebody is tagging stolen ore in my smelter's name, and Roy has watched a buggy go in among the blocks south-east of here, where the trail comes up off the slopes. There's a yard under the tall fin of rock, and a crew working it. Thin them out for me: six of the ones who do the hitting, and four of the ones with tag wire on their belts.",
+      complete: "They had reels of my tags on their belts. That yard is where the ore gets its tag, before any of it reaches my scale.",
+    },
+  },
+  {
+    id: "THEIR_IRONS",
+    name: "Their Irons",
+    level: 8,
+    giver: "TYCHO_SMELTER_KEEPER",
+    turnIn: "TYCHO_SMELTER_KEEPER",
+    prerequisites: ["TAGGED_SACKS"],
+    objectives: [
+      { id: "IRONS", kind: "GET", target: "TAGGING_IRON", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_IRON_CASES" }, count: 5,
+        label: "Take Tagging Irons", source: { kind: "CONTAINER", container: "TYCHO_IRON_CASES" } },
+    ],
+    rewards: { xp: 310, credits: 30 },
+    text: {
+      offer: "A tag only counts with my mark burned into the sack beside it, and all my irons are here at the smelter. The crew in the boulder field south-east of camp has cut irons of its own. They keep the cases up on the block tops round their yard, where a machine can't get at them. Jump up and bring me five.",
+      complete: "That's my mark, cut a hair too deep. I've paid out on sacks with this stamp on them.",
+    },
+  },
+  {
+    id: "THE_FENCE",
+    name: "The Fence",
+    level: 8,
+    giver: "TYCHO_SMELTER_KEEPER",
+    turnIn: "TYCHO_SMELTER_KEEPER",
+    prerequisites: ["ONE_HAULER", "THEIR_IRONS"],
+    objectives: [
+      { id: "FENCE", kind: "DEFEAT", target: "THE_FENCE", place: { kind: "GROUND", zone: "TYCHO", target: "THE_FENCE" }, count: 1,
+        label: "Defeat Cavit Yaman" },
+      { id: "LEDGER", kind: "GET", target: "CAVITS_LEDGER", place: { kind: "GROUND", zone: "TYCHO", target: "THE_FENCE" }, count: 1,
+        label: "Recover Cavit's Ledger", source: { kind: "DROP", enemies: ["THE_FENCE"] } },
+    ],
+    rewards: { xp: 380, credits: 37, items: [{ item: "CAVITS_CAPACITOR", quantity: 1 }] },
+    text: {
+      offer: "Cavit Yaman keeps the yard under the tall fin, in the boulder field south-east of camp, and that crew works for him. Stolen sacks go over his scale before they come to mine. Put him down, and bring me the ledger he keeps.",
+      complete: "Every load in his ledger is entered as taken off the old port's pad. The machines carry it there, and his people load it and bring it down. This ran his scale, and mine has one already, so it's yours.",
+    },
+  },
+  {
+    id: "SURVEY_MARKS",
+    name: "Survey Marks",
+    level: 7,
+    giver: "TYCHO_SURVEYOR",
+    turnIn: "TYCHO_SURVEYOR",
+    prerequisites: ["STRAYS_AT_THE_DIG"],
+    objectives: [
+      { id: "MARKERS", kind: "GET", target: "SURVEY_MARKER", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_SURVEY_MARKS" }, count: 6,
+        label: "Take Survey Markers", source: { kind: "CONTAINER", container: "TYCHO_SURVEY_MARKS" } },
+    ],
+    rewards: { xp: 300, credits: 29 },
+    text: {
+      offer: "My markers are out on the block tops in the boulder field, south-east of camp. I put them up there so nothing would knock them over. Then that crew moved in under the fin, and I'm not walking back out among them. Six markers would let me close the sheet. Each is a brass disc on a steel stake with a red pennant.",
+      complete: "None of them had shifted, so the floor is where I drew it. I can close that sheet.",
+    },
+  },
+
+  {
+    id: "STAKES_ON_ITS_ROAD",
+    name: "Stakes on Its Road",
+    level: 8,
+    giver: "TYCHO_SURVEYOR",
+    turnIn: "TYCHO_SURVEYOR",
+    prerequisites: ["SURVEY_MARKS"],
+    objectives: [
+      { id: "STAKES", kind: "GET", target: "SURVEY_STAKE", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_SURVEY_STAKES" }, count: 4,
+        label: "Take Survey Stakes", source: { kind: "CONTAINER", container: "TYCHO_SURVEY_STAKES" } },
+    ],
+    rewards: { xp: 360, credits: 35, unlocks: [{ kind: "UPGRADE", id: "MODULE_BAY" }] },
+    text: {
+      offer: "I staked a line right round the mountain before the machines walked off, and Millstone has made it its road. That's Keith's big dozer, with a blade wider than the road it cuts, and my stakes are in the ground under its tracks. Bring me four of them. It's slow, so watch which way it's heading and go in behind it. Don't let it get near you.",
+      complete: "You got them out from under it in one piece, which is more than I'd have tried. Take this to whoever keeps your ship. It's a module bay, and it was never going to fit a survey buggy.",
+    },
+  },
+  // The surveyor's two bounties, off the story's road (optional): a named machine each, alone.
+  {
+    id: "BOUNTY_LONGARM",
+    name: "Bounty: Longarm",
+    level: 7,
+    optional: true,
+    giver: "TYCHO_SURVEYOR",
+    turnIn: "TYCHO_SURVEYOR",
+    prerequisites: ["SURVEY_MARKS"],
+    objectives: [
+      { id: "LONGARM", kind: "DEFEAT", target: "LONGARM", place: { kind: "GROUND", zone: "TYCHO", target: "LONGARM" }, count: 1,
+        label: "Defeat Longarm" },
+    ],
+    rewards: { xp: 330, credits: 32 },
+    text: {
+      offer: "One of the old yard's cranes lifted my instrument case off the buggy at the south end of the boulder field and walked off with it. The crews call that one Longarm. It's bigger than the others, and it's the only one whose beacon still burns. Put it down and I'll pay for the trouble.",
+      complete: "The case will be scrap by now, I know. I'd still rather that crane wasn't walking about with it. Here's what I said I'd pay.",
+    },
+  },
+  {
+    id: "BOUNTY_LANTERN",
+    name: "Bounty: Lantern",
+    level: 8,
+    optional: true,
+    giver: "TYCHO_SURVEYOR",
+    turnIn: "TYCHO_SURVEYOR",
+    prerequisites: ["SURVEY_MARKS"],
+    objectives: [
+      { id: "LANTERN", kind: "DEFEAT", target: "LANTERN", place: { kind: "GROUND", zone: "TYCHO", target: "LANTERN" }, count: 1,
+        label: "Defeat Lantern" },
+    ],
+    rewards: { xp: 350, credits: 34 },
+    text: {
+      offer: "A guard off Kemal's claim line has gone up onto the ridge by the Sentinels, north of the haul trail. It shoots at anything that moves on the trail below, and my line to the old port runs right under it. The diggers call it Lantern, for the size of its lamp. I'll pay to have it gone.",
+      complete: "That one put two bolts through my buggy's canopy, and my line to the old port runs right under its ridge.",
+    },
+  },
+  // The way out of Act 2, Keith's own, once the trail's lead machine is down, the claim plates are read and the fence's
+  // ledger is in. The old yard's main runs from his reactor to the mountain, and its three meters all read one way: his
+  // reactor feeds the mast. He cannot shut it down without shutting the camp and the families' lights, and the mast's own
+  // breaker is on the peak, so first he wants to know what it was told.
+  {
+    id: "WHERE_THE_POWER_GOES",
+    name: "Where the Power Goes",
+    level: 8,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_FOREMAN",
+    prerequisites: ["THE_LEAD_MACHINE", "CLAIM_PLATES", "THE_FENCE"],
+    objectives: [
+      { id: "METER_1", kind: "USE", target: "TYCHO_CABLE_METER_1", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_CABLE_METER_1" }, count: 1,
+        label: "Read the meter below the camp", feedback: "Meter below the camp read" },
+      { id: "METER_2", kind: "USE", target: "TYCHO_CABLE_METER_2", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_CABLE_METER_2" }, count: 1,
+        label: "Read the meter past the haul trail", feedback: "Meter past the haul trail read" },
+      { id: "METER_3", kind: "USE", target: "TYCHO_CABLE_METER_3", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_CABLE_METER_3" }, count: 1,
+        label: "Read the meter at the mountain's foot", feedback: "Meter at the mountain's foot read" },
+    ],
+    rewards: { xp: 340, credits: 33 },
+    text: {
+      offer: "The haulers are still walking with Leadfoot down, so something else is calling them, and that takes power. The only power on this floor is mine. The old yard's main runs under the floor from my reactor to the mountain, and it has three meters on it. Read all three for me. One is below the camp to the south-east, one is out past the haul trail, and the last is in the hollow at the mountain's foot.",
+      complete: "All three read the same, and all of it runs one way. My reactor is feeding the old mast on the mountain. I can't shut the reactor down without taking this camp, the smelter and the families' lights with it. The mast has a breaker of its own, at its foot.",
+    },
+  },
+  {
+    id: "THE_TRACKS_NORTH",
+    name: "The Tracks North",
+    level: 8,
+    giver: "TYCHO_FOREMAN",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["WHERE_THE_POWER_GOES"],
+    objectives: [],
+    rewards: { xp: 300, credits: 29 },
+    text: {
+      offer: "Before anyone climbs to that breaker, I want to know what the mast was told to do. The old yard ran it from the harbour office at its port, under the north wall. My haulers' trail ends on the port's apron, so their tracks will take you there. A man called Lisandro Esteves looks after the place. Find him before you go in among the cans.",
+      complete: "The pad on the apron was dark until Keith's power came through. Now it's lit, a crew of thieves is loading it, and the cleaning machines run me off my own streets. I keep this town for the families who left it, and I can't hold it against all that. There's work here if you want it. Roy's hand Maarit has more at the old mine's mouth, round the west side of the hill.",
+    },
+  },
+  // Act 3, the old port (levels 8-9). Lisandro Esteves keeps the shipyard's ghost town from a knoll south of its apron.
+  // Three on arrival point up the terraces: the housekeeping machines, the families' lockers and Red Shadow's crew on
+  // the pad. Then the wardens round the harbour office and the log they guard, which holds the mast's last order, and
+  // the crew's loadmaster.
+  {
+    id: "HOUSEKEEPERS",
+    name: "Housekeepers",
+    level: 8,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["THE_TRACKS_NORTH"],
+    objectives: [
+      { id: "HOUSEKEEPERS", kind: "DEFEAT", target: "PORT_HOUSEKEEPER", place: { kind: "GROUND", zone: "TYCHO", target: "PORT_HOUSEKEEPER" }, count: 10,
+        label: "Defeat Port Housekeepers" },
+    ],
+    rewards: { xp: 350, credits: 34 },
+    text: {
+      offer: "The yard left its cleaning machines running when it shut the town, and they never troubled anyone. Since the power came back they go for whoever walks the terraces. They're the small cyan ones with a broom across the front. Put down ten of them. You'll find them on the apron's east side, where the road comes up, and among the quarters on the terrace above.",
+      complete: "They kept the dust off those doors for me, and now I'll have to do it by hand.",
+    },
+  },
+  {
+    id: "WHAT_THE_FAMILIES_LEFT",
+    name: "What the Families Left",
+    level: 8,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["THE_TRACKS_NORTH"],
+    objectives: [
+      { id: "TINS", kind: "GET", target: "FAMILY_TIN", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_PORT_LOCKERS" }, count: 6,
+        label: "Take Family Tins", source: { kind: "CONTAINER", container: "TYCHO_PORT_LOCKERS" } },
+    ],
+    rewards: { xp: 320, credits: 31 },
+    text: {
+      offer: "Each family here had a locker by its door. When the yard shut, they were told to leave them packed for the next ship, and it never came. The crew on the pad has started forcing the cans, and the lockers are next. Bring me what's in six of them and I'll hold it here. They stand by the doors along the quarters, on the middle terrace.",
+      complete: "They're biscuit tins, most of them, with letters inside and a set of berth keys in this one. I'll mark each with the door it came from, and their people can ask for them here.",
+    },
+  },
+  {
+    id: "THE_LOADING_CREW",
+    name: "The Loading Crew",
+    level: 8,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["THE_TRACKS_NORTH"],
+    objectives: [
+      { id: "LOADERS", kind: "DEFEAT", target: "SHADOW_LOADER", place: { kind: "GROUND", zone: "TYCHO", target: "SHADOW_LOADER" }, count: 5,
+        label: "Defeat Shadow Loaders" },
+      { id: "LOOKOUTS", kind: "DEFEAT", target: "SHADOW_LOOKOUT", place: { kind: "GROUND", zone: "TYCHO", target: "SHADOW_LOOKOUT" }, count: 3,
+        label: "Defeat Shadow Lookouts" },
+    ],
+    rewards: { xp: 350, credits: 34 },
+    text: {
+      offer: "A crew came in with the first loads the machines carried up the trail. They stack it all on the pad, and it goes up to a ship I never see. They hold the whole west side of the apron. Thin them out for me: five of the ones doing the lifting, and three of the ones standing watch with pistols.",
+      complete: "Their boss didn't come off the pad for any of that. He's the big one with the launcher on his shoulder, and I'll want him gone too.",
+    },
+  },
+  {
+    id: "WARDENS",
+    name: "Wardens",
+    level: 9,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["HOUSEKEEPERS", "WHAT_THE_FAMILIES_LEFT", "THE_LOADING_CREW"],
+    objectives: [
+      { id: "WARDENS", kind: "DEFEAT", target: "HARBOUR_WARDEN", place: { kind: "GROUND", zone: "TYCHO", target: "HARBOUR_WARDEN" }, count: 6,
+        label: "Defeat Harbour Wardens" },
+    ],
+    rewards: { xp: 380, credits: 37, items: [{ item: "WARDEN_CONDUIT", quantity: 1 }] },
+    text: {
+      offer: "The harbour office is the long can on the top terrace. The yard ran the port and the mast from it, and its log will say what the mast was last told. I can't get near the door. The wardens stand round it, tall grey walkers with cyan forks, built to keep people out. Clear six of them off the top terrace.",
+      complete: "I've wanted a look at that office's log since the pad lit up.",
+    },
+  },
+  {
+    id: "THE_PORTS_LAST_LOG",
+    name: "The Port's Last Log",
+    level: 9,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["WARDENS"],
+    objectives: [
+      { id: "REEL", kind: "GET", target: "PORT_LOG_REEL", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_PORT_LOG" }, count: 1,
+        label: "Take the Port Log Reel", source: { kind: "CONTAINER", container: "TYCHO_PORT_LOG" } },
+    ],
+    rewards: { xp: 350, credits: 34 },
+    text: {
+      offer: "The office kept its log on steel reels in a cabinet by the door, where the next shift could read it without going in. Bring me the last reel. If the mast was given an order before the yard shut, it's on there.",
+      complete: "The last entry is an order to the mast on the peak. Clear the crater, and send everything that moves to the port for loading. The yard was closing and wanted its stock on the pad. Then the power was cut with the order still standing, and the mast has been carrying it out since Keith's reactor woke it.",
+    },
+  },
+  {
+    id: "THE_LOADMASTER",
+    name: "The Loadmaster",
+    level: 9,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_PORT_KEEPER",
+    prerequisites: ["HOUSEKEEPERS", "WHAT_THE_FAMILIES_LEFT", "THE_LOADING_CREW"],
+    objectives: [
+      { id: "LOADMASTER", kind: "DEFEAT", target: "LOADMASTER", place: { kind: "GROUND", zone: "TYCHO", target: "LOADMASTER" }, count: 1,
+        label: "Defeat Kamil Kubrak" },
+    ],
+    rewards: { xp: 430, credits: 42, items: [{ item: "BERTHLIGHT_LIGHTNING_GUN", quantity: 1 }] },
+    text: {
+      offer: "The crew's boss is Kamil Kubrak. He's on the north side of the pad with a launcher on his shoulder, checking the loads onto it. While he's there the crew stays and the cans keep getting emptied. Put him down, and watch the ground when he lifts that launcher.",
+      complete: "He walked into this port with that launcher as if the place were his. I'd like you to have this. It charged the berth lights when there were ships to light them for.",
+    },
+  },
+  // The old mine behind the port, from Roy's survey hand at its mouth: the machines still working it, the cells in
+  // their lamps, and the one that runs them from the hall at the gallery's end.
+  {
+    id: "CARTS_STILL_RUNNING",
+    name: "Carts Still Running",
+    level: 8,
+    giver: "TYCHO_SURVEY_HAND",
+    turnIn: "TYCHO_SURVEY_HAND",
+    prerequisites: ["THE_TRACKS_NORTH"],
+    objectives: [
+      { id: "RUNNERS", kind: "DEFEAT", target: "TUB_RUNNER", place: { kind: "GROUND", zone: "TYCHO", target: "TUB_RUNNER" }, count: 5,
+        label: "Defeat Tub Runners" },
+      { id: "BORERS", kind: "DEFEAT", target: "TUNNEL_BORER", place: { kind: "GROUND", zone: "TYCHO", target: "TUNNEL_BORER" }, count: 5,
+        label: "Defeat Tunnel Borers" },
+    ],
+    rewards: { xp: 370, credits: 36 },
+    text: {
+      offer: "Roy wants the old mine on his chart before Keith sends anyone to dig near it. I got as far as the portal. The yard's machines are still working it. The cart drones run the rails with a lamp on their heads, and the borers are cutting in the side rooms. They go for anything that comes down the decline. Put down five of each so I can get a line into the gallery.",
+      complete: "Thank you. I could hear the carts from the portal and never saw where their rails went. Roy has that whole hill drawn as solid rock.",
+    },
+  },
+  {
+    id: "LAMP_CELLS",
+    name: "Lamp Cells",
+    level: 8,
+    giver: "TYCHO_SURVEY_HAND",
+    turnIn: "TYCHO_SURVEY_HAND",
+    prerequisites: ["THE_TRACKS_NORTH"],
+    objectives: [
+      { id: "CELLS", kind: "GET", target: "LAMP_CELL", place: { kind: "GROUND", zone: "TYCHO", target: "TUB_RUNNER" }, count: 8,
+        label: "Recover Lamp Cells", source: { kind: "DROP", enemies: ["TUB_RUNNER", "TUNNEL_BORER"] } },
+    ],
+    rewards: { xp: 340, credits: 33 },
+    text: {
+      offer: "My survey lamp is flat and the spares are back at Keith's camp. Every machine in that mine carries a sealed lamp cell. The runners wear theirs on their heads, and the borers have two on the bar over the eye. Bring me eight and I can light the gallery for the chart.",
+      complete: "These still hold a charge. The old yard built its cells better than the ones Keith buys for us.",
+    },
+  },
+  {
+    id: "THE_SHIFT_BOSS",
+    name: "The Shift Boss",
+    level: 9,
+    giver: "TYCHO_SURVEY_HAND",
+    turnIn: "TYCHO_SURVEY_HAND",
+    prerequisites: ["CARTS_STILL_RUNNING", "LAMP_CELLS"],
+    objectives: [
+      { id: "BOSS", kind: "DEFEAT", target: "SHIFT_BOSS", place: { kind: "GROUND", zone: "TYCHO", target: "SHIFT_BOSS" }, count: 1,
+        label: "Defeat the Shift Boss" },
+    ],
+    rewards: { xp: 430, credits: 42, items: [{ item: "SHIFT_REACTOR", quantity: 1 }] },
+    text: {
+      offer: "The rails end in a hall at the east end of the gallery, and one machine in there runs the rest. It's a borer half again the size of the others, with a lit lamp on a post behind its cab. It blows a whistle and the runners turn round. I can't chart a mine that's still being worked. Put it down.",
+      complete: "I heard the whistle cut off from out here. That hall was the last thing missing from Roy's chart.",
+    },
+  },
+  // Act 3, the peak (level 9). The log sends a captain up the north spur to Keith's watchkeeper, Ragna Klausen, at the
+  // post on the mountain's west shoulder. She gives the sentries on the crests and the mast's three repeaters, then
+  // the breaker at the mast's foot, and sends word down the south flank to Marion, which ends the solo story.
+  {
+    id: "UP_THE_NORTH_SPUR",
+    name: "Up the North Spur",
+    level: 9,
+    giver: "TYCHO_PORT_KEEPER",
+    turnIn: "TYCHO_WATCHKEEPER",
+    prerequisites: ["THE_PORTS_LAST_LOG"],
+    objectives: [],
+    rewards: { xp: 300, credits: 29 },
+    text: {
+      offer: "Keith has a watchkeeper posted on the mountain, Ragna Klausen, in a can on the west shoulder below the mast. She ought to hear what's on that reel before anyone decides anything. The road up is round the far side. From here the quick way is the north spur. Its crest comes down to the floor south of the port, and a cut path goes on from its top, round the crag to the saddle. The post is along the crest from there. The mast's sentries are on all of it.",
+      complete: "I've stood under that mast without knowing what it was sending. Clear the crater and send it all to the port, the reel says, and that fits what I've watched the machines do from here. Its breaker is at its foot, and I can't reach it alone. There are sentries on the path up, and repeaters on the ridges that would go on sending without it.",
+    },
+  },
+  {
+    id: "SENTRIES_ON_THE_PATH",
+    name: "Sentries on the Path",
+    level: 9,
+    giver: "TYCHO_WATCHKEEPER",
+    turnIn: "TYCHO_WATCHKEEPER",
+    prerequisites: ["UP_THE_NORTH_SPUR"],
+    objectives: [
+      { id: "SENTRIES", kind: "DEFEAT", target: "MAST_SENTRY", place: { kind: "GROUND", zone: "TYCHO", target: "MAST_SENTRY" }, count: 10,
+        label: "Defeat Sentry Drones" },
+    ],
+    rewards: { xp: 400, credits: 39 },
+    text: {
+      offer: "The mast keeps sentries over every path up here. They hang above the crest and shoot down the line of it, so the only ground to stand on is where they're aiming. Put down ten of them. When one draws its line on you, step off it, and look where your feet are going first.",
+      complete: "I watched the flashes from the door. Nobody has stood on that crest and stayed on it since the sentries came out.",
+    },
+  },
+  {
+    id: "DEAF_EARS",
+    name: "Deaf Ears",
+    level: 9,
+    giver: "TYCHO_WATCHKEEPER",
+    turnIn: "TYCHO_WATCHKEEPER",
+    prerequisites: ["UP_THE_NORTH_SPUR"],
+    objectives: [
+      { id: "REPEATER_1", kind: "USE", target: "TYCHO_REPEATER_1", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_REPEATER_1" }, count: 1,
+        label: "Switch off the repeater on the north spur", feedback: "North spur repeater switched off" },
+      { id: "REPEATER_2", kind: "USE", target: "TYCHO_REPEATER_2", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_REPEATER_2" }, count: 1,
+        label: "Switch off the repeater on the saddle", feedback: "Saddle repeater switched off" },
+      { id: "REPEATER_3", kind: "USE", target: "TYCHO_REPEATER_3", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_REPEATER_3" }, count: 1,
+        label: "Switch off the repeater on the south-west spur", feedback: "South-west spur repeater switched off" },
+    ],
+    rewards: { xp: 380, credits: 37 },
+    text: {
+      offer: "The mast can't reach the low ground by itself, so three repeaters on the ridges pass its order down. They stand near the top of the north spur, below where the cut path starts, on the saddle under the crag, and down the road on the south-west spur. Each has a lever on its cabinet. Throw all three.",
+      complete: "Their lamps run off their own cells, so they'll stay lit, but they've stopped passing the order on. I heard my radio go quiet when you threw the last one.",
+    },
+  },
+  {
+    id: "SHUT_IT_DOWN",
+    name: "Shut It Down",
+    level: 9,
+    giver: "TYCHO_WATCHKEEPER",
+    turnIn: "TYCHO_WATCHKEEPER",
+    prerequisites: ["SENTRIES_ON_THE_PATH", "DEAF_EARS"],
+    objectives: [
+      { id: "BREAKER", kind: "USE", target: "TYCHO_MAST_BREAKER", place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_MAST_BREAKER" }, count: 1,
+        label: "Pull the mast's breaker", feedback: "Breaker pulled" },
+    ],
+    rewards: { xp: 450, credits: 44, items: [{ item: "LONG_WATCH_ROCKET_LAUNCHER", quantity: 1 }] },
+    text: {
+      offer: "The breaker is in a cabinet at the mast's foot, on top of the crag. The path up starts at the saddle and winds round the crag's north side. It's narrow, and there are sentries on it and two more at the top. Pull the lever down. That cuts Keith's feed to the mast.",
+      complete: "I saw the lever drop through my glass. The lamp on top has a cell of its own and will burn on, but the mast isn't sending. The machines down there already have their order, so don't expect them to stop. Take this. It has stood loaded by my door the whole watch, and I never had to fire it.",
+    },
+  },
+  {
+    id: "WORD_TO_THE_LANDING",
+    name: "Word to the Landing",
+    level: 9,
+    giver: "TYCHO_WATCHKEEPER",
+    turnIn: "TYCHO_CHAIR",
+    prerequisites: ["SHUT_IT_DOWN"],
+    objectives: [],
+    rewards: { xp: 400, credits: 39, choice: ["LONGHOUSE_LIGHTNING_GUN", "WINDBREAK_SMG"] },
+    text: {
+      offer: "Marion Fletcher should hear this from someone who was up here, before Keith's account reaches her. The Landing is south across the floor. Don't take the road down. The south flank is too steep to walk, so sit and slide, and steer for the talus at the bottom. Tell her the mast is off, and tell her what it was told.",
+      complete: "It was the old yard's own order, and it sat in that mast until Keith's reactor woke it. He'll say we were the ones who asked for his power, and he's right about that. I still say it was his reactor. The machines are out on our floor yet. Take your pick from the lockup.",
+    },
+  },
+
+  {
+    id: "MILLSTONE",
+    name: "Millstone",
+    level: 9,
+    tag: "GROUP",
+    giver: "TYCHO_CHAIR",
+    turnIn: "TYCHO_CHAIR",
+    optional: true,
+    prerequisites: ["WORD_TO_THE_LANDING"],
+    objectives: [
+      { id: "MILLSTONE", kind: "DEFEAT", target: "MILLSTONE", place: { kind: "GROUND", zone: "TYCHO", target: "MILLSTONE" }, count: 1,
+        label: "Defeat Millstone" },
+      { id: "RECEIVER", kind: "GET", target: "MILLSTONE_RECEIVER", place: { kind: "GROUND", zone: "TYCHO", target: "MILLSTONE" }, count: 1,
+        label: "Recover Millstone's Receiver", source: { kind: "DROP", enemies: ["MILLSTONE"] } },
+    ],
+    rewards: { xp: 900, credits: 58, choice: ["MILLSTONES_REACTOR", "GRINDSTONE_PLATING"] },
+    text: {
+      offer: "Millstone still walks its road round the mountain. It's Keith's dozer, the biggest machine he ever landed here, and its road crosses ours and his haul trail both. One captain won't stop it. Take four or five with you, find it on its road and put it down. Teo wants the receiver out of its cab when you do.",
+      complete: "I wasn't sure it could be put down until now. Teo has been asking after that receiver, and I'll see he gets it. Have one of these. They were cut out of the wreck.",
+    },
+  },
+  {
+    id: "THE_COLOSSUS",
+    name: "The Colossus",
+    level: 9,
+    tag: "GROUP",
+    giver: "TYCHO_LINESMAN",
+    turnIn: "TYCHO_LINESMAN",
+    optional: true,
+    prerequisites: ["MILLSTONE"],
+    objectives: [
+      { id: "COLOSSUS", kind: "DEFEAT", target: "COLOSSUS", place: { kind: "SPACE", target: "OUTER_GIANTS_BERTH" }, count: 1,
+        label: "Destroy the Colossus" },
+    ],
+    rewards: { xp: 1000, credits: 58 },
+    text: {
+      offer: "I've had Millstone's receiver open on the bench. The mast was one voice on it. There's a second, stronger one, and it comes from above, from the old yard's big berth out past the freighter wrecks. The machine that keeps that berth has been sending the same order the mast did. It's the size of a freighter, and one ship won't break it. Take a few up and finish it.",
+      complete: "The second voice stopped while you were up there. I had the receiver on the whole time, and there's nothing on it but hiss.",
+    },
+  },
+  // Sundown, out by the sun: an evening out, off every story's road. Sima points a captain at it. Everyone on its
+  // floor wants one small thing, and Henrietta's unpaid drinks walk a captain round them all. Walter Ives rents the
+  // high room, Henrietta keeps the money at her desk there, and Tiny Bello stands at its arch.
+  {
+    id: "MEET_ME_AT_SUNDOWN",
+    name: "Out to Sundown",
+    level: 5,
+    giver: "HIGHPORT_ARCHIVIST",
+    turnIn: "SUNDOWN_HOST",
+    optional: true,
+    prerequisites: ["BEYOND_THE_BOW"],
+    objectives: [],
+    rewards: { xp: 60, credits: 6 },
+    text: {
+      offer: "There's a bar out by the sun called Sundown. Pilots say the sun fills half the sky from its windows. I've spoken to the owner, Anselme, on the radio, but I've never been there. Set a course for the sun, and tell Anselme that Sima says hello.",
+      complete: "So you've met Sima. She asked me once what the sun looks like out here, and I couldn't tell her. Go and look from the cupola window on the sun deck. Henrietta keeps the money in the high room, and a few of my regulars still owe her for drinks.",
+    },
+  },
+  {
+    id: "ON_THE_SLATE",
+    name: "Unpaid Drinks",
+    level: 5,
+    giver: "SUNDOWN_CASHIER",
+    turnIn: "SUNDOWN_CASHIER",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "TAM", kind: "TALK", target: "SUNDOWN_RIGGER", place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_RIGGER" }, count: 1,
+        label: "Ask Tam Reyes to pay", feedback: "Tam paid",
+        ask: "Henrietta says you owe for your drinks.",
+        line: "She's right. Take this to her, and tell her I'm sorry it took so long." },
+      { id: "GIDEON", kind: "TALK", target: "SUNDOWN_PIANIST", place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_PIANIST" }, count: 1,
+        label: "Ask Osamu Hasegawa to pay", feedback: "Osamu paid",
+        ask: "Henrietta asked me to collect what you owe for drinks.",
+        line: "Sorry, I forgot all about it once I started playing. Here, all of it." },
+      { id: "COMMODORE", kind: "TALK", target: "SUNDOWN_COMMODORE", place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_COMMODORE" }, count: 1,
+        label: "Ask Walter Ives to pay", feedback: "Walter paid",
+        ask: "Henrietta says you haven't paid for your drinks.",
+        line: "I do owe the house. Here's every credit, and a little more for Henrietta's trouble." },
+    ],
+    rewards: { xp: 240, credits: 30 },
+    text: {
+      offer: "Three of our regulars haven't paid for their drinks, and I can't leave the money to go after them. Tam sits at the bar, and Osamu plays the piano. Walter Ives is at the card table across the room. Would you ask them to pay?",
+      complete: "All three paid, and Walter put in extra. Keep some of it for yourself.",
+    },
+  },
+  // An adventure from Marisol's card table: where the man in the long coat went with her aces. Anselme sent him to Tiny
+  // for a seat at Walter's game and later saw him by the big window; Tiny turned him away to the bar, where Tam saw him
+  // finish a drink and go out to the deck; Ruth saw him leave his coat by a deck chair. Any witness can be asked in any
+  // order, or skipped if the captain spots the coat on the deck themselves.
+  {
+    id: "A_SHORT_DECK",
+    name: "Four Missing Cards",
+    level: 5,
+    tag: "ADVENTURE",
+    giver: "SUNDOWN_DEALER",
+    turnIn: "SUNDOWN_DEALER",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "ACES", kind: "GET", target: "PRICKED_ACES", source: { kind: "CONTAINER", container: "SUNDOWN_LOST_COAT" },
+        place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_LOST_COAT" }, count: 1,
+        label: "Where did the man in the long coat go?",
+        learned: "Found Marisol's four aces in the pocket of the long coat by the deck chairs." },
+    ],
+    rewards: { xp: 690, credits: 66 },
+    text: {
+      offer: "A man in a long coat sat in at my table, and when he left he took my four aces with him. Could you find out where he went? I can't leave a game half dealt.",
+      complete: "He left them in his coat? Look, someone's made a tiny hole in the corner of each one, so you could tell an ace by touch without turning it over. Walter's table plays with my packs. I think that's the game he meant them for.",
+    },
+    topics: [
+      { id: "ANSELME", npc: "SUNDOWN_HOST", until: "ACES", ask: "Did a man in a long coat come through here?",
+        line: "He did. He asked me for a seat at Mr Ives's game, and I sent him over to Tiny at the door. Later I saw him sitting by the big window." },
+      { id: "TINY", npc: "SUNDOWN_DOORMAN", until: "ACES", ask: "Did a man in a long coat come this way?",
+        line: "He tried to get into Mr Ives's game. I wouldn't let him in, so he went off to the bar." },
+      { id: "WALTER", npc: "SUNDOWN_COMMODORE", until: "ACES", ask: "Did a man in a long coat come in here?",
+        line: "No, he didn't. Ask Tiny at the door." },
+      { id: "ODESSA", npc: "SUNDOWN_BARKEEP", until: "ACES", ask: "Did you see a man in a long coat at the bar?",
+        line: "I didn't notice him from my end of the bar. Ask Tam on the stools." },
+      { id: "TAM", npc: "SUNDOWN_RIGGER", until: "ACES", ask: "Did you see a man in a long coat at the bar?",
+        line: "He sat two stools down from me in a bad temper. When he finished his drink, he went out to the deck." },
+      { id: "RUTH", npc: "SUNDOWN_WATCHER", until: "ACES", ask: "Did you see a man in a long coat out here?",
+        line: "He sat in a deck chair for a while. Then he got up and went back inside without his coat." },
+    ],
+  },
+  {
+    id: "A_TASTE_OF_HOME",
+    name: "A Taste of Home",
+    level: 5,
+    giver: "SUNDOWN_PIANIST",
+    turnIn: "SUNDOWN_PIANIST",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "PLUM", kind: "GET", target: "TYCHO_PLUM_JAR", source: { kind: "VENDOR", vendor: "TYCHO_STORES" },
+        place: { kind: "GROUND", zone: "TYCHO", target: "TYCHO_STOREKEEPER" }, count: 1, label: "Buy a Jar of Tycho Plums" },
+    ],
+    rewards: { xp: 260, credits: 24 },
+    text: {
+      offer: "I grew up at Tycho, on the moon. The families there put up their plums in syrup, and I haven't had any since I left. Dell Harrow sells the jars at Tycho's Landing. If you're ever there, would you bring me one?",
+      complete: "Thank you. I'll open it as soon as I finish this tune.",
+    },
+    // His jar stands open on the piano for a captain who brought it (content/zones/sundown.ts worldChanges).
+    topics: [
+      { id: "PLUMS", npc: "SUNDOWN_PIANIST", done: true, ask: "How were the plums?", line: "Like the ones I grew up on. I'm making the jar last." },
+    ],
+  },
+  {
+    id: "DEAD_BOARD",
+    name: "The Broken Machine",
+    level: 5,
+    giver: "SUNDOWN_ARCADE_KEEPER",
+    turnIn: "SUNDOWN_ARCADE_KEEPER",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "CAPACITORS", kind: "GET", target: "SUN_DIPPER_CAPACITOR", place: { kind: "SPACE", target: "SUN_DIPPER" }, count: 2,
+        label: "Collect Sun Dipper Capacitors", source: { kind: "ROCK", ore: "BURNT_CAPACITOR" } },
+    ],
+    rewards: { xp: 240, credits: 22 },
+    text: {
+      offer: "See the machine next to this one? Two capacitors on its board burned out. The Sun Dipper, the old tour boat out past the deck, is full of the same parts. Fly out there, shoot the loose metal floating around her, and bring me two. They'll be burnt too, but I can clean them up.",
+      complete: "They cleaned up all right. I put them in, and the other machine's running again.",
+    },
+  },
+  {
+    id: "BRING_THEM_HOME",
+    name: "Three Boxes Home",
+    level: 5,
+    giver: "SUNDOWN_ARCADE_KEEPER",
+    turnIn: "SUNDOWN_ARCADE_KEEPER",
+    optional: true,
+    prerequisites: ["DEAD_BOARD"],
+    objectives: [
+      { id: "BOXES", kind: "SCORE", target: "PAY_DIRT", place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_PAY_DIRT" }, count: 3,
+        label: "Bring strongboxes home at Pay Dirt", feedback: "Strongboxes home" },
+    ],
+    rewards: { xp: 240, credits: 22, unlocks: [{ kind: "DECOR", id: "DECOR_PAY_DIRT_CABINET" }] },
+    text: {
+      offer: "Pay Dirt is the machine here beside me. You dig down to a strongbox and carry it back up to the lander while the diggers chase you. The box slows you down, so most people lose their first one on the way up. Bring three home, in as many tries as you need, and I'll give you a machine for your ship.",
+      complete: "Nice digging. I was going to strip an old machine in storage to fix the other one. Your capacitors saved it from that, and there was enough left of them to get it running too. It's yours for your ship.",
+    },
+  },
+  {
+    id: "SOMETHING_OF_HER",
+    name: "A Piece of the Sun Dipper",
+    level: 5,
+    giver: "SUNDOWN_COMMODORE",
+    turnIn: "SUNDOWN_COMMODORE",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "PLATES", kind: "GET", target: "SUN_DIPPER_HULL_PLATE", place: { kind: "SPACE", target: "SUN_DIPPER" }, count: 4,
+        label: "Collect Sun Dipper Hull Plates", source: { kind: "ROCK", ore: "SCRAP_PLATE" } },
+    ],
+    rewards: { xp: 240, credits: 40 },
+    text: {
+      offer: "I flew the Sun Dipper, taking visitors out toward the sun and back. When the ships stopped coming, she was left to drift, and she's still out past the deck. Would you bring me four of her plates? I'd like something of hers up here.",
+      complete: "Look at the scorch marks. She ran hot on the side that faced the sun.",
+    },
+  },
+  // An adventure from Sundown's sun watcher, out to earth and the moon and back: the Silent Telescope's last pictures.
+  // The telescope's debris gives up one loose plate, which Ruth reads: the case was taken, and its taker would have stopped
+  // at Faraday, the nearest dock. Tobias sends the captain to Rosa, who saw a Highport boat refuel with it; Sima heard
+  // pirates take its hold and talk of their stash by the ice field, where Hester saw them stop it. The case is in one of
+  // the stash's crates, under its cutters.
+  {
+    id: "THE_LAST_PICTURES",
+    name: "The Last Pictures",
+    level: 5,
+    tag: "ADVENTURE",
+    giver: "SUNDOWN_WATCHER",
+    turnIn: "SUNDOWN_WATCHER",
+    optional: true,
+    prerequisites: [],
+    objectives: [
+      { id: "PLATE", kind: "GET", target: "LOOSE_PICTURE_PLATE", place: { kind: "SPACE", target: "KESTREL_TELESCOPE" }, count: 1,
+        source: { kind: "ROCK", ore: "MIRROR_SHARD" },
+        label: "Where are the Silent Telescope's last pictures?",
+        learned: "Broke apart the debris round the Silent Telescope. A loose picture plate drifted out, numbered one in the corner." },
+      { id: "RUTH", kind: "TALK", target: "SUNDOWN_WATCHER", place: { kind: "GROUND", zone: "SUNDOWN", target: "SUNDOWN_WATCHER" }, count: 1, after: "PLATE",
+        label: "Ruth can read the loose plate", feedback: "Plate read",
+        learned: "Ruth says the plate is the first of the telescope's last run. Someone took the case with the rest, and would have stopped at Faraday, the nearest dock.",
+        ask: "This plate drifted out of the Silent Telescope's debris.",
+        line: "That's the first plate of its last run. The rest should be in the telescope's case, so this one must have fallen out when someone took it. Faraday's the nearest dock to the telescope. Whoever it was would have stopped there." },
+      { id: "ROSA", kind: "TALK", target: "ROSA_ELLIS", place: { kind: "GROUND", zone: "FARADAY_STATION", target: "ROSA_ELLIS" }, count: 1, after: "RUTH",
+        label: "Ruth thinks the case went through Faraday", feedback: "Boat traced",
+        learned: "Rosa saw a Highport boat stop at Faraday for fuel with the case aboard. Its crew was taking it to Highport, where Sima runs the harbour.",
+        ask: "Did a boat come through here with a case from the Silent Telescope?",
+        line: "One from Highport stopped for fuel with a sealed case stamped with a telescope. The crew said they were taking it to Highport. Sima runs the harbour there, so she'd know if it got in." },
+      { id: "SIMA", kind: "TALK", target: "HIGHPORT_ARCHIVIST", place: { kind: "GROUND", zone: "LUNAR_HIGHPORT", target: "HIGHPORT_ARCHIVIST" }, count: 1, after: "ROSA",
+        label: "Rosa saw the case go on to Highport", feedback: "Stash heard of",
+        learned: "Sima says pirates stopped the boat on the lane and took its hold. She heard them talk about their stash near the ice field.",
+        ask: "A boat of yours left Faraday with a case from the Silent Telescope. Did it get in?",
+        line: "No. Pirates stopped it on the lane and took its hold, and the crew came home with nothing. Afterwards I heard the pirates on the radio, talking about their stash near the ice field." },
+      { id: "CASE", kind: "GET", target: "TELESCOPE_PICTURE_CASE", place: { kind: "SPACE", target: "LUNAR_STASH" }, count: 1,
+        source: { kind: "ROCK", ore: "STOLEN_CARGO" }, hidden: true, revealedBy: "SIMA", after: "SIMA",
+        label: "The pirates have a stash by the ice field",
+        learned: "Broke open a crate at the pirates' stash. The telescope's sealed case was inside." },
+    ],
+    rewards: { xp: 1260, credits: 115, unlocks: [{ kind: "DECOR", id: "DECOR_SUN_PRINT" }] },
+    text: {
+      offer: "The Silent Telescope, out by earth, took pictures of the sun. Its last ones never came home. Could you fly out and find out what happened to them?",
+      complete: "The seal was never broken, so the pirates never looked inside. Here's the rest of its last run. Look at the flare on the edge of this last one. Take a print for your wall.",
+    },
+    topics: [
+      // Ruth, asked more once she has given it: the question closes once its answer is known (the journal keeps it).
+      { id: "WHERE", npc: "SUNDOWN_WATCHER", until: "PLATE", ask: "Where is the Silent Telescope?",
+        line: "By earth, near the outer marker, still pointed at the sun." },
+      // Faraday, once Ruth has sent the captain there and until Rosa answers: only she spoke to the boat.
+      { id: "TOBIAS", npc: "QUARTERMASTER", after: "RUTH", until: "ROSA", ask: "Did a boat come through with a case from the Silent Telescope?",
+        line: "Not that I saw. Ask Rosa. She has the dock on her handset." },
+      { id: "NELL", npc: "FARADAY_STORES_KEEPER", after: "RUTH", until: "ROSA", ask: "Have you seen a sealed case from the Silent Telescope?",
+        line: "No, I haven't." },
+      { id: "NIKOS", npc: "DRONE_TECH", after: "RUTH", until: "ROSA", ask: "Did you see a boat come in with a case from the Silent Telescope?",
+        line: "No, sorry. I was down in the drone bays." },
+      // Hester watches the lane through the harbour telescope.
+      { id: "HESTER", npc: "HIGHPORT_LAMP_KEEPER", after: "ROSA", until: "SIMA", ask: "Did you see a boat come in from Faraday with a sealed case?",
+        line: "I saw pirates stop a boat coming from that way, out by the ice field. When they'd finished, their ships went off past the ice." },
+    ],
+  },
+];
+
+export default QUESTS;

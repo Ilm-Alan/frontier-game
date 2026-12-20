@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-survey-pioneer.png",
+  "sha256": "97a56eed87669892a2866b70f52b529b25486a147d75328cf5828a0df222d2c1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

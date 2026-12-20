@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-cryo-rocket.png",
+  "sha256": "a873683f4e92098e022c1f2ba80ce0316ff6a1f3b1589c953d29f6b138be5919",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

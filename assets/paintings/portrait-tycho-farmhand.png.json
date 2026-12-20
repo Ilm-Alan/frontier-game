@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-farmhand.png",
+  "sha256": "e42e878b873818aff752023c51e3f265784185ea4e33ca4c0dbd82805fbc0cd8",
+  "kind": "image",
+  "provider": "google",
+  "model": "Gemini app image mode (Nano Banana)"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_wing_curious.flac",
+  "sha256": "3b4d28dc24c55a6f8452ea3535a1cf2bcddc04066ee91a15e82210cdfc89ac08",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

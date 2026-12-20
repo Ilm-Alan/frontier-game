@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-arc-relay.png",
+  "sha256": "e1795507363f8133fb5cafac2c45b0e1cd56ea46946b19de2d0da522d83f810b",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

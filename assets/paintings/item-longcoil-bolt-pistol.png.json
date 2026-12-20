@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-longcoil-bolt-pistol.png",
+  "sha256": "f4d420c584f64eb854f3fc699f676e3bb4a2879efb889540c0f60d241c8f27f1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      80,
+      822
+    ]
+  }
+}

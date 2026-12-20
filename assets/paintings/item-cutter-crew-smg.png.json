@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-cutter-crew-smg.png",
+  "sha256": "4cc82cbc014b928476d6d82ed499782ca663e2e236dbf16795d68bd3ba2e827c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      80,
+      930
+    ]
+  }
+}

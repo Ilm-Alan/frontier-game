@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-shield-jolt.png",
+  "sha256": "b639a28a277aa797e346d75191b024a4b33d24e91f195f41622251a24064d317",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

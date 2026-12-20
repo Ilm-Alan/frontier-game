@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-command-gyro.png",
+  "sha256": "ea1795f2a1162be697312e4cc2c19c276a859ee7c9046e70b772c85deb4a34ad",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

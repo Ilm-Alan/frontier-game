@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-discharge.png",
+  "sha256": "6bd8e6690b2e5acd6e0a922badd1219e9bb13f91539555ef9ec3e77f1ac79c36",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

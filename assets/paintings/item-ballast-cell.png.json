@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-ballast-cell.png",
+  "sha256": "282ebeb41751517f0d2e02cbf52fcb93b571e910ac8cd979a15614369acaf002",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

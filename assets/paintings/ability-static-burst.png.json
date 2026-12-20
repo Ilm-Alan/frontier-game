@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-static-burst.png",
+  "sha256": "66259cbfa641ada3dcf00f593136ea5df51e58949bc0b83935e15c5dd38fe4f4",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-meatloaf.png",
+  "sha256": "ad6e1046b281572dfa462540aa2a717148707a773e11a426ce401f86fa413bfe",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

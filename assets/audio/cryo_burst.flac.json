@@ -1,0 +1,12 @@
+{
+  "file": "audio/cryo_burst.flac",
+  "sha256": "87e5dea6ff70b361c1bd139cf05d77628102cb6d91136139cc3c9b2a7d7e938b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/player_defeat.flac",
+  "sha256": "6406eb063a3f492352dd53e48a191e6ac4e30b6c9066ff7f1d441171e2bf92d8",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

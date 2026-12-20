@@ -1,0 +1,10 @@
+{
+  "file": "data/earth-night.ktx2",
+  "sha256": "24db81972150a92a6f826c5c9f56618fdc867a5cdcdcf8f51857a0194a88e8a9",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2016-01-01&BBOX=-90,-180,90,180&LAYERS=VIIRS_Black_Marble&WIDTH=8192&HEIGHT=4096"
+  },
+  "note": "NASA Black Marble 2016 VIIRS night lights (public domain) via NASA GIBS: the warm city light only, 2048x1024 north-to-south equirectangular, grey. Raw BC7 KTX2, linear (vkFormat 145), no supercompression, full mip chain. Sources: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&CRS=EPSG:4326&FORMAT=image/jpeg&TIME=2016-01-01&BBOX=-90,-180,90,180&LAYERS=VIIRS_Black_Marble&WIDTH=8192&HEIGHT=4096 ; https://science.nasa.gov/earth/earth-observatory/earth-at-night/. Existing Basis KTX2 SHA-256 bd3dd0b82998c2fe9e2f422c6a6471da1902b17d4879115ee0b6eadb72d01911 converted offline with basisu -export_dds BC7; exported BC7 blocks and every mip retained byte-for-byte (no recompression)."
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-taunt.png",
+  "sha256": "a2eafb094b7153310fa807a173a0985a131bc51ec0eadd3202d5aad6be430f2a",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

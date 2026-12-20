@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-chaff-screen.png",
+  "sha256": "f1603455fc7990926560c81b1ec948a30bc74f8f261727e2027428108f0637f2",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

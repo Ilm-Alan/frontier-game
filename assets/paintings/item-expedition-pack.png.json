@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-expedition-pack.png",
+  "sha256": "bd4c098539537ba9e5164966ccebc05d7b2924b80a736efb6e07f2c932717401",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

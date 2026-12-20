@@ -1,0 +1,12 @@
+{
+  "file": "audio/dog_snuffle.flac",
+  "sha256": "b7d4467749e775e7c09c0b38b8b442e899a8d59db3f7818e516c1fd01b2277c3",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

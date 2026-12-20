@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-blinding-burst.png",
+  "sha256": "26c08e3804bcfa7767aaa1e94930daab9cbac6d1e0c294377a9c3a93af7ad42b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

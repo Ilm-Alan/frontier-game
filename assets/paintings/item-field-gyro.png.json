@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-field-gyro.png",
+  "sha256": "34f517877f7548bfbfcf165d0657b0162de21f156a3131f97964fedf14af7069",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

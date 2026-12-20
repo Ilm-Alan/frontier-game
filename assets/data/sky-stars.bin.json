@@ -1,0 +1,10 @@
+{
+  "file": "data/sky-stars.bin",
+  "sha256": "06a54f542c9948b3266776bad074ba812f00e1862e61a21d659f427651365c18",
+  "kind": "data",
+  "license": {
+    "name": "ESA Hipparcos catalogue (free use with acknowledgement)",
+    "source": "https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239"
+  },
+  "note": "The Hipparcos Main Catalogue's 61701 stars with V <= 8.5 (ESA 1997, via CDS VizieR I/239): galactic unit directions from ICRS (the catalogue's own matrix), V and B-V (0.6 where unmeasured) as packed f16, binned on a cube of 128 cells a face side in galactic axes (src/shared/sky-data.ts STARS), each cell's stars stored in it: every star within its reach (0.004 rad faint, 0.014 rad bright) of the cell. Sources: https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239 ; https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP&-out=RAICRS&-out=DEICRS&-out=Vmag&-out=B-V&-out.max=200000&Vmag=%3C9.5."
+}

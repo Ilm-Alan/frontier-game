@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-fuse-clip.png",
+  "sha256": "940ea725226e25f90b4442ec14a99f2d280a3d65b059014faccf8213d6a36bfc",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

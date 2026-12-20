@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rocketeer-plating.png",
+  "sha256": "83eac743156513cc2e5842a2c4cc7feb4ab7dffc8dc9e1f857c0a4bb6f82e936",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

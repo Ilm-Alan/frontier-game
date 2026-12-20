@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-broom-block.png",
+  "sha256": "58d61008a0563742a786b0596ba9032e163b0cd1bb509d4917fe3d05ca58a7e1",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

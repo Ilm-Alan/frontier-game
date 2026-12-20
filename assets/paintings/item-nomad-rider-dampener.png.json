@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nomad-rider-dampener.png",
+  "sha256": "2f192ba9b4c748fa100fb01a7bc93494ea86cd0bc8959a5baf03d604106be001",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

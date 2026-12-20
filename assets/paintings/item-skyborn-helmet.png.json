@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-skyborn-helmet.png",
+  "sha256": "4e27db5e0be5cb0fe8338ee4b66ba7be2a5fbc62367a9257daf720d0473601ec",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

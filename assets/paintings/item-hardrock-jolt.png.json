@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hardrock-jolt.png",
+  "sha256": "090f121d7bcf207aaefa129d2b390c703f1bf80f57b19a6e6790ddb201ba61a9",
+  "kind": "image",
+  "provider": "huggingface-space",
+  "model": "Tongyi-MAI/Z-Image-Turbo"
+}

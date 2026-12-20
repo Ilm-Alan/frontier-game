@@ -1,0 +1,12 @@
+{
+  "file": "audio/power_share.flac",
+  "sha256": "cb2daa39b83f5c01bee3c28e8a03ab547ba78b93df0111996b13cf161e5dff3b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

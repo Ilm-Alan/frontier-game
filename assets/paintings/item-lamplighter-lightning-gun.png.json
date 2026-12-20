@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-lamplighter-lightning-gun.png",
+  "sha256": "e666a39a5f40dccb4572efd60f971da3edaa748483fc01cd18d4ba56359d41fc",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      50,
+      990
+    ]
+  }
+}

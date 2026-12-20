@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-slag-glass-optics.png",
+  "sha256": "c7edc823941798dc68850c94d86c85fc9415c0e5c0266efa2150e97f6488145c",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

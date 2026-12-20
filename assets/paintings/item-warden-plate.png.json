@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-warden-plate.png",
+  "sha256": "e6fbaef5223cef14b5d7b1fb13246c14bd622b5a5c162d52b151b8a9da92c6c1",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

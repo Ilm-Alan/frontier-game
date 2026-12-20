@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-foundry-hand-cannon.png",
+  "sha256": "1fe9386e98ff1560a60c55a7dec859534e56dc95a73457a76ecb947f6ce17a9b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      69,
+      835
+    ]
+  }
+}

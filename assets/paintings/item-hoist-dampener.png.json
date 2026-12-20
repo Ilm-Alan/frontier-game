@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hoist-dampener.png",
+  "sha256": "7650f1c5b1276de461ccb50135d167508376bfa084a5df5d6cd2c7c7574363a2",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

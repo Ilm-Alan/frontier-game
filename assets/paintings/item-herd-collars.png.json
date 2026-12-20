@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-herd-collars.png",
+  "sha256": "25663c42d6c5b8228c953bd0af38ebd493d0e16868c7869c303a58d843007765",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "tongyi-mai/z-image-turbo"
+}

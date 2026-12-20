@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-aurora-pathfinder.png",
+  "sha256": "b2cd0e6da0ce1f6b48249ee555724547cf11bcb48c3418e2cbf88f0d0e5e1004",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

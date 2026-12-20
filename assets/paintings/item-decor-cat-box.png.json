@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-decor-cat-box.png",
+  "sha256": "3cef0119b27099a5555845ca22eee2f6123433eecbc38177bbd8fec667f34572",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

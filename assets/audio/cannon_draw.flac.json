@@ -1,0 +1,12 @@
+{
+  "file": "audio/cannon_draw.flac",
+  "sha256": "66bd1f76fd79ff5eab8fac8a94ce22d30727746423f94d78f079317b9dea0dc2",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

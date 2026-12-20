@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-stasis.png",
+  "sha256": "bb1c0330d7cb212953474ab231b68cd73eb22dd60b482c7a837f3d9e4c58edff",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

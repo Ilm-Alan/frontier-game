@@ -1,0 +1,7 @@
+{
+  "file": "paintings/mark-frontier.png",
+  "sha256": "80907cf12ecfdb8396a221a19646335bd32f6b8184cfbcf9b8b678b58cce80a1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/ship_board.flac",
+  "sha256": "cc29c2801c342e8b931e60ef3b066eb7f587558548b7afb0f15ca4e7be08eaac",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

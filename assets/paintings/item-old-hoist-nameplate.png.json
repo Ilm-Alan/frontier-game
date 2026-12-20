@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-old-hoist-nameplate.png",
+  "sha256": "3890b67abf07aaeaa8a323d7b0c2292d0b6b5be1d54af2deff1dfbf54bf43a8a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

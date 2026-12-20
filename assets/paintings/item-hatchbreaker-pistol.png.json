@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-hatchbreaker-pistol.png",
+  "sha256": "33058c3ee6e270dc2fd16bbb83f0efa65744d030aa7a7e0eb7df74f8a1149712",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      133,
+      851
+    ]
+  }
+}

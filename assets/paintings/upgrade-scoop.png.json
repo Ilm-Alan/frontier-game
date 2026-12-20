@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-scoop.png",
+  "sha256": "618ccc288954a8bb5457c7eed60db997e696aabb4ad311b0d5efcfd298a746a8",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

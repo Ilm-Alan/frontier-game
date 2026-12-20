@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-redlander-pack.png",
+  "sha256": "a52d5c8453c7b4297d41eef3a95bb2f65cdc2fb56f5aa3d0d0d697a7ca0555b7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

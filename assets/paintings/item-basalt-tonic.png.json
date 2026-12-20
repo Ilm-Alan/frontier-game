@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-basalt-tonic.png",
+  "sha256": "7a9fd0744ca637f0edc75676e03b2a31a85818fce6be3f25ec3b419754e16274",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

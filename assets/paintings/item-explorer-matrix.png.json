@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-explorer-matrix.png",
+  "sha256": "676e61c99370ce2a413e121480caea5068863a2c168b049f1222e3be1aa2aa0d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

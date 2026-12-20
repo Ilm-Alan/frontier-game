@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-starglass.png",
+  "sha256": "83b23ac6801e167d44b8161d1bf798c18d51a9ab4909ef207f9e2164dca56e6e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

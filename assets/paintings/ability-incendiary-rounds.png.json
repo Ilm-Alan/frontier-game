@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-incendiary-rounds.png",
+  "sha256": "76b87b5116ae055e98b808348e592357ab546d74256abdea2480908576814ea0",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

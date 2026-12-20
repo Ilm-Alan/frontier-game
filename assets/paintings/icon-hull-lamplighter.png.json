@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-lamplighter.png",
+  "sha256": "6b4061aa27ae367c6b27f0e5eb0abb77160215062eeb331ee7fc18bf46ac8152",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

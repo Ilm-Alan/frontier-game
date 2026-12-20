@@ -1,0 +1,12 @@
+{
+  "file": "audio/thunderclap.flac",
+  "sha256": "f42d876963e2b1bae84f0769446b31198fed74edfb2e4b0b098aa976f8987fdb",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

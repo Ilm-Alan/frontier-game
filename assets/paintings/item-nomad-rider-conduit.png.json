@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nomad-rider-conduit.png",
+  "sha256": "b73a12aed908c060133e4a5783e4af40a81e4b156f3139521152001f485865bd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

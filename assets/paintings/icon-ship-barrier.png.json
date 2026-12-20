@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-barrier.png",
+  "sha256": "4bbdf99b2b3b1c81f37587c56348dab9b1d36f462ebc12964a4f954f2b69e2d4",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

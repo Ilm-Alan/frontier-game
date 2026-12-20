@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-field-servos.png",
+  "sha256": "b272f9e8dfd52241a38bd6f7134196f0500daf0fde021f5d9d3a05ab69a751a7",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

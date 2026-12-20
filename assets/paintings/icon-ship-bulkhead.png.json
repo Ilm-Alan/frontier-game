@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-ship-bulkhead.png",
+  "sha256": "fc3bdeb2f0a46022fee61cc3341646c749b8c0f879bc5491b9ebd3c46f5d08d4",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

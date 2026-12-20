@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-maiden-wayfarer.png",
+  "sha256": "7bc1f3ed864438ac7932d06595a91a6819dd1258531b4027f294267cd7cc55bf",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

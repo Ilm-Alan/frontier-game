@@ -1,0 +1,12 @@
+{
+  "file": "audio/shield_impact.flac",
+  "sha256": "b53e533e9ecfcaa2420dc49fb6f7ae3ca90efe2a4c61bf061e64693cbefe243c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

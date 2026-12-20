@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cargo-seal.png",
+  "sha256": "1dc2d723cb90979d8d2101141483f180609ac2245cd2a881ed4442707507acad",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

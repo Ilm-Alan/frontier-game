@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hoist-hook.png",
+  "sha256": "ec990dd1143531516f30337524b05e3728569260c2f91f536455cd8313130c4d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

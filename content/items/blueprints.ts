@@ -1,0 +1,73 @@
+import type { BlueprintItem } from "../../src/shared/content/types";
+
+/**
+ * One blueprint per upgrade tier, pitched at its tier's level and priced by what its line is for. A fighting tier on
+ * sale is training: 0.6 of what ordinary play pays over its level. A flying tier is the mount, a savings goal at every
+ * step: (0.8 + 0.2 × level) hours of income there. A tool's first step costs 15 minutes of income and its last on sale
+ * ten times that. A cabin tier is a want. Tiers above level 8 are never shelved: each keeps a flying tier's price, which
+ * its sale is a share of.
+ */
+export const BLUEPRINTS: readonly BlueprintItem[] = [
+  { id: "BLUEPRINT_FOCUSED_GUN_COILS", name: "Focused Gun Coils", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "FOCUSED_GUN_COILS", price: 99, priceLevel: 3 },
+  { id: "BLUEPRINT_OVERCHARGED_GUN_COILS", name: "Overcharged Gun Coils", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "OVERCHARGED_GUN_COILS", price: 281, priceLevel: 7 },
+  { id: "BLUEPRINT_GUNNER_RIG", name: "Gunner's Rig", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "GUNNER_RIG", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_SIEGE_COILS", name: "Siege Coils", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SIEGE_COILS", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_QUICK_FEED_BREECH", name: "Quick-Feed Breech", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "QUICK_FEED_BREECH", price: 99, priceLevel: 3 },
+  { id: "BLUEPRINT_RAPID_BREECH", name: "Rapid Breech", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "RAPID_BREECH", price: 281, priceLevel: 7 },
+  { id: "BLUEPRINT_CYCLER_BREECH", name: "Cycler Breech", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CYCLER_BREECH", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_STORM_BREECH", name: "Storm Breech", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "STORM_BREECH", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_SHIELD_CAPACITOR", name: "Shield Capacitor", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SHIELD_CAPACITOR", price: 99, priceLevel: 3 },
+  { id: "BLUEPRINT_SHIELD_BANK", name: "Shield Bank", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SHIELD_BANK", price: 281, priceLevel: 7 },
+  { id: "BLUEPRINT_SHIELD_ARRAY", name: "Shield Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SHIELD_ARRAY", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_BASTION_ARRAY", name: "Bastion Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BASTION_ARRAY", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_PLATED_HULL", name: "Plated Hull", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "PLATED_HULL", price: 99, priceLevel: 3 },
+  { id: "BLUEPRINT_REINFORCED_PLATING", name: "Reinforced Plating", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "REINFORCED_PLATING", price: 281, priceLevel: 7 },
+  { id: "BLUEPRINT_COMPOSITE_ARMOR", name: "Composite Armor", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "COMPOSITE_ARMOR", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_BULWARK_ARMOR", name: "Bulwark Armor", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BULWARK_ARMOR", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_LONG_BARRELS", name: "Long Barrels", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "LONG_BARRELS", price: 230, priceLevel: 6 },
+  { id: "BLUEPRINT_RANGING_OPTICS", name: "Ranging Optics", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "RANGING_OPTICS", price: 2932, priceLevel: 11 },
+  { id: "BLUEPRINT_FIRE_CONTROL_SUITE", name: "Fire Control Suite", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "FIRE_CONTROL_SUITE", price: 4989, priceLevel: 16 },
+  { id: "BLUEPRINT_CRUISE_ENGINE", name: "Cruise Engine", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CRUISE_ENGINE", price: 926, priceLevel: 3 },
+  { id: "BLUEPRINT_HIGH_OUTPUT_ENGINE", name: "High-Output Engine", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "HIGH_OUTPUT_ENGINE", price: 1532, priceLevel: 6 },
+  { id: "BLUEPRINT_PURSUIT_CORE", name: "Pursuit Core", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "PURSUIT_CORE", price: 2305, priceLevel: 9 },
+  { id: "BLUEPRINT_RACING_CORE", name: "Racing Core", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "RACING_CORE", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_INTERCEPTOR_CORE", name: "Interceptor Core", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "INTERCEPTOR_CORE", price: 4514, priceLevel: 15 },
+  { id: "BLUEPRINT_COMET_DRIVE", name: "Comet Drive", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "COMET_DRIVE", price: 6051, priceLevel: 18 },
+  { id: "BLUEPRINT_BOOST_THRUSTERS", name: "Boost Thrusters", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BOOST_THRUSTERS", price: 926, priceLevel: 3 },
+  { id: "BLUEPRINT_HIGH_THRUST_JETS", name: "High-Thrust Jets", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "HIGH_THRUST_JETS", price: 1769, priceLevel: 7 },
+  { id: "BLUEPRINT_SURGE_THRUSTERS", name: "Surge Thrusters", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SURGE_THRUSTERS", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_AFTERBURNER_PACK", name: "Afterburner Pack", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "AFTERBURNER_PACK", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_BRAKING_JETS", name: "Braking Jets", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BRAKING_JETS", price: 926, priceLevel: 3 },
+  { id: "BLUEPRINT_HEAVY_BRAKING_JETS", name: "Heavy Braking Jets", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "HEAVY_BRAKING_JETS", price: 1769, priceLevel: 7 },
+  { id: "BLUEPRINT_RETRO_THRUSTER_RING", name: "Retro Thruster Ring", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "RETRO_THRUSTER_RING", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_ANCHOR_BRAKES", name: "Anchor Brakes", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "ANCHOR_BRAKES", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_FOLD_COIL", name: "Fold Coil", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "FOLD_COIL", price: 1111, priceLevel: 4 },
+  { id: "BLUEPRINT_TWIN_FOLD_COILS", name: "Twin Fold Coils", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "TWIN_FOLD_COILS", price: 2305, priceLevel: 9 },
+  { id: "BLUEPRINT_FOLD_LATTICE", name: "Fold Lattice", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "FOLD_LATTICE", price: 4514, priceLevel: 15 },
+  { id: "BLUEPRINT_CUTTER_LENS", name: "Cutter Lens", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CUTTER_LENS", price: 165, priceLevel: 3 },
+  { id: "BLUEPRINT_CORE_SPLITTER", name: "Core Splitter", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CORE_SPLITTER", price: 1650, priceLevel: 8 },
+  { id: "BLUEPRINT_SEAM_BREAKER", name: "Seam Breaker", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SEAM_BREAKER", price: 4073, priceLevel: 14 },
+  { id: "BLUEPRINT_CARGO_SCOOP_BOOMS", name: "Cargo Net Booms", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CARGO_SCOOP_BOOMS", price: 174, priceLevel: 4 },
+  { id: "BLUEPRINT_WIDE_SCOOP_ARRAY", name: "Wide Net Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "WIDE_SCOOP_ARRAY", price: 2606, priceLevel: 10 },
+  { id: "BLUEPRINT_CABIN_EXTENSION", name: "Cabin Extension", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CABIN_EXTENSION", price: 926, priceLevel: 3 },
+  { id: "BLUEPRINT_CABIN_WING", name: "Cabin Wing", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "CABIN_WING", price: 1532, priceLevel: 6 },
+  { id: "BLUEPRINT_GRAND_CABIN", name: "Grand Cabin", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "GRAND_CABIN", price: 2932, priceLevel: 11 },
+  { id: "BLUEPRINT_MISSILE_RACK", name: "Missile Rack", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "MISSILE_RACK", price: 63, priceLevel: 2 },
+  { id: "BLUEPRINT_SEEKER_HEADS", name: "Seeker Heads", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SEEKER_HEADS", price: 230, priceLevel: 6 },
+  { id: "BLUEPRINT_SHAPED_CHARGES", name: "Shaped Charges", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "SHAPED_CHARGES", price: 2932, priceLevel: 11 },
+  { id: "BLUEPRINT_HELLFIRE_CHARGES", name: "Hellfire Charges", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "HELLFIRE_CHARGES", price: 4989, priceLevel: 16 },
+  { id: "BLUEPRINT_MODULE_BAY", name: "Module Bay", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "MODULE_BAY", price: 99, priceLevel: 3 },
+  { id: "BLUEPRINT_TUNED_MODULE_BAY", name: "Tuned Module Bay", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "TUNED_MODULE_BAY", price: 281, priceLevel: 7 },
+  { id: "BLUEPRINT_BOOSTED_MODULE_BAY", name: "Boosted Module Bay", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BOOSTED_MODULE_BAY", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_OVERDRIVE_MODULE_BAY", name: "Overdrive Module Bay", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "OVERDRIVE_MODULE_BAY", price: 5501, priceLevel: 17 },
+  { id: "BLUEPRINT_MODULE_RACK", name: "Module Rack", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "MODULE_RACK", price: 230, priceLevel: 6 },
+  { id: "BLUEPRINT_TUNED_MODULE_RACK", name: "Tuned Module Rack", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "TUNED_MODULE_RACK", price: 2606, priceLevel: 10 },
+  { id: "BLUEPRINT_BOOSTED_MODULE_RACK", name: "Boosted Module Rack", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BOOSTED_MODULE_RACK", price: 4073, priceLevel: 14 },
+  { id: "BLUEPRINT_OVERDRIVE_MODULE_RACK", name: "Overdrive Module Rack", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "OVERDRIVE_MODULE_RACK", price: 6051, priceLevel: 18 },
+  { id: "BLUEPRINT_MODULE_ARRAY", name: "Module Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "MODULE_ARRAY", price: 2305, priceLevel: 9 },
+  { id: "BLUEPRINT_TUNED_MODULE_ARRAY", name: "Tuned Module Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "TUNED_MODULE_ARRAY", price: 3284, priceLevel: 12 },
+  { id: "BLUEPRINT_BOOSTED_MODULE_ARRAY", name: "Boosted Module Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "BOOSTED_MODULE_ARRAY", price: 4514, priceLevel: 15 },
+  { id: "BLUEPRINT_OVERDRIVE_MODULE_ARRAY", name: "Overdrive Module Array", icon: "item.blueprint", kind: "BLUEPRINT", upgrade: "OVERDRIVE_MODULE_ARRAY", price: 6051, priceLevel: 18 },
+];
+
+export default BLUEPRINTS;

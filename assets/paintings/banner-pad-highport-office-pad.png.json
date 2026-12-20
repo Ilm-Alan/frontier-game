@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-pad-highport-office-pad.png",
+  "sha256": "9bb48b4d79fb2fa97945e6f2136fcb7820c823157ccadffc0d57de11a2df5777",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,9 @@
+/* A jukebox's window: Area music and the collected tracks one row each, the one playing in gold; a guest's, what plays. */
+.panel-dock > .jukebox-panel { gap: 8px; height: fit-content; }
+.jukebox-menu { display: grid; gap: 8px; min-width: 0; }
+.jukebox-choices { display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
+.ground-hud .jukebox-choice { width: 100%; padding: 5px 10px; text-align: left; font: 600 var(--type-body)/1.2 var(--font); letter-spacing: 0; overflow-wrap: anywhere; }
+.ground-hud .jukebox-choice[aria-pressed="true"] { background: var(--control-fill-gold); color: var(--gold-text); box-shadow: var(--control-edge-gold); }
+.jukebox-playing { display: grid; gap: 4px; }
+.jukebox-label { font: 600 var(--type-small)/1 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted); }
+.jukebox-track { font: 600 var(--type-body)/1.2 var(--font); }

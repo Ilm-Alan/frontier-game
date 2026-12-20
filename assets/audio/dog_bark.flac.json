@@ -1,0 +1,12 @@
+{
+  "file": "audio/dog_bark.flac",
+  "sha256": "cd795dc80d17cb5a4e9927fda613b3e63dfb6d5619025f648c14f51c494a6ebe",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

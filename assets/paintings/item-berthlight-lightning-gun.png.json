@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-berthlight-lightning-gun.png",
+  "sha256": "18ac128ddc7ea237a01395c5c40a4b5d0079f3131809663f261c9125006e5522",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      70,
+      955
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_cabin_dream.flac",
+  "sha256": "43e8b592e2afd2e0b6402eb1917730a92e0afb84d00ee7f062a5b8796772d935",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

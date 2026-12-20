@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_wing_tense.flac",
+  "sha256": "37be2df3b845525dc3db0235d89260662d4ac5a01b9f35ad85a6a18a362157a8",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

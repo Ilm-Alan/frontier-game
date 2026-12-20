@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-upkeep.png",
+  "sha256": "5ae662782750fb125a5bdc431ffd3287a936b4ad7774cabd740b3705e08bcf86",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

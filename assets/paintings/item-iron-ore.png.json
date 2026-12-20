@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-iron-ore.png",
+  "sha256": "7d5cb2a2e0e47213a465426ea3ed895a90315f185843f263f4aa136662c1b9a8",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-ferrylight-pistol.png",
+  "sha256": "eaf8796af1bd125b99533d8dfa7001bdadf969a07d47fa6b394f1d988662bede",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex",
+  "showpiece": {
+    "extent": [
+      75,
+      890
+    ]
+  }
+}

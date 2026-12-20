@@ -1,0 +1,12 @@
+{
+  "file": "audio/cutter_sweep.flac",
+  "sha256": "69b6aa1d6270ca1d24a58e5cefbb6e7ca095eb46879cf77effc905c134946e42",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

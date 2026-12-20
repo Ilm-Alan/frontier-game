@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-ember-catalyst.png",
+  "sha256": "736579ea24aaaa5b1ad92d86b736b60ad5137a12a2fd4b7de1776d54e52d53a8",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

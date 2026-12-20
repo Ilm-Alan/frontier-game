@@ -1,0 +1,12 @@
+{
+  "file": "audio/hoist_magnet.flac",
+  "sha256": "2b16af173eb8666352fab9ce0630820cf9b12db980d865d34de5625ed5eea74b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

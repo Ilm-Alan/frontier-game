@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rocketeer-stabiliser.png",
+  "sha256": "d9a411433e735dc89123fcecf182375c02784b7dc3d4eaaf2a362545e9990f12",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

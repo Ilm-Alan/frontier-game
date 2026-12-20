@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-armor.png",
+  "sha256": "6c7ca10a26b430bcbfce61bbf8e73cc7e4f75746da7edda2948f72dafced8ea6",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

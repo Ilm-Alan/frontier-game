@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-lifter-servos.png",
+  "sha256": "42ebacc14964252363a67d63937c4af335ce47ac4086a577c0b9e230c01ff8c9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

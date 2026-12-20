@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-skyborn-pack.png",
+  "sha256": "6164115e03dcad8f4dd225e2f29f4acd0bbee7ddbce9830abc45594b05263210",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

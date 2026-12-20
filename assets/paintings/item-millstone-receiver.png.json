@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-millstone-receiver.png",
+  "sha256": "9011121db51338a45cc523414374de79e96f45de1dc40203af0bd0e894bbd3e3",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

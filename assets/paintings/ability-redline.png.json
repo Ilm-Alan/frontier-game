@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-redline.png",
+  "sha256": "1f54e5b6fe343cbb0741a87418905f2a47afdf7b1a4ecae8afc6bcd17c571cc8",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vacuum-interlock.png",
+  "sha256": "87fcf21e80b92eeb63ca175924fe04bceb09091db309a69ce163e1a3bece34fd",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

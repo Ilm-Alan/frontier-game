@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-bore-sight-lens.png",
+  "sha256": "a64f6b3291c222a86a466f8edf6c6b001bd045dc03ff1882af7ac010cdac4720",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

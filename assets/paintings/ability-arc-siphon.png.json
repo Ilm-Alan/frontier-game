@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-arc-siphon.png",
+  "sha256": "8a71849c697dd28915a1cb96485fe1f7d3e37232ea17e4857a3e1fe5fd9cfddc",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rail-spike.png",
+  "sha256": "52b42a7c06b490ebf81a18bd084ef0333a46e7ecd5a1f2da930add507a52d95c",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

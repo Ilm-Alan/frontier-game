@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-hull-pioneer.png",
+  "sha256": "1f1c9dba7c9965ed23bf290385ec105a844201f6a2ade66cc2c34a87cd4c56ac",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

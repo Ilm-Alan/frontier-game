@@ -1,0 +1,12 @@
+{
+  "file": "audio/bolt_flyby.flac",
+  "sha256": "27008b9b990ac751ff144d4f13182b4281f9bc9fe29bc81f77580ac4755c461c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

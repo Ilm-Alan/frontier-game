@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-hull-pathfinder.png",
+  "sha256": "48818710925ca2a0a696226d913cfbaa3a829bff1d82866a578e85c4ba03f67b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

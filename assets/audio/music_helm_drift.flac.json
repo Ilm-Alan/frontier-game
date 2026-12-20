@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_helm_drift.flac",
+  "sha256": "9ef5afa45b2510e8e22eca29edb1da0f103d0dd9b11a3f34299987c35aca98f6",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

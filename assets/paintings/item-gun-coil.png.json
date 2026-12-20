@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-gun-coil.png",
+  "sha256": "6432cb46c0de6c1ada848fc9ebc8604f07f172f550c987e4e1a5ebb0646472fe",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-mining.png",
+  "sha256": "c5520250970fcfbeb5c71f6307098561fc4589bdc63c78f1d2c6a0bdbb1140a1",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

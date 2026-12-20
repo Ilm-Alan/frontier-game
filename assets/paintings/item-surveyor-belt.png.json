@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-belt.png",
+  "sha256": "de1c72668660d47d089b9d4fea46da3eb8ab2f3644bf139723a2625f73dc46c4",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

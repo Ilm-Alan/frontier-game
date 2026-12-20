@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-iridium-ore.png",
+  "sha256": "85c981ea82cd07c4f4caa43214a4a7e5bb9e2662368caf7b46808404c3afd991",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

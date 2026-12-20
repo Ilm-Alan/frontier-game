@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-fuseline-smg.png",
+  "sha256": "c9bf91a0414b41a156e815708e4c0cfa1cc74368b4abf15713dd49b7e6afc5fd",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      132,
+      879
+    ]
+  }
+}

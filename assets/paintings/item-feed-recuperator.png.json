@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-feed-recuperator.png",
+  "sha256": "7e4615e0788eba9e1af537fe950800c0d5c3c10e9bbc1e9bc0531e657a65ca64",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

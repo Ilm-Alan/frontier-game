@@ -1,0 +1,12 @@
+{
+  "file": "audio/explosive.flac",
+  "sha256": "6224ca51b71ed5180fa9fbab5cb0923dc3188de1d1ab78a8dec0602982ebfaa8",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

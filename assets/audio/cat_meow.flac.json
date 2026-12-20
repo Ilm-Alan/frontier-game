@@ -1,0 +1,12 @@
+{
+  "file": "audio/cat_meow.flac",
+  "sha256": "3c694e6e902ae41a6abe63eb96a30e05740df3f3c24adf8572849993e7f8d0fa",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

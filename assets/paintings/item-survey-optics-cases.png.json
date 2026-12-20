@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-survey-optics-cases.png",
+  "sha256": "4a3b6f6027d6785ddbbdde7c14bbf3fcda0371adf0400d9c5669e4739f9e11f5",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

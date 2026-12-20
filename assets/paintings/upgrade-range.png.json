@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-range.png",
+  "sha256": "091ae4849b08a834999be50a981e04b7b6bda86755e1c3d1a96de8754314be92",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

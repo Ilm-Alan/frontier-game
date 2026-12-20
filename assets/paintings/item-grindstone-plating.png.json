@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-grindstone-plating.png",
+  "sha256": "4603865b0af1e5644c8d7b0419d3ebc4b5e84a769ae69b20d84079f709196898",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/welder_defeat.flac",
+  "sha256": "fc20af52458a67be0b606462507b9c6728f201696c0416e3ef6a698d1f908dc5",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

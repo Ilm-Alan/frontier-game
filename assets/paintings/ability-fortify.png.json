@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-fortify.png",
+  "sha256": "7b88217639ccbec98d62b9c398d2fb3d0f0a229ea5fe80799de5eef9074bf667",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

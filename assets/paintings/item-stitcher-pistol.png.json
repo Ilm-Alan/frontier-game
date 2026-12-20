@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-stitcher-pistol.png",
+  "sha256": "8cd2f10b4517a66ed3bb8769bd1e663c09a75ed2e1187cc142e1a3c624890d7b",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      165,
+      905
+    ]
+  }
+}

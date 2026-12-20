@@ -1,0 +1,12 @@
+{
+  "file": "audio/dog_bay.flac",
+  "sha256": "91485d74f8d2d0d11110f004762c3670becbe5bdeaceac4e89ab9815fbc91a68",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

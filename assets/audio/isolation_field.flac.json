@@ -1,0 +1,12 @@
+{
+  "file": "audio/isolation_field.flac",
+  "sha256": "bf05869c763495c053e60733199b781b02687d683b8c63ea80c307bab2322bd5",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

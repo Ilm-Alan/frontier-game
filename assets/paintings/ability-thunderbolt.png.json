@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-thunderbolt.png",
+  "sha256": "bf7223e5bae2b1b06e6303c147915ee63da23576ba24a5d2ab2b6f8e0db6a69e",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

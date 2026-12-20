@@ -1,0 +1,43 @@
+// Whole-word vocabulary: inflections and compounds are explicit so ordinary words keep their meanings.
+export const PROFANITY_WORDS = [
+  "fuck", "fucks", "fucked", "fucker", "fuckers", "fucking", "fuckin", "fuk", "fuks", "fukker", "fukin", "fuking", "fuq", "fvck", "phuck", "phuk", "motherfuck", "motherfucker", "motherfuckers", "motherfucking", "mofo", "mofos", "fuckhead", "fuckface", "fuckwit", "fuckoff", "fuckyou", "wtf", "stfu", "gtfo", "af",
+  "shit", "shits", "shite", "shitty", "shitting", "shitter", "shitters", "shithead", "shitheads", "shitface", "shitfaced", "shitbag", "shitstain", "shithole", "bullshit", "horseshit", "batshit", "dipshit", "dumbshit", "dogshit", "bs",
+  "ass", "asses", "asshole", "assholes", "arse", "arses", "arsehole", "arseholes", "asshat", "asswipe", "asswipes", "assclown", "jackass", "dumbass", "smartass", "badass", "butthead", "butthole", "buttface", "buttocks",
+  "bitch", "bitches", "bitchy", "bitching", "biatch", "beeyotch", "bastard", "bastards", "bastardy", "bollock", "bollocks", "bugger", "buggers", "buggered", "buggery", "bloody", "wanker", "wankers", "wanking", "wank", "twat", "twats", "prick", "pricks", "cunt", "cunts", "cunting", "cuntface", "douche", "douchebag", "douchebags", "scumbag", "scumbags", "skank", "skanks", "slut", "sluts", "slutty", "whore", "whores", "whoring", "hooker", "hookers", "harlot", "slags", "tart",
+  "damn", "damns", "damned", "damning", "dammit", "damnit", "damnation", "goddamn", "goddamned", "goddammit", "goddamnit", "darn", "crap", "crappy", "crapping", "crapper", "piss", "pissed", "pissing", "pisser", "pisshead", "pisshole", "piss off", "poop", "poops", "poopy", "pooping", "poo", "pooh", "puke", "puking", "vomit", "vomiting", "fart", "farts", "farting", "turd", "turds", "dung", "feces", "faeces", "scat", "scatology", "scatological", "excrement", "defecate", "defecation", "diarrhea", "diarrhoea", "sewage",
+  "sex", "sexual", "sexually", "sexy", "sext", "sexting", "sexts", "sextape", "intercourse", "coitus", "fornicate", "fornication", "porn", "porno", "pornos", "pornography", "pornographic", "hentai", "xxx", "nsfw", "nude", "nudes", "nudity", "naked", "stripper", "strippers", "striptease", "brothel", "prostitute", "prostitutes", "prostitution", "erotic", "erotica", "fetish", "fetishes", "kink", "kinky", "bdsm", "bondage", "orgy", "orgies", "swinger", "swingers", "threesome", "foursome", "gangbang", "gangbangs", "gangbanged", "gangbanging", "dogging", "doggystyle", "doggy style",
+  "penis", "penises", "dick", "dicks", "dickhead", "dickheads", "dickface", "cock", "cocks", "cocksucker", "cocksuckers", "cocksucking", "ballsack", "ball sack", "testicle", "testicles", "testis", "scrotum", "scrotal", "foreskin", "boner", "boners", "erection", "erectile", "vagina", "vaginas", "vaginal", "vulva", "clitoris", "clit", "clits", "pussy", "pussies", "fanny", "muff", "minge", "snatch", "cooch", "coochie", "crotch", "genital", "genitals", "genitalia", "pubic", "pubes", "pube", "anus", "anal", "anally", "rectum", "rectal", "sphincter", "tit", "tits", "titty", "titties", "boob", "boobs", "booby", "boobies", "breast", "breasts", "nipple", "nipples", "areola",
+  "cum", "cums", "cumming", "cumshot", "jizz", "jism", "semen", "sperm", "splooge", "ejaculate", "ejaculation", "ejaculating", "orgasm", "orgasms", "orgasmic", "horny", "aroused", "arousal", "masturbate", "masturbates", "masturbating", "masturbation", "masturbator", "onanism", "handjob", "hand job", "blowjob", "blow job", "rimjob", "rim job", "rimming", "fellatio", "cunnilingus", "anilingus", "fisting", "fingerbang", "fingering", "dildo", "dildos", "vibrator", "sex toy", "buttplug", "butt plug", "strapon", "strap on", "pegging", "bukkake", "felching", "teabagging", "snowballing", "queef", "queefs", "queefing", "wet dream", "deepthroat", "deep throat", "sodomy", "sodomize", "sodomise", "sodomizing", "sodomising", "incest", "incestuous", "bestiality", "zoophilia", "necrophilia", "pedophile", "pedophilia", "paedophile", "paedophilia", "rapist", "rapists", "rape", "rapes", "raped", "raping", "molest", "molester", "molestation",
+  "nigger", "niggers", "nigga", "niggas", "niggah", "niggaz", "negro", "negroid", "coon", "coons", "darkie", "darkies", "sambo", "golliwog", "jigaboo", "jiggaboo", "spic", "spics", "spick", "wetback", "wetbacks", "beaner", "beaners", "chink", "chinks", "gook", "gooks", "zipperhead", "slant eye", "paki", "pakis", "raghead", "towelhead", "sandnigger", "camel jockey", "kike", "kikes", "heeb", "hymie", "yid", "gyppo", "gypsy", "gyp", "redskin", "redskins", "injun", "squaw", "abo", "boong", "wog", "wogs", "dago", "dagoes", "wop", "wops", "guinea", "honkie", "honky", "cracker", "crackers", "whitey",
+  "fag", "fags", "faggot", "faggots", "faggy", "fagging", "dyke", "dykes", "lesbo", "lesbos", "homo", "homos", "queer", "queers", "poof", "poofter", "pouf", "tranny", "trannies", "shemale", "shemales", "ladyboy", "he she", "retard", "retards", "retarded", "tard", "tards", "spaz", "spastic", "mongoloid", "mong", "mongs", "cripple", "cripples", "midget", "midgets", "lamebrain", "imbecile", "moron", "idiot", "idiots", "imbeciles", "morons", "nazi", "nazis", "heil hitler", "sieg heil", "kkk", "ku klux klan",
+] as const;
+
+// Unicode look-alikes not already folded by compatibility decomposition.
+export const PROFANITY_HOMOGLYPHS: Readonly<Record<string, string>> = {
+  "а": "a", "ɑ": "a", "α": "a", "ӑ": "a", "ӓ": "a", "ᴀ": "a", "Ꭺ": "a",
+  "Ь": "b", "ь": "b", "β": "b", "в": "b", "ʙ": "b", "Ꮟ": "b",
+  "с": "c", "ϲ": "c", "ᴄ": "c", "ⅽ": "c", "Ꮯ": "c",
+  "ԁ": "d", "ժ": "d", "ᴅ": "d", "ⅾ": "d",
+  "е": "e", "ε": "e", "є": "e", "ҽ": "e", "ᴇ": "e", "℮": "e",
+  "ϝ": "f", "ғ": "f", "ƒ": "f", "ꜰ": "f",
+  "ɡ": "g", "ց": "g", "ɢ": "g", "ԍ": "g",
+  "һ": "h", "н": "h", "η": "h", "ʜ": "h", "Ꮋ": "h",
+  "і": "i", "ι": "i", "ı": "i", "ɩ": "i", "ӏ": "i", "ᛁ": "i",
+  "ј": "j", "ϳ": "j", "ᴊ": "j", "յ": "j",
+  "κ": "k", "к": "k", "ĸ": "k", "ᴋ": "k", "ᛕ": "k",
+  "ⅼ": "l", "Ӏ": "l", "ʟ": "l", "ℓ": "l",
+  "м": "m", "μ": "m", "ᴍ": "m", "ⅿ": "m",
+  "ո": "n", "п": "n", "ɴ": "n", "ռ": "n",
+  "о": "o", "ο": "o", "օ": "o", "σ": "o", "ᴏ": "o", "〇": "o",
+  "р": "p", "ρ": "p", "ᴘ": "p", "Ꮲ": "p",
+  "ԛ": "q", "զ": "q", "գ": "q",
+  "г": "r", "ᴦ": "r", "ʀ": "r", "Ꮢ": "r",
+  "ѕ": "s", "ꜱ": "s", "ʂ": "s", "տ": "s", "Ꮪ": "s",
+  "т": "t", "τ": "t", "ᴛ": "t", "Ꭲ": "t",
+  "υ": "u", "ս": "u", "ʋ": "u", "ᴜ": "u",
+  "ν": "v", "ѵ": "v", "ⅴ": "v", "ᴠ": "v",
+  "ԝ": "w", "ω": "w", "ᴡ": "w", "ա": "w",
+  "х": "x", "χ": "x", "ⅹ": "x", "ӽ": "x",
+  "у": "y", "γ": "y", "ү": "y", "ʏ": "y",
+  "ᴢ": "z", "ʐ": "z", "ζ": "z", "æ": "ae", "œ": "oe", "ß": "ss",
+};

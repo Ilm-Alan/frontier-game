@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-gideons-lamp.png",
+  "sha256": "9f48312e9eb45d2c6dfd0fc7711cb167d7d588f65310146f1ee92c65e7002bea",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

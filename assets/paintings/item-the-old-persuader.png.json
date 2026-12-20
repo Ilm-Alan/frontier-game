@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-the-old-persuader.png",
+  "sha256": "538fb5239f6744f6da4e3975dc4e59322a8a1a9e12e8ae036512cb34a9637c8e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      93,
+      809
+    ]
+  }
+}

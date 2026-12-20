@@ -1,0 +1,12 @@
+{
+  "file": "audio/recharge.flac",
+  "sha256": "65877b9d3dadb8d8ceeb4d388b40d614367a40714c34bf396ce9e7f776e5e916",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-redlander-helmet.png",
+  "sha256": "3a1a732e8f94c48b4b61c856a8d2627f5111f7083e28091fe3b3894547aee33a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

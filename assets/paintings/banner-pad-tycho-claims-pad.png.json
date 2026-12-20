@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-pad-tycho-claims-pad.png",
+  "sha256": "c3b234ed90d1fa102ac59a71ea242899e63bb56da19a0a1bc3c14cd31601bd59",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

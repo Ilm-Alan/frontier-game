@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-pad-gantry-dock-pad.png",
+  "sha256": "558dd35cb0a98a432c423c5b127a058f31cb50396e9d9155e8072e6959fb19eb",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

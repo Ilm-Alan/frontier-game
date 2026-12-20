@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-brake-shoe.png",
+  "sha256": "e3008e6ae7f1c79860b9e400287f2033f0e06df8212ad7ce74e85a023dec0e58",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

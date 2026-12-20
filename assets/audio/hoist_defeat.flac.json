@@ -1,0 +1,12 @@
+{
+  "file": "audio/hoist_defeat.flac",
+  "sha256": "b7a9c8f0dff78e27733908e6d3c8628de8b89c9008157f239866defc4b94441e",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

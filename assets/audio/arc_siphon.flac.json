@@ -1,0 +1,12 @@
+{
+  "file": "audio/arc_siphon.flac",
+  "sha256": "a5f1aa3a588012dd16f0c1d4f17ea1574cfba855bd97aa13aee7b533b2f4490b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vernier-reactor.png",
+  "sha256": "7b990d38bf2fdd90e8dfc389e46d4ef2f01609eed5d94c6c9f71051a82a3f93f",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

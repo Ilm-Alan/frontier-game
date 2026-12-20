@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-mint-jolt.png",
+  "sha256": "58bacbe665b7ce9526077054b23857e6a86bce7fb58df63f29368f427b90e738",
+  "kind": "image",
+  "provider": "huggingface-space",
+  "model": "Tongyi-MAI/Z-Image-Turbo"
+}

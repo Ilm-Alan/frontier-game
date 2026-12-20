@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-warp.png",
+  "sha256": "bbf763c6cc59e3f30beccf8ab1fbca28121dcd9f03c015ad6299231b2f1a3ee8",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

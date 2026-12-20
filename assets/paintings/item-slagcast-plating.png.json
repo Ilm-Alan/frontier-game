@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-slagcast-plating.png",
+  "sha256": "e95c33fc42490f35e1bd1f526eff6787dd8b2afe60d33c87e8e7205dc7d061db",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

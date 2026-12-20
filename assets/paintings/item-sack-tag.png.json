@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-sack-tag.png",
+  "sha256": "ae30c9a146f20a21ffabe9fcc010bc26d8f2a10f67b06c0ab7cfdc17e26152de",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

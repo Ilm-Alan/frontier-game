@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-nickel-ore.png",
+  "sha256": "38891fb15773c9471c2b657f1fd74c1911656ab840d68318b389b6c6c01afbe4",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/level_up.flac",
+  "sha256": "f14134e3da4eb8e479d9aa2dcde9d31728b37697dd448750efa097051d1cd81f",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

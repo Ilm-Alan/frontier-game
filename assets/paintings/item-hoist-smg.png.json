@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-hoist-smg.png",
+  "sha256": "b126145ded9ce8d4ce1288cf2329d29dcf8b39c8e2a3d175471674911993e324",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      93,
+      886
+    ]
+  }
+}

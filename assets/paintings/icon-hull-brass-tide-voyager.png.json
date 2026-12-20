@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-brass-tide-voyager.png",
+  "sha256": "4dad5858779dab93d4492836eb7f7b0db5a2c61ce37cf082c793152493d644a0",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

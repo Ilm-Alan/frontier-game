@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-kingfisher.png",
+  "sha256": "9b0cde98e67f0fddbb02ebe6e7b8849d668f21b5aabf1bb9c82abb60b7a1a19b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

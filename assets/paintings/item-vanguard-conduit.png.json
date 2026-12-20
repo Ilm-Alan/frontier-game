@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-conduit.png",
+  "sha256": "204d0845e47db93c0219bcb588671a4b90d1e0e9cfb9ec97e32a2f380df507d9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

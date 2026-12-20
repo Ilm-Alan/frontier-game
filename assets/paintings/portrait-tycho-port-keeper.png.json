@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-port-keeper.png",
+  "sha256": "5829cf58605bef7b5ae2090c1b9c8c404c34776ce310187d2be5ce8f799fe372",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

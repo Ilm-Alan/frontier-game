@@ -1,0 +1,10 @@
+{
+  "file": "data/tycho-lola-512ppd.i16",
+  "sha256": "573e00a8874f8fa5b5435180d482c603d9cd7a8ac3d5de3fb1c2541920486088",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_45s_00s_270_360.img"
+  },
+  "note": "NASA Lunar Reconnaissance Orbiter, Lunar Orbiter Laser Altimeter gridded shape of the Moon LDEM_512, product version 3.0, PDS data set LRO-L-LOLA-4-GDR-V1.0, LOLA team, Goddard Space Flight Center (Smith et al., https://doi.org/10.1007/s11214-009-9512-y ): Tycho crater and the ground round it, the archive's own samples without resampling, cut from the two tiles that meet at 45 S. 2944x2112 little-endian signed 16-bit samples, height in metres = sample x 0.5 above a 1737.4 km sphere, simple cylindrical, 512 samples a degree, north to south from 41.25 S to 45.375 S and west to east from 345.75 E to 351.5 E, cell-centred. Laser ranges, not shaded imagery. Sources: https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_45s_00s_270_360.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_90s_45s_270_360.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_512_45s_00s_270_360.lbl."
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/decal-gantry-works-poster.png",
+  "sha256": "3f7b85fd896397d743f7e989b9ca016bec9e4c71a6742d4dd7d8a6d4f4efaab2",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

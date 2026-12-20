@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cargo-duffel.png",
+  "sha256": "d91a2761772e3e2e23e06ce13a43b646ea33b91908656311bc319a64b8512029",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

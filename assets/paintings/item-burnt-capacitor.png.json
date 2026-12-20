@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-burnt-capacitor.png",
+  "sha256": "6081275b681dcbabb95e828ccdc60d1a9fd332020febedd4e154ba8c87d37fe3",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

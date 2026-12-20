@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-dome-quince.png",
+  "sha256": "9bf3c5fd1b9a3b72d0adaf847684a4c5c275fd8431a5d4db463d5603c08c677b",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

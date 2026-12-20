@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-postmaster.png",
+  "sha256": "ecf5f9c1ce96c0fa529081639785aeef2639f4b7eaad58bf0e1f47188371e11f",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

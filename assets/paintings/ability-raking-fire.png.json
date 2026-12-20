@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-raking-fire.png",
+  "sha256": "ecdb065ad629f1886820ce5c9963d7e41e9525ea89e39132f227fd89f2f08d31",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,32 @@
+/* Helm combat instruments: shared noir panels, cyan shields and salmon danger. */
+.fight-hud {
+  font: 400 var(--type-body)/1.4 var(--font);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.fight-hud { position: absolute; inset: 0; }
+/* The ship is the self frame, in the same top-left slot as the captain on foot. */
+.fh-defense { pointer-events: auto; }
+.fh-deep-space { padding: 0 8px; color: var(--hostile); font: 600 var(--type-label)/1.2 var(--font); }
+.fh-defense .meter.struck .track { animation: fh-struck .15s ease-out; }
+@keyframes fh-struck { from { box-shadow: inset 0 0 0 1px var(--text); } to { box-shadow: none; } }
+
+/* A warning is the enemy's cast at you: the ground target's cast bar (hud/units.ts TargetCast), floated where the eye rests; the weapon and boundary sparks carry the spatial cue. */
+.fight-hud > .fh-cast { position: absolute; left: 50%; top: 20%; translate: -50% 0; width: min(300px, calc(100% - 32px)); }
+/* Inside a charging volume (the server's own test of the ship): the screen's edge burns hostile, deeper and brighter as the discharge nears. */
+.fight-hud > .fh-danger { position: absolute; inset: 0; box-shadow: inset 0 0 calc(48px + 96px * var(--charge, 0)) color-mix(in srgb, var(--hostile) calc(30% + 50% * var(--charge, 0)), transparent); }
+/* The nearest way out of that volume: a chalk arrow on a ring round the screen's centre, turned toward it as it lies
+   across the screen, over the metres to go; straight ahead its door on the volume's shell shows the way and the
+   arrow gives way. */
+.fight-hud > .fh-exit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.fh-exit-arrow {
+  position: absolute; left: -15px; top: -15px; width: 30px; height: 30px;
+  transform: rotate(var(--turn, 0deg)) translateY(-104px);
+  filter: drop-shadow(0 0 1px var(--outline)) drop-shadow(0 0 2px var(--outline));
+}
+.fh-exit-arrow::before { content: ""; position: absolute; inset: 0; background: var(--chalk); clip-path: polygon(50% 0, 100% 78%, 50% 56%, 0 78%); }
+.fh-exit-metres {
+  position: absolute; left: 0; top: 132px; translate: -50% 0; white-space: nowrap; color: var(--chalk);
+  font: 600 var(--type-title)/1 var(--font); -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: var(--hud-text-shadow);
+}

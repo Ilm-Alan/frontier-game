@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-riveted-plating.png",
+  "sha256": "77dbc72643dd3106e578f1dfbd86399a960dd735c4e3e1f69f25c01e0bcb3439",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

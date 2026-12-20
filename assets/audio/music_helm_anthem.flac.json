@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_helm_anthem.flac",
+  "sha256": "ecfefb8ca71ea8c05fd9c32867d8dd83e697b61368b66b038934097e0342a06f",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

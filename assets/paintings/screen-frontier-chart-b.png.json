@@ -1,0 +1,7 @@
+{
+  "file": "paintings/screen-frontier-chart-b.png",
+  "sha256": "d430ee10dee44a5d8769932290ec428a4f1cdeee504b10d2ef9ecea0b1e4d59b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

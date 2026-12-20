@@ -1,0 +1,7 @@
+{
+  "file": "paintings/wordmark-frontier.png",
+  "sha256": "c33eed07cfdb3a7762ffc9eb3215c5092a578b044141432b7bfdc94d072cd67b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

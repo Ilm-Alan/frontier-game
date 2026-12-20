@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pulse-rectifier.png",
+  "sha256": "e5468fd4a2fb6b0a1ff53d2155aebad9eaa82dba7a22e07a23ee3b2be08d38a1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

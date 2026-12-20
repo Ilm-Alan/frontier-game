@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-triage-smg.png",
+  "sha256": "f82464dc3a5f3adc5dafefb63d97a84935b72822349ef4e0d7c89548a10fea45",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      111,
+      834
+    ]
+  }
+}

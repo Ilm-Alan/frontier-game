@@ -1,0 +1,25 @@
+{
+  "name": "frontier",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "server": "bun src/server/index.ts --shards=inproc --build",
+    "database": "bun tools/database/main.ts",
+    "sim": "bun tools/sim/main.ts",
+    "build": "bun build/client/main.ts",
+    "build:release": "bun build/client/main.ts --profile release",
+    "check": "tsc --noEmit && tsc -p tsconfig.webgl2.json && bun -e \"await (await import('./tools/lib/content-check')).assertContentIntegration()\"",
+    "test": "bun test tests"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "@types/sql.js": "1.16.1",
+    "manifold-3d": "3.5.3",
+    "meshoptimizer": "1.2.0",
+    "sharp": "0.35.4",
+    "sql.js": "1.17.0",
+    "typescript": "7.0.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/thrust_loop.flac",
+  "sha256": "b3416adda60e770e74bf3853aed4ff2ab3bf517738e0278c28bf419513cdb891",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

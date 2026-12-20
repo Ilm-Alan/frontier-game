@@ -1,0 +1,7 @@
+{
+  "file": "paintings/screen-fleet-view-a.png",
+  "sha256": "54573e79be518ff9236fc03ad201ec11c2acd3ce9a4d67dc48c996628f432841",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

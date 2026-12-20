@@ -1,0 +1,7 @@
+{
+  "file": "paintings/banner-hull-voyager.png",
+  "sha256": "224307761e1f740c6157d08288575a93c9db72573afa5fe9d903573338aa7dce",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

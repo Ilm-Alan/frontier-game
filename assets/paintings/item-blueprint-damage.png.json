@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-damage.png",
+  "sha256": "46cc8860089579d3be06d3de8108f80b7be9efc526bff5347cccc7851eb32082",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

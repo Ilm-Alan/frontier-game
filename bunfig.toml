@@ -1,0 +1,8 @@
+preload = ["./tools/preload.ts"]
+
+[test]
+root = "tests"
+preload = ["./tools/preload.ts", "./tests/setup.ts"]
+
+[install]
+exact = true

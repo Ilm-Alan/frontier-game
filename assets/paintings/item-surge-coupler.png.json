@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surge-coupler.png",
+  "sha256": "e38ae4b9ec5437b48884fc515403a61b3d23e63570096c3430cea6eb8468eae1",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

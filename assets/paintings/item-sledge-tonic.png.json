@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-sledge-tonic.png",
+  "sha256": "b6555dd046c9d0419f212eaaa488b98ff2e0b034f46946d31728f4f5a6760245",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-skyborn-belt.png",
+  "sha256": "fff1dbd38f7e5dc1f1174aecf35db0c86252578a26feb43effdd10d8d0bb9a3d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

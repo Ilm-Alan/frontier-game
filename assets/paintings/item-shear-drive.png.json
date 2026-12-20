@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-shear-drive.png",
+  "sha256": "91915334f360c1a2c450e80d23f8776ab7c93711d68f26099b81bbad85b72d27",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

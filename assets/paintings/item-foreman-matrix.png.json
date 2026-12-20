@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-foreman-matrix.png",
+  "sha256": "34f435c7cb117f45b347e2e6e9f76daf93e29df747747c232250d56d73be233b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

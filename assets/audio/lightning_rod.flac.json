@@ -1,0 +1,12 @@
+{
+  "file": "audio/lightning_rod.flac",
+  "sha256": "4a3c8e17dcc437ca376bcf8ee754ecc58518959115f5b23c576645b8bd0f3332",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

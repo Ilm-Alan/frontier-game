@@ -1,0 +1,12 @@
+{
+  "file": "audio/rock_break.flac",
+  "sha256": "5b1d23e08111cbacac8cbc52a3984d8138545bf5de7cdac1516fb42adc7c347a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

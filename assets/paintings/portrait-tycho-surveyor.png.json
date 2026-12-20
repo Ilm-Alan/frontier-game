@@ -1,0 +1,7 @@
+{
+  "file": "paintings/portrait-tycho-surveyor.png",
+  "sha256": "ee1aa8e2107834e56fc2ff70dca3ac59b543292ea8c5d04de4693985b7274048",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

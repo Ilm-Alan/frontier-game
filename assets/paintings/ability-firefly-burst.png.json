@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-firefly-burst.png",
+  "sha256": "1f18e6a8bc13a222d3dcb9a3d3f058b8ca12f3390e06f1d02bfb6cf13e9ac14f",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

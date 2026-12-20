@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-brass-bell-matrix.png",
+  "sha256": "38a040b7cf7bd58dd9cbf9004b2c9a3f893ecf1cf2a57a3b430acb1c75bf0613",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

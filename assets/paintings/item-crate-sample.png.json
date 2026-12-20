@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-crate-sample.png",
+  "sha256": "f20c641faf422a4b0ccada7603648ed2075c01bfdae7c17605f99eaa9c53e664",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

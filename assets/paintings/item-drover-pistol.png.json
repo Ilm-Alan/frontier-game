@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-drover-pistol.png",
+  "sha256": "980f8dd8a993c550018632a0500ee5d755828dc8dae0d76eb4657a929bdbcb76",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      192,
+      802
+    ]
+  }
+}

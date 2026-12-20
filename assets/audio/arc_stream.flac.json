@@ -1,0 +1,12 @@
+{
+  "file": "audio/arc_stream.flac",
+  "sha256": "6f070ca03aa29723f402404fe8e40c891384266f1519446781bf80f4bca0b191",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

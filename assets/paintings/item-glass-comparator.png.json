@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-glass-comparator.png",
+  "sha256": "bafea8d25416f635badd94a92108758b340a554903e324062f2a762cabebb7be",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

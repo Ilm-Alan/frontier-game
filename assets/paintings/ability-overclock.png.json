@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-overclock.png",
+  "sha256": "5e01e977c8feea30fe05dbeb174d1b2dcbf908dc94c85f2e82d7e09e908e9c12",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

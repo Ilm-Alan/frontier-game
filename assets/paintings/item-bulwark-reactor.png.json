@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-bulwark-reactor.png",
+  "sha256": "7e8b6476db6a915770d480bdc5962882e00f3a323104746fecb0bbaae7249aff",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

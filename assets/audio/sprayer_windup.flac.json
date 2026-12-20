@@ -1,0 +1,12 @@
+{
+  "file": "audio/sprayer_windup.flac",
+  "sha256": "dd2ab91957130ac91592616c7679abd0ddfba5da9c3295febe8334378266e5e7",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

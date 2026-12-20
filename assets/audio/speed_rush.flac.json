@@ -1,0 +1,12 @@
+{
+  "file": "audio/speed_rush.flac",
+  "sha256": "de41422bba023186efb9ea5cc2b42956a09c74823b64270ce582cff5d4cf1bce",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

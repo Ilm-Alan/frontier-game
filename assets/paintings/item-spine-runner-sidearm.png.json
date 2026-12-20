@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-spine-runner-sidearm.png",
+  "sha256": "83a88e1e17eae7edbd54f333f606f08a2a77e87ae5309b91016888759c30abcc",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2",
+  "showpiece": {
+    "extent": [
+      58,
+      830
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_menu_anthem.flac",
+  "sha256": "4072b916448fcb1680e7ab67567c50a237ed047586f8921f46793a3e5b96d674",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

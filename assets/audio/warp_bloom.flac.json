@@ -1,0 +1,12 @@
+{
+  "file": "audio/warp_bloom.flac",
+  "sha256": "c77f1ec8f15ed343180e4d93d647a094e509cb5ef1eaf73fedff63a9c381a120",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

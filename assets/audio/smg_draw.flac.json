@@ -1,0 +1,12 @@
+{
+  "file": "audio/smg_draw.flac",
+  "sha256": "a8683233f719af69c3f894b9cf249c82d91bbeb27432dae00e300e222f6ce09b",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/cutter_lunge.flac",
+  "sha256": "8467458111c2dd1561da06eceee34c5b57172bd543bb2c2ab382a16cd847c6e9",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-pylon-jolt.png",
+  "sha256": "3cbd5047a59641a0c0a49e4507e1a2a137e434c673d6f9f08822dabed5cd75e1",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

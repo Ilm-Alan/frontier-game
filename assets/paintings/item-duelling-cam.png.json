@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-duelling-cam.png",
+  "sha256": "a3f3e8f6cbf0ce8dafc15c74dcf517eee4f3c9cb4fc43c44adcbc920f5910162",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

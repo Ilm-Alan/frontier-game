@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hydraulic-ram.png",
+  "sha256": "49759d3c3e3917c17db4d534abf4b34400c0031aa89eca83839eddc2bb66ae5a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

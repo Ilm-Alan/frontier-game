@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-orderly-pistol.png",
+  "sha256": "8bd1dc16f09501749c6270a72922583c3a3aea4a4777093b0a3ec4c9b216630d",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      152,
+      881
+    ]
+  }
+}

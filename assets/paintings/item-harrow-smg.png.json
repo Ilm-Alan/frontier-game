@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-harrow-smg.png",
+  "sha256": "6ccbff92bf653f2b19878854b6c9b237be29feec64210b5887bc746266661bf2",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      125,
+      837
+    ]
+  }
+}

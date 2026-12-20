@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-caisson-plating.png",
+  "sha256": "5e3cb996807c2344ab2a007c5a0b82e52e8441f59f922bc4ff62ea63ec865c37",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

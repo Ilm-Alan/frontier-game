@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-yard-chit.png",
+  "sha256": "e1891564d03fe479066601489166930a3b0760c13fc48a9d2832396b6e9e7d00",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

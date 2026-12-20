@@ -1,0 +1,12 @@
+{
+  "file": "audio/arc_mend.flac",
+  "sha256": "c2919ff7509962cbdb7e345a214aa0f625c3ae8c13e655a72c71b910a2053735",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

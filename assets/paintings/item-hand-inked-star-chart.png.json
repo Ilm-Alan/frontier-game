@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-hand-inked-star-chart.png",
+  "sha256": "f72091602360797eab66662440abe6a789d1b920c57ceec48c6d11259faa6934",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,1200 @@
+/* Shared fonts, palette and surface roles for every scene. */
+@font-face {
+  font-family: "Oxanium";
+  src: url("./fonts/oxanium.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+/* Sofia Sans's ascent box sits its capitals ~1 px above centre; these metrics centre them. */
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("./fonts/sofia-sans.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: block;
+  ascent-override: 92.75%;
+  descent-override: 27.25%;
+  line-gap-override: 0%;
+}
+/* The real italic, so emotes and captions are drawn, not slanted by the browser; the same metrics as the upright. */
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("./fonts/sofia-sans-italic.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: italic;
+  font-display: block;
+  ascent-override: 92.75%;
+  descent-override: 27.25%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Surfaces. Windows, tooltips and menus are backed graphite; everything always on screen floats on the world. */
+  --page: #08090a;
+  --panel-solid: #0c0d0f;
+  --panel: #0c0d0f;
+  --panel-raised: #181a1e;
+  /* A window's title strip: a step above its section bars, so a window reads head, sections, body. */
+  --panel-strip: #212328;
+  --panel-sunk: #000000b8;
+  --hover: #26292e;
+  /* The row a list highlights under the pointer (options, log rows, hulls). */
+  --row-hover: #1e2126;
+  --well: #070809;
+  /* Quiet materials keep the window casing distinct from its raised bands and inset wells. */
+  --panel-material: linear-gradient(180deg, #ffffff03, transparent 120px);
+  --band-material: linear-gradient(#ffffff1c, transparent 60%, #0000002e);
+  /* One outline and one inner rim for every frame, control, icon and bar. */
+  --outline: #000;
+  --rim: #4c5058;
+  --frame: var(--rim);
+  --control-line: var(--rim);
+  /* A field's rim while it is typed into. */
+  --control-line-active: #8e949e;
+  /* A control's, slot's or tile's rim while hovered or previewed. */
+  --control-line-hover: #747b86;
+  --rule: #2a2d32;
+  --text: #ffffff;
+  /* The white of a window title and the lines that stand in for one. */
+  --title-text: #f2f1e8;
+  --muted: #c3c7ce;
+  --dim: var(--muted);
+
+  --ochre: #ffbe2b;
+  --gold-line: #a8905c;
+
+  --steel-line: #9aa2ac;
+  --gold-text: #d9c9a0;
+  --cyan: #6fd6dc;
+  --hostile: #ff4b3e;
+  --friendly: #5fe35a;
+  /* A target's level against yours (hud/units.ts levelTone): trivial a real grey, hard a true orange of its own, apart
+     from Focus; easy is the friendly green, even white and deadly the hostile red. */
+  --level-trivial: #8e949c;
+  --level-hard: #ff9a1f;
+  /* Where a character stat comes from, in the order its track fills; also the tooltip swatches. */
+  --source-level: #a9cdb8;
+  --source-weapon: #e07b39;
+  --source-mod: #a18ac7;
+  --source-gear: #42aabd;
+  --disabled-fill: #16181b;
+  --disabled-text: #9da2aa;
+  /* Unavailable art and floating prompts lose their colour and fade by these; plated controls use the fill and text above. */
+  --disabled-art: grayscale(1) brightness(.45);
+  --disabled-opacity: .5;
+  --disabled-line: #2a2d32;
+  /* XP's colour, Starlight by default (Settings › Interface › XP colour): a cool white, bluer than the text's. */
+  --xp: #c9d3ff;
+  --whisper: #f2a7c4;
+  --rare: #4aa3ff;
+  --epic: #c46bff;
+  --legendary: #ff7a1c;
+  /* The dev bar and panels' own accent. */
+  --dev-accent: #e0a54e;
+  --medal-gold: #e3b21e;
+  --medal-silver: #d1cdc4;
+  --medal-bronze: #d39367;
+  --map-floor: #1e2024;
+  --map-wall: #b9bdc4;
+  --map-glass: #6fd6dc;
+  /* Both maps' dark well (ui/map.ts, space/starmap.ts); the ground map lays a faint cyan grid on it, fixed to the station. */
+  --chart-well: radial-gradient(ellipse at 50% 40%, #11171d, #06080a 80%);
+  --chart-grid-line: #6fd6dc14;
+  /* The marks' palette (marks.ts, ART "Marks"): an ink edge, then a body, its deep tone and its light edge. The credit
+     is struck gold, all metal: its field a little darker than its raised parts, its high points polished, never white. */
+  --mark-ink: var(--panel-solid);
+  --mark-gold: #e2a43a;
+  --mark-gold-band: #f1c262;
+  --mark-gold-recess: #a97123;
+  --mark-gold-shade: #c0842a;
+  --mark-gold-deep: #86561a;
+  --mark-gold-darkest: #5e3b10;
+  --mark-gold-light: #fbe1a0;
+  --mark-gold-spec: #fff0bc;
+  --mark-xp: var(--xp);
+  --mark-xp-deep: #8995c4;
+  --mark-xp-light: #f4f6ff;
+  --mark-ribbon: var(--text);
+  --mark-ribbon-deep: #8c919a;
+  --mark-chalk: var(--text);
+  --mark-chalk-deep: #a3a8b1;
+  --mark-chalk-light: #ffffff;
+  --mark-ochre: var(--ochre);
+  --mark-ochre-deep: #a86d22;
+  --mark-ochre-light: #ffdda3;
+  /* The transporter's light, as its beam draws it (view/effects.ts GOLD), pale enough never to read as a quest's gold. */
+  --mark-beam: #ffe7a6;
+  --mark-beam-deep: #c99a4a;
+  --mark-beam-light: #fffaea;
+  --mark-steel: #9ea4ad;
+  --mark-steel-deep: #5d626b;
+  --mark-steel-light: #d6dae0;
+  /* A magnifying glass's lens (the Adventure tag): dark glass with a cold tint, and the light it catches. */
+  --mark-glass: #3a656c;
+  --mark-glass-light: #4f9299;
+
+  --mark-elite: #ff4fc8;
+  --mark-elite-deep: #a3127a;
+  --mark-elite-light: #ffc2ef;
+  --mark-boss: #c3cbd6;
+  --mark-boss-deep: #4f5866;
+  --mark-boss-light: #ffffff;
+  --mark-earth: #3c6f93;
+  --mark-luna: #7d7e7a;
+  --mark-mars: #9c5034;
+  --mark-venus: #b49a64;
+  --mark-ceres: #64625d;
+  --mark-sun: #dc9c3e;
+  --mark-sun-glow: #f4d58a;
+  --mark-sun-heart: #fff1cf;
+  --mark-land: #91a68b;
+  --mark-ice: #d5e0df;
+  --mark-cloud: #dbe6e5;
+  --mark-mare: #484e50;
+  --mark-crater: #a1a19a;
+  --mark-world-night: #0c1723;
+  --black: #000;
+  /* A pure white for fills, strokes and mixes; text is --text, a line around a thing is --outline. */
+  --white: #fff;
+  /* The pointer's ink (ui/cursors.ts). */
+  --cursor-ink: #08090a;
+  /* What the HUD's surfaces resting over the world (Comms' casing and entry, the menu buttons' tiles, the XP bar) keep of
+     themselves, the world showing through the rest; each is whole while used. One value, so they read as one family. */
+  --hud-rest: .9;
+  --chat-rest: var(--hud-rest);
+  --disabled-fill-rest: color-mix(in srgb, var(--disabled-fill) calc(var(--hud-rest) * 100%), transparent);
+  /* Bar fills: deep, saturated colour with a slightly lighter top, so white numbers stand out; one quiet sheen. */
+  --fill-shield: linear-gradient(180deg, #45c3d6, #1691aa);
+  --fill-hostile: linear-gradient(180deg, #f2392b, #b01a10);
+  --fill-friendly: linear-gradient(180deg, #54d64e, #22922a);
+  --fill-neutral: linear-gradient(180deg, #c2dc3c, #829a14);
+  --fill-focus: linear-gradient(180deg, #ffb062, #d9741f);
+  --fill-energy: linear-gradient(180deg, #9dc761, #5c8d32);
+  --fill-cast: linear-gradient(180deg, #f1c64a, #c99212);
+  --fill-channel: linear-gradient(180deg, #45c3d6, #1691aa);
+  --fill-locked: linear-gradient(180deg, #9aa0a8, #646a72);
+  /* Starlight's bar is deeper than its XP text (--xp), as every bar fill is deep, so the white-hot gain shows on it. */
+  --fill-xp: linear-gradient(180deg, #b8c2ee, #6f7aa6);
+  --fill-resource: linear-gradient(180deg, #e3e5e9, #9599a1);
+  --fill-dim: linear-gradient(180deg, #7d828a, #50555d);
+  /* The helm's throttle ladder: thrust amber as the engine plume burns (space/effects.ts HUES) with a white-hot core;
+     Warp cobalt with an ice-white core, the blue of its plume and streaks. Amber is redder than the quest's ochre; the
+     cobalt deeper and more saturated than the shields' cyan and rare's sky blue. */
+  --fill-engine: linear-gradient(180deg, #ffa24a, #c9581a);
+  --engine-hot: #fff0d2;
+  --warp-hot: #d6e6ff;
+  --fill-warp: linear-gradient(180deg, #3f78f0, #173a8f);
+  --fill-sheen: linear-gradient(180deg, #ffffff24, #ffffff08 45%, transparent 50%, #00000038);
+  /* Floating glyphs carry tight backing; text on opaque surfaces stays plain. */
+  --halo: 0 1px 1px var(--outline), 0 0 3px #000c;
+  --ink-shadow: 0 1px 1px var(--outline), 0 0 3px #000c;
+  --readout-glow: 0 0 10px #ffbe2b33, 0 1px 2px #000;
+  --frame-glow: 0 12px 30px #0009;
+  --action-glow: 0 0 10px #e3ad2f33;
+  /* Windows carry a layered casing; controls and icons use their own lighter edges. One light, from above: what stands
+     proud (a cap, a tile, an icon, a casing) is lit along its top and dark at its foot, and what is sunk (a field, a
+     plate, a well) is dark under its top rim and lit along its foot. */
+  --frame-edge: inset 0 0 0 1px #000, inset 0 2px #202328, inset 0 -2px #5a606a, inset 0 0 0 2px #383b42, 0 1px #ffffff12;
+  --field-focus-edge: inset 0 0 0 1px #000, inset 0 0 0 2px var(--control-line-active);
+  /* A control is a cap: black outline, a faint inner rim, a lit top edge and a shaded foot, with soft light falling
+     from the top and shade rising from the foot. Pointed at, its outline lifts to steel. A window's main action wears
+     the same cap brighter, standing a little off the window. */
+  --control-edge: inset 0 0 0 1px #000, inset 0 0 0 2px #ffffff12, inset 0 2px #ffffff38, inset 0 -2px #000a, inset 0 11px 9px -7px #ffffff26, inset 0 -11px 9px -7px #00000073;
+  --control-edge-hover: inset 0 0 0 1px var(--control-line-hover), inset 0 0 0 2px #ffffff12, inset 0 2px #ffffff38, inset 0 -2px #000a, inset 0 11px 9px -7px #ffffff26, inset 0 -11px 9px -7px #00000073;
+  --control-edge-primary: inset 0 0 0 1px #000, inset 0 0 0 2px #ffffff24, inset 0 2px #ffffff4d, inset 0 -2px #000a, inset 0 12px 10px -7px #ffffff2b, inset 0 -12px 10px -7px #00000059, 0 2px 6px #0008;
+  --control-edge-gold: inset 0 0 0 1px #000, inset 0 0 0 2px var(--gold-line), inset 0 3px #ffffff12;
+  /* The front door's keys, its only buttons: a deep blue enamel cap seated in a machined steel bezel, both lit from
+     above, the bezel's top edge catching the light left of centre. A way back or aside wears a darker cap in a duller
+     bezel; a pressed cap is in its bezel's shade, and a key that can't be pressed is unlit iron. Behind each cap is a
+     lamp in the title's amber: it rises from the cap's foot as the Sun does over a limb, a bright line where it breaks.
+     A reflection drawn slanting across the whole bezel left a bright dash on its foot, which faces away from the light. */
+  --key-cap: radial-gradient(130% 120% at 50% -35%, #ffffff26, transparent 62%) padding-box, linear-gradient(#26384e, #111b29) padding-box;
+  --key-cap-quiet: radial-gradient(130% 120% at 50% -35%, #ffffff1a, transparent 62%) padding-box, linear-gradient(#19222e, #0c1219) padding-box;
+  --key-cap-down: linear-gradient(#0a0f16, #131c28) padding-box;
+  --key-cap-off: linear-gradient(#16181b, #121416) padding-box;
+  --key-steel: radial-gradient(55% 100% at 30% 0, #ffffff80, transparent 72%) border-box, linear-gradient(#ccd3dc, #a3acb9 5%, #5b636f 50%, #3a4049 95%, #1c1f24) border-box;
+  --key-steel-quiet: radial-gradient(55% 100% at 30% 0, #ffffff4d, transparent 72%) border-box, linear-gradient(#a9b1bd, #747c88 5%, #434a54 50%, #2b3037 95%, #16181c) border-box;
+  --key-steel-off: linear-gradient(#3a3e45, #24272c) border-box;
+  --key-lamp: linear-gradient(90deg, transparent 6%, #ffe2b0, transparent 94%) bottom / 100% 1px no-repeat, radial-gradient(70% 120% at 50% 108%, #ffb04ae6, #d9741f99 30%, #5c2c0a66 58%, transparent 80%);
+  --key-lamp-text: #fff5df;
+  --icon-edge: 0 0 0 1px #000, 0 -1px 0 1px #8f97a3, 0 1px 0 1px #25282d, 0 0 0 2px #4c525b;
+  --window-edge: 0 0 0 1px #000, inset 0 0 0 1px #62676f, inset 0 0 0 4px #25282e, inset 0 0 0 5px #000;
+  /* A window's casing is steel lit from above, as the front door's bezels are: bright along its top, where it catches
+     the light left of centre, mid grey down its sides and dark at its foot. */
+  --window-steel: radial-gradient(45% 70px at 28% 0, #ffffff4d, transparent 72%), linear-gradient(#a4acb8, #69717d 4px, #474d57 56px, #353a42 calc(100% - 5px), #191c20);
+  --band-edge: inset 0 1px #b0b4bd26, inset 0 -1px #000, 0 1px #44495255;
+  --strip-edge: inset 0 1px #ffffff30, inset 0 -1px #000, 0 1px #ffffff12;
+  --hud-edge: inset 0 0 0 1px var(--outline), inset 0 2px #8f97a3, inset 0 -2px #25282d, inset 0 0 0 2px #4a5059, inset 0 3px #ffffff0b;
+  --hud-icon-edge: 0 0 0 1px var(--outline), 0 -1px 0 1px #8f97a3, 0 1px 0 1px #25282d, 0 0 0 2px #4a5059;
+  --hud-text-shadow: 0 1px 1px var(--outline), 0 0 3px #000c;
+  /* A slot sinks a little: shade falling from its top inside the edge, a faint lit lip at its foot. Drawn after the
+     edge, it shows where no painting covers it. */
+  --slot-depth: inset 0 5px 6px -3px #000000c8, inset 0 -3px #ffffff0a;
+  /* A sunk well (the quest list, the arcade screen): outlined, shaded from its top, a faint lit lip below it. */
+  --well-edge: inset 0 0 0 1px var(--outline), inset 0 3px 5px #0007, 0 1px #44495266;
+  /* A native 12 px grab lane surrounds the square 4 px visual thumb. */
+  --scrollbar: 12px;
+  --control-fill: #1b1d21;
+  --control-fill-hover: #2c3036;
+  --control-fill-gold: #24221d;
+  --control-fill-primary: #4d5560;
+  --control-fill-primary-hover: #5c6572;
+  --control-height: 24px;
+  /* A row of the action bar, five tiles (bar-slot.ts BAR_COLUMNS): the XP bar under it spans this, however many it shows. */
+  --bar-width: calc(5 * var(--hud-tile) + 4 * var(--hud-tile-gap));
+  /* An ability tile and the gap between tiles; the helm's throttle ladder measures itself in them. */
+  --hud-tile: 54px;
+  --hud-tile-gap: 6px;
+  /* Content sits inside the casing; title strips stop at its five-pixel inner edge. */
+  --window-pad: 12px;
+  /* The window in the interface scale's px. settings.ts applyUiScale writes the part of the page in view; these stand in
+     on a page that never calls it. Whatever follows the window's size reads these, never a viewport unit: a phone
+     browser's bars do not shorten 100vh, and Safari 18 does not scale a viewport unit with the zoom of what it sizes. */
+  --screen-w: calc(100vw / var(--ui-scale, 1));
+  --screen-h: calc(100vh / var(--ui-scale, 1));
+  /* The display's cut-outs, rounded corners and home bar (index.html viewport-fit=cover), in the scale's px: the HUD
+     and the front door stand inside them, the world draws under them. */
+  --safe-top: calc(env(safe-area-inset-top, 0px) / var(--ui-scale, 1));
+  --safe-right: calc(env(safe-area-inset-right, 0px) / var(--ui-scale, 1));
+  --safe-bottom: calc(env(safe-area-inset-bottom, 0px) / var(--ui-scale, 1));
+  --safe-left: calc(env(safe-area-inset-left, 0px) / var(--ui-scale, 1));
+  --hairline: 1px;
+  --frame-radius: 0px;
+  --control-radius: 0px;
+  --name-tracking: .01em;
+  /* Labels are small capitals spaced wide, so they read as quiet stamps beside Oxanium names and Sofia figures. */
+  --label-tracking: .08em;
+  /* Controls speak in the names' voice: every action, tab and choice is Oxanium. */
+  --control-tracking: .02em;
+  --track-caps: var(--label-tracking);
+  --track-small: var(--label-tracking);
+  /* One stacking scale, by role; the page's three layers (markers, scene, shell) are named; the pieces of one component stack by --z-lift, local to it. A layer shared by roles (the tutorial's, a
+     confirm's) names its value once. */
+  --z-behind: -1;
+  --z-floats: 0;
+  --z-markers: 1;
+  --z-scene: 2;
+  --z-shell: 3;
+  --z-lift: 1;
+  --z-lift-2: 2;
+  --z-lift-3: 3;
+  --z-windows: 4;
+  --z-panel: 5;
+  --z-chrome: 6;
+  --z-notice: 9;
+  --z-transition: 10;
+  --z-loading: 11;
+  --z-prompt: 25;
+  --z-modal: 30;
+  --z-menu: 40;
+  --z-float: 100;
+  --z-dev: 1000;
+  --z-dev-grip: 1001;
+  --z-dev-readout: 1002;
+  --type-title: 16px;
+  --type-compact-title: 16px;
+  --type-body: 14px;
+  --type-button: 14px;
+  --type-label: 12px;
+  --type-small: 11px;
+  /* Hero moments: a place discovered or a level reached, over the world. */
+  --type-hero-kicker: 18px;
+  --type-hero-note: 22px;
+  --type-hero: 44px;
+  --type-hero-level: 60px;
+  /* The race flash: its gate over its split. The layout reserves their sum as the race row, which a run's clock shares
+     at the split's size (hud/layout.css, space/race.css). */
+  --type-flash-gate: 12px;
+  --type-flash-split: 34px;
+  --flash-split-lead: 1.1;
+  --flash-gap: 4px;
+  --flash-room: calc(var(--type-flash-gate) + var(--flash-gap) + var(--type-flash-split) * var(--flash-split-lead));
+  --font: "Sofia Sans", system-ui, sans-serif;
+  --font-heading: "Oxanium", system-ui, sans-serif;
+  --edge: var(--outline);
+  --quest: var(--ochre);
+  --chalk: var(--text);
+  --danger: var(--hostile);
+  /* Comms: one colour a channel, sender and words alike, clear of the rarity colours item receipts show in chat.
+     Gold never colours a chat line. */
+  --local: var(--text);
+  --party: #a9b2ff;
+  --global: #6fd8cf;
+  --system: #c8c3ad;
+  --terracotta: var(--hostile);
+  /* Neutral creatures: a green-yellow well toward green from the quest's amber, so a neutral name never reads as quest work. */
+  --neutral: #c8e64a;
+  /* What you have targeted in the world: the ground ring's pale cyan (view/actors.ts SELECTION_RING), not quest ochre or HUD gold. */
+  --selection: #c3e9e7;
+  /* Where a carried item would go: the selection's cyan, brightened, on every slot, tile and socket that takes it. */
+  --drop: color-mix(in srgb, var(--selection), white 20%);
+  --self: var(--text);
+  /* Your arrow on the ground map and the star map: its 24-unit mark at this many CSS px per unit, each map's --map-px
+     turning that into its own units. */
+  --map-you: 1.4;
+  --shields: var(--cyan);
+  --shield: var(--cyan);
+  /* Focus: a light apricot, lighter and softer than the hard level's orange. */
+  --focus: #ffbf80;
+  --surge: var(--focus);
+  /* Item names without a rarity colour: a cool off-white, apart from local chat's pure white. Common gear's ring is a
+     dimmer silver, so it reads as a tier above items with no rarity (consumables, decor, blueprints), which keep the rim. */
+  --common: #e8ecf2;
+  --common-edge: #9aa1ab;
+  --uncommon: var(--friendly);
+  /* Salvage: a brown bronze, below the HUD's brass and the quest's amber, clear of chat's warm-neutral system text. */
+  --salvage: #a8835a;
+  --family: var(--panel-raised);
+  --press-shift: 1px;
+  --control-transition: background-color 100ms ease-out, border-color 100ms ease-out, color 100ms ease-out, filter 100ms ease-out, box-shadow 100ms ease-out, translate 80ms ease-out;
+}
+
+:root[data-xp-colour="NEBULA"] {
+  --xp: #e586ea;
+  --mark-xp-deep: #82147e;
+  --mark-xp-light: #ffd6fb;
+  --fill-xp: linear-gradient(180deg, #c040c8, #82147e);
+}
+
+.ground-hud {
+
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  font: 400 var(--type-body)/1.4 var(--font);
+  color: var(--text);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-user-select: none;
+  user-select: none;
+
+}
+.ground-hud[data-shown] { display: block; }
+/* The same quest tracker and cross-mode guidance stay visible aboard and at the helm; the decor bar stands only aboard. */
+#hud > .ground-hud:not([data-scene="zone"]) > :not(.hud-middle, .confirm, .top-centre, .above-footer, .top-left, .hud-tracker-rail, .combat-text, .xp-bar, .decor-dock),
+#hud > .ground-hud:not([data-scene="interior"]) > .decor-dock,
+#hud > .ground-hud[data-scene="helm"] .top-left > *,
+#hud > .ground-hud:not([data-scene="zone"]) .top-centre > :not(.logout-countdown) { display: none; }
+.ground-hud :is(button, input, .panel, .slot, .loot-row, .offer-row, .reward.choice, .unit-frame, .self-bar) { pointer-events: auto; }
+.ground-hud [hidden] { display: none !important; }
+.ground-hud button { font: inherit; color: inherit; }
+.ground-hud h2, .ground-hud h3 { margin: 0; }
+.ground-hud p { margin: 0; }
+.ground-hud ul { margin: 0; padding: 0; list-style: none; }
+.ground-hud kbd {
+  display: inline-block; min-width: 18px; padding: 0 4px; border-radius: var(--control-radius); background: var(--panel-sunk);
+  box-shadow: none; color: var(--ochre); font: 600 var(--type-small)/16px var(--font); text-align: center; text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------------------------------------ plates and buttons */
+/* In flow inside the HUD's columns (the shell's own .panel is absolute, style.css). */
+.ground-hud .panel, #auth .panel { position: relative; display: flex; flex-direction: column; gap: 8px; padding: var(--window-pad); overflow: visible; }
+.ground-hud .panel:not([hidden]) { animation: hud-open 120ms ease-out; }
+@keyframes hud-open { from { opacity: 0; scale: .98; } }
+/* The title strip stays inside the five-pixel casing; names and tools share its raised band. */
+.panel-head {
+  position: relative; display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 7px;
+  margin: calc(-1 * var(--window-pad) + 5px) calc(-1 * var(--window-pad) + 5px) 0;
+}
+.panel-head h2 { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; color: var(--title-text); }
+.panel-head small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--type-label); }
+.panel-head .titles { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.panel-head .subtitle, .panel-head .greeting { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.35; }
+.count-label { color: var(--muted); font-size: var(--type-label); }
+.panel-head .count-label { margin-left: auto; }
+
+.conversation-split { display: flex; flex: 1 1 auto; gap: var(--window-pad); min-width: 0; min-height: 0; }
+.conversation-split:has(> .portrait-column:not([hidden], .item-offer-icon, .thing-picture)) { height: var(--portrait-frame-h); }
+/* A window body pins its children's height (layout.css `.hud-panel-body > *`); the split is the one that gives, so a
+   short screen trims the portrait's window rather than running out of it. */
+.hud-panel-body > .conversation-split { flex-shrink: 1; }
+/* The portrait's frame: its 202×270 painting in a thin brass ring (dark, brass, dark), inset so the ring shows. */
+:root { --portrait-w: 202px; --portrait-h: 270px; --portrait-frame-h: calc(var(--portrait-h) + 8px); }
+.portrait-column { flex: none; padding: 4px; overflow: hidden; }
+.portrait-column .painting { display: block; width: var(--portrait-w); height: var(--portrait-h); object-fit: cover;
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px var(--gold-line), 0 0 0 4px #000; }
+.portrait-column.item-offer-icon { display: grid; place-items: center; width: calc(var(--portrait-w) + 8px); padding: 16px; }
+.portrait-column.item-offer-icon .painting { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; box-shadow: none; }
+.portrait-column.thing-picture { width: 168px; }
+.portrait-column.thing-picture .painting { width: 160px; height: 160px; box-shadow: 0 0 0 1px #000, 0 0 0 3px var(--steel-line), 0 0 0 4px #000; }
+.portrait-column .monogram { display: grid; place-items: center; width: var(--portrait-w); height: var(--portrait-h); background: var(--panel-sunk); }
+.conversation-main { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.conversation-main > .offer-list { flex: 1 1 auto; min-height: 0; min-width: 0; }
+.npc-intro { display: grid; gap: 4px; min-width: 0; padding: 3px 1px 5px; }
+.npc-intro[hidden] { display: none; }
+.npc-intro .npc-greeting { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+
+.npc-intro .said-line { margin: 0; color: var(--muted); font: italic 400 var(--type-body)/1.4 var(--font); }
+.monogram { font: 700 22px/1 var(--font-heading); letter-spacing: var(--name-tracking); color: var(--text); }
+.panel-head .close {
+  flex: none; width: 22px; height: 22px; min-height: 22px; padding: 0;
+  font: 400 16px/20px var(--font);
+}
+.panel-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 0; padding-top: 7px; }
+.panel-foot .hint { flex: 1; color: var(--dim); font-size: var(--type-label); }
+.panel-foot > button { width: auto; }
+/* Window actions sit bottom-right; explicit refusals and cancellations sit bottom-left. */
+:is(.panel-foot, .feedback-actions, .friend-add-actions, .party-prompt-buttons) > :is(.secondary, .pill:not(.danger)) { order: -1; margin-right: auto; }
+/* A window whose body ends in a list or reading keeps no bar for its buttons: they stand over the scroller's foot, the
+   lines run on behind them, and each wears a halo of the window's fill so it reads over them. Where something would lie
+   under a button (layout.ts), the scroller ends in room for them, so its last line scrolls clear of them, and its
+   scrollbar stops above them. */
+:root .conversation-main > .panel-foot,
+:root .panel:has(> .hud-panel-body > [data-scroll]:last-child) > .panel-foot {
+  position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; padding: 0; pointer-events: none;
+}
+:root .panel:has(> .hud-panel-body > [data-scroll]:last-child) > .panel-foot { right: var(--window-pad); bottom: var(--window-pad); left: var(--window-pad); }
+:root :is(.conversation-main > .panel-foot, .panel:has(> .hud-panel-body > [data-scroll]:last-child) > .panel-foot) > * {
+  pointer-events: auto;
+  filter: drop-shadow(0 0 2px var(--panel-solid)) drop-shadow(0 0 3px var(--panel-solid)) drop-shadow(0 0 6px var(--panel-solid));
+}
+:root :is(.conversation-main:has(> .panel-foot) [data-scroll], .panel:has(> .panel-foot) > .hud-panel-body > [data-scroll]:last-child)[data-foot-room] {
+  padding-bottom: calc(var(--control-height) + 8px);
+}
+:root :is(.conversation-main:has(> .panel-foot) [data-scroll], .panel:has(> .panel-foot) > .hud-panel-body > [data-scroll]:last-child)[data-foot-room]::-webkit-scrollbar-track {
+  margin-bottom: calc(var(--control-height) + 8px);
+}
+.trade-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(22px, auto) auto auto; gap: 8px; }
+.trade-side { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3; gap: 8px; min-width: 0; padding: 8px; background: var(--panel-sunk); box-shadow: var(--frame-edge); }
+.trade-side[data-ready] { box-shadow: inset 0 0 0 1px var(--friendly); }
+.trade-side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+:root .trade-side .trade-side-head h3 { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--text); font: 700 14px/1.2 var(--font); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+.trade-ready { display: inline-flex; align-items: center; flex: none; gap: 3px; color: var(--friendly); font: 600 var(--type-small)/1 var(--font); }
+.trade-ready .emblem { width: 12px; height: 12px; --mark-body: currentColor; }
+.trade-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-height: 0; }
+.trade-items .slot { width: 100%; height: auto; aspect-ratio: 1; }
+/* Both offers read amount then coin in the same well; only your amount is editable. */
+.trade-credits { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; min-height: 32px; padding: 4px 6px; background: var(--well); box-shadow: var(--frame-edge); font-size: var(--type-title); }
+.trade-credits:focus-within { outline: 1px solid var(--text); outline-offset: 1px; }
+:root .trade-panel .trade-credits input { flex: 1; width: 0; min-width: 0; min-height: 0; height: 24px; margin: 0; padding: 0; background: none; box-shadow: none; outline: none; color: var(--text); font: 600 16px/1 var(--font); text-align: right; appearance: textfield; }
+.trade-credits input::-webkit-inner-spin-button, .trade-credits input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.trade-credits > .value-token { width: 100%; min-width: 0; min-height: 24px; justify-content: flex-end; white-space: normal; text-align: right; }
+.trade-credits .value-figure { min-width: 0; overflow-wrap: anywhere; }
+/* An empty list says so once, quietly, centred in the space its rows would fill; never a stray sentence at the edge.
+   It speaks in the controls' voice, as an unchosen tab does: the quest log, a shop, loot, Progress, the jukebox. */
+.ground-hud :is(p, li).empty { margin: 0; padding: 20px 8px; color: var(--dim); font: 600 var(--type-body)/1.4 var(--font-heading); letter-spacing: var(--control-tracking); text-align: center; list-style: none; }
+
+.ground-hud .primary, .ground-hud .pill, #auth .primary, #auth .pill {
+  min-height: var(--control-height); padding: 4px 8px; font-size: var(--type-button); line-height: 1.2;
+}
+
+.ground-hud .tabs, #auth .tabs { display: flex; width: 100%; gap: 4px; }
+.ground-hud .tab, #auth .tab { flex: 1 1 0; min-width: 0; min-height: var(--control-height); }
+
+/* The value token (hud/value.ts): figure then unit mark, sized small 12, body 14 or purse 16 px; red when short, at risk
+   or lost, green when gained (XP keeps its purple), a primary button's price its pale gold. */
+.value-token { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font); font-size: var(--type-body); font-weight: 600; letter-spacing: 0; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.value-token[data-size="small"] { font-size: var(--type-label); gap: .25em; }
+.value-token[data-size="purse"] { font-size: 16px; }
+/* The same E7 stamp at token sizes: calm the subpixel relief, keep its band and celestial layout. */
+.value-token .emblem-credits { --coin-detail: none; --coin-orbit-far: 1.25; --coin-orbit-near: 1.6; }
+.value-mark { display: inline-flex; flex: none; }
+/* The coin a touch over the font size, so its face matches the figures' cap height. */
+.value-mark svg { display: block; width: 1.15em; height: 1.15em; }
+.value-token[data-unit="XP"] .value-mark { color: var(--xp); font-size: .8em; font-weight: 700; letter-spacing: .06em; }
+.value-token:is([data-state="short"], [data-state="risk"], [data-state="loss"]) { color: var(--hostile); }
+.value-token[data-state="gain"] { color: var(--friendly); }
+.primary .value-token:not([data-state]) { color: inherit; }
+.value-token[data-unit="XP"][data-state="gain"] { color: var(--xp); }
+
+/* ------------------------------------------------------------------------------------------------ icons and slots */
+.glyph { display: block; width: 100%; height: 100%; }
+/* A mark (marks.ts): an unframed emblem drawn in code, square, 1em unless its place sizes it. A tinted mark's body is
+   the --mark-body its place sets, else its own --tone; its deep, shade (struck metal's shadowed bevel) and light tones
+   are mixed from that body. */
+.emblem {
+  display: inline-block; flex: none; width: 1em; height: 1em; overflow: visible; vertical-align: -.125em;
+  --tone: var(--text);
+  --mark-deep: color-mix(in srgb, var(--mark-body, var(--tone)) 58%, var(--black));
+  --mark-shade: color-mix(in srgb, var(--mark-body, var(--tone)) 82%, var(--black));
+  --mark-light: color-mix(in srgb, var(--mark-body, var(--tone)) 38%, var(--white));
+  --mark-spec: #fffdf4;
+}
+.emblem:is(.emblem-offer, .emblem-report, .emblem-objective, .emblem-pointer) { --tone: var(--quest); }
+.emblem:is(.emblem-gathering, .emblem-combat, .emblem-race) { --mark-body: var(--text); }
+.emblem:is(.emblem-hostile, .emblem-down, .emblem-combat) { --tone: var(--hostile); }
+.emblem-unknown { --tone: var(--muted); }
+.emblem-you { --tone: var(--self); }
+.emblem:is(.emblem-ping, .emblem-passive) { --tone: var(--cyan); }
+.emblem-up { --tone: var(--friendly); }
+/* The party leader's star is struck gold (ART "HUD and UI": one of gold's few exceptions): the coin's band gold, its
+   bevelled halves the coin's body gold rather than a dark mix, so at name height (7 px at 720p) it reads gold, not bronze. */
+.emblem-leader { --tone: var(--mark-gold-band); --mark-deep: var(--mark-gold); }
+.emblem-medalGold { --tone: var(--medal-gold); }
+.emblem-medalSilver { --tone: var(--medal-silver); }
+.emblem-medalBronze { --tone: var(--medal-bronze); }
+.emblem-medalNone { --tone: var(--disabled-text); }
+.stand-in { display: grid; place-items: center; width: 100%; height: 100%; padding: 16%; background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--family) 70%, var(--hover)), var(--family) 72%); }
+.stand-in.livery { padding: 6%; background: radial-gradient(circle at 50% 38%, var(--hover), var(--panel-raised) 74%); }
+.stand-in.livery svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--panel-solid) 50%, transparent)); }
+.painting { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slot {
+  position: relative; display: block; width: 44px; height: 44px; padding: 0; overflow: hidden;
+  background: var(--panel-sunk);
+}
+.slot:hover:not([data-empty]) { filter: brightness(1.12); }
+.slot .count { position: absolute; right: 3px; bottom: 2px; padding: 1px 2px; font: 700 var(--type-label)/1 var(--font); color: var(--text); -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: none; }
+.slot.small { width: 36px; height: 36px; }
+.slot.tiny { width: 24px; height: 24px; }
+[data-tone="common"] { --tone: var(--common); }
+[data-tone="uncommon"] { --tone: var(--uncommon); }
+[data-tone="rare"] { --tone: var(--rare); }
+[data-tone="epic"] { --tone: var(--epic); }
+[data-tone="legendary"] { --tone: var(--legendary); }
+[data-tone="salvage"] { --tone: var(--salvage); }
+[data-tone="quest"] { --tone: var(--quest); }
+.name[data-tone] { color: var(--tone); }
+/* A turn-in's credits and XP never break between figure and unit. */
+.receipt-amount { white-space: nowrap; }
+
+/* ------------------------------------------------------------------------------------------------ meters */
+.meter { position: relative; display: block; }
+.meter .track, .cast-bar .track, .target-cast .track { position: relative; display: block; height: 8px; overflow: hidden; }
+.meter .fill, .cast-bar .fill, .target-cast .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--fill, 0)); }
+.meter .reading, .meter .percent { position: absolute; inset: 0 8px; display: flex; align-items: center; }
+.meter .reading { justify-content: flex-start; }
+.meter .percent { justify-content: flex-end; font: 700 var(--type-body)/1 var(--font); }
+
+/* ------------------------------------------------------------------------------------------------ layout layers */
+.top-left { display: block; }
+.top-centre { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bottom-centre { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* The shared layout stands windows in its window row; fitDock closes the oldest one that cannot fit. */
+.panel-dock { display: contents; }
+.panel-dock > .panel { flex: none; }
+
+/* ------------------------------------------------------------------------------------------------ unit frames */
+.unit-frame { display: grid; align-content: start; gap: 4px; padding: 0; box-sizing: border-box; container-type: inline-size; }
+.player-frame, .target-frame { width: 100%; }
+.unit-head { display: flex; align-items: baseline; gap: 6px; min-height: 24px; }
+
+.unit-head .name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 16px/1.25 var(--font-heading); letter-spacing: var(--name-tracking); }
+/* An enemy's rank star (marks.ts) leads its name, as on its nameplate, standing a little taller than the name's capitals. */
+.unit-head > .plate-rank { align-self: center; margin-right: -2px; }
+.unit-head > .plate-rank .emblem { width: 20px; height: 20px; }
+/* The level closes the name row on its baseline, as a panel title's level does: a muted label, then the number in its difficulty tone. */
+.unit-head .level { flex: none; display: inline-flex; align-items: baseline; gap: 5px; color: var(--text); font: 700 var(--type-body)/1 var(--font); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; }
+.unit-head .level-label { font: 600 var(--type-small)/1 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted); }
+.unit-frame .meter.shields .track, .self-shields .meter .track { height: 24px; }
+.player-resources { display: grid; gap: 6px; width: 100%; min-width: 0; }
+.player-resources .meter:is(.focus, .energy) .track { height: 20px; }
+.player-resources .meter:is(.focus, .energy) .reading { justify-content: space-between; font: 700 var(--type-label)/1 var(--font); }
+.player-resources .meter:is(.focus, .energy) .percent { display: none; }
+:root .meter.energy .fill { background: var(--fill-energy); }
+:root .target-cast[data-kind="channel"] .fill { background: var(--fill-channel); }
+/* An enemy's cast reads by colour alone: the interrupt blue (as the Interrupted float) when it can be broken, neutral grey when not. */
+:root .target-cast:not([data-kind="channel"])[data-interruptible="yes"] .fill { background: var(--fill-shield); }
+:root .target-cast:not([data-kind="channel"])[data-interruptible="no"] .fill { background: var(--fill-locked); }
+.surge { display: flex; align-items: center; min-height: 20px; padding: 0 3px; color: var(--surge); }
+.surge .pips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px; }
+.surge .pip { width: 11px; height: 11px; rotate: 45deg; background: var(--panel-sunk); box-shadow: 0 0 0 1px var(--outline); transition: background-color 120ms ease-out; }
+.surge .pip[data-lit] { background: var(--surge); }
+.surge[data-full] .pip[data-lit] { outline: 1px solid var(--text); }
+.player-frame .unit-head .name { color: var(--self); }
+/* Aboard, the ship's frame stands in for the captain's; only their running Tonics and food remain. */
+.player-frame[data-aboard] > :not(.statuses) { display: none; }
+.target-frame { --reaction: var(--neutral); --reaction-fill: var(--fill-neutral); }
+.target-frame[data-disposition="hostile"] { --reaction: var(--hostile); --reaction-fill: var(--fill-hostile); }
+.target-frame[data-disposition="friendly"], .target-frame[data-disposition="player"] { --reaction: var(--friendly); --reaction-fill: var(--fill-friendly); }
+.target-frame[data-disposition="self"] { --reaction: var(--shields); --reaction-fill: var(--fill-shield); }
+.target-frame .name { color: var(--reaction); }
+:root .target-frame .meter.shields .fill { background: var(--reaction-fill); }
+.target-frame[data-tapped] .name { color: var(--dim); }
+:root .target-frame:is([data-tapped], [data-defeated]) .meter.shields .fill { background: var(--fill-dim); }
+.level[data-tone="trivial"] { color: var(--level-trivial); }
+.level[data-tone="easy"] { color: var(--friendly); }
+.level[data-tone="hard"] { color: var(--level-hard); }
+.level[data-tone="deadly"] { color: var(--hostile); }
+.cast-bar, .target-cast { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 24px; align-items: stretch; }
+.cast-bar .track, .target-cast .track { grid-area: 1 / 2; min-width: 0; height: auto; min-height: 24px; }
+.cast-art { grid-area: 1 / 1; display: block; width: 24px; height: 24px; overflow: hidden; box-shadow: var(--icon-edge); z-index: var(--z-lift); }
+.cast-art :is(img, svg) { display: block; width: 100%; height: 100%; }
+.cast-head { grid-area: 1 / 2; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; padding: 2px 8px; box-sizing: border-box; font: 700 var(--type-body)/1.2 var(--font); z-index: var(--z-lift-2); }
+.cast-name { min-width: 0; overflow-wrap: anywhere; }
+.cast-time { flex: none; }
+:is(.cast-bar, .target-cast) .fill::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: #fff5cf; box-shadow: 0 0 6px 2px #fff1b4; z-index: var(--z-lift); }
+
+.statuses { display: flex; flex-wrap: wrap; gap: 5px; }
+.statuses:empty { display: none; }
+/* Your own buffs keep one row (units.ts StatusRow): crowded, the chips shrink from 30 px to 22 px to share it, and past
+   that the "+N" chip holds what folds. */
+.statuses[data-one-row] { flex-wrap: nowrap; container-type: inline-size; }
+.statuses[data-one-row] > .status { --chip: clamp(22px, calc((100cqw - (var(--chips) - 1) * 5px) / var(--chips) - .5px), 30px); }
+:root .status[data-harmful] .art { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--hostile); }
+/* Foods are the long boons: an ochre ring tells them from short buffs. */
+:root .status[data-food] .art { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--ochre); }
+.status { position: relative; display: grid; justify-items: center; width: var(--chip, 30px); }
+.status .art { position: relative; display: block; width: var(--chip, 30px); height: var(--chip, 30px); overflow: hidden; }
+.status .art > .emblem { display: block; width: 100%; height: 100%; padding: 16%; }
+.status .drain { position: absolute; top: 0; left: 0; width: var(--chip, 30px); height: var(--chip, 30px); background: conic-gradient(transparent calc(var(--left, 1) * 1turn), var(--panel) 0); pointer-events: none; }
+.status .time { position: absolute; bottom: 1px; right: 2px; font: 700 var(--type-small)/1.3 var(--font); color: var(--text); }
+:root .status-more .art { display: grid; place-items: center; background: var(--panel-sunk); box-shadow: 0 0 0 1px var(--outline); font: 700 var(--type-label)/1 var(--font); color: var(--text); }
+.status[data-ending] .art { animation: hud-blink 600ms steps(2) infinite; }
+@keyframes hud-blink { 50% { opacity: .45; } }
+
+/* ------------------------------------------------------------------------------------------------ ability bar */
+.hud-bar { --tile: var(--hud-tile); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.hud-bar[data-family="ballistic"] { --family: var(--panel-raised); }
+.hud-bar[data-family="plasma"] { --family: var(--panel-raised); }
+/* Rows stack from the bottom up (bar-slot.ts barRows), so revealing an upper row never moves the number keys' rows. */
+.bar-row { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tiles { display: flex; gap: var(--hud-tile-gap); }
+.tile {
+  position: relative; width: var(--tile); height: var(--tile); padding: 0; overflow: hidden;
+  background: var(--family); pointer-events: auto;
+  transition: box-shadow 120ms ease-out, filter 120ms ease-out;
+}
+.tile .art { position: absolute; inset: 0; display: block; overflow: hidden; }
+/* Only the unelapsed wedge dims the painting; the revealed portion keeps its ready appearance. */
+.tile .sweep, .bag-grid .sweep { position: absolute; inset: 0; background: conic-gradient(transparent calc((1 - var(--sweep, 0)) * 1turn), rgb(0 0 0 / .62) 0); pointer-events: none; }
+.tile .count, .bag-grid .cooldown-count { position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: var(--z-lift-2); width: max-content; font: 700 25px/1 var(--font); color: var(--text); -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 1px 1px var(--outline); pointer-events: none; }
+.tile .count:empty, .bag-grid .cooldown-count:empty { display: none; }
+.tile kbd { position: absolute; top: 4px; left: 4px; z-index: var(--z-lift-3); }
+:root .tile:is([data-short], [data-out-of-range]) kbd { color: var(--hostile); }
+.tile:hover { filter: brightness(1.15); }
+.tile[data-off-cycle]::before { content: ""; position: absolute; top: 0; right: 0; z-index: var(--z-lift); border: 7px solid transparent; border-top-color: var(--shields); border-right-color: var(--shields); border-top-right-radius: 5px; }
+/* Mouselook's clicks are the first two ability keys (scenes/game.ts): while it steers, those tiles wear the mouse button
+   that presses them, in the corner their key leaves free, on foot and at the helm. The build catalog has no such tiles. */
+:root[data-mouselook] .hud-bar .tiles[data-row="0"] > .tile:nth-child(-n+2)::after { content: ""; position: absolute; left: 3px; bottom: 3px; z-index: var(--z-lift-3); width: 16px; height: 20px; pointer-events: none;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Crect x='1.5' y='1.5' width='13' height='17' rx='6.5' fill='%2314161a' stroke='%230b0c0f' stroke-width='3'/%3E%3Cpath d='M8 1.5V8.5H1.5V8A6.5 6.5 0 0 1 8 1.5Z' fill='%23f2f2f2'/%3E%3Cpath d='M8 1.5V8.5M1.5 8.5H14.5' stroke='%23f2f2f2' stroke-width='1.3' fill='none'/%3E%3Crect x='1.5' y='1.5' width='13' height='17' rx='6.5' fill='none' stroke='%23f2f2f2' stroke-width='1.3'/%3E%3C/svg%3E"); }
+:root[data-mouselook] .hud-bar .tiles[data-row="0"] > .tile:nth-child(2)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Crect x='1.5' y='1.5' width='13' height='17' rx='6.5' fill='%2314161a' stroke='%230b0c0f' stroke-width='3'/%3E%3Cpath d='M8 1.5V8.5H14.5V8A6.5 6.5 0 0 0 8 1.5Z' fill='%23f2f2f2'/%3E%3Cpath d='M8 1.5V8.5M1.5 8.5H14.5' stroke='%23f2f2f2' stroke-width='1.3' fill='none'/%3E%3Crect x='1.5' y='1.5' width='13' height='17' rx='6.5' fill='none' stroke='%23f2f2f2' stroke-width='1.3'/%3E%3C/svg%3E"); }
+.tile[data-state="blocked"] .art { filter: saturate(.45) brightness(.38); }
+.tile[data-state="queued"] .art { filter: brightness(1.2); }
+.tile[data-short] .art { filter: saturate(.65) brightness(.7); }
+.tile[data-short] .art::after { content: ""; position: absolute; inset: 0; background: #4daaff; opacity: .6; mix-blend-mode: color; }
+.tile[data-state="blocked"][data-short] .art { filter: saturate(.65) brightness(.5); }
+/* A consumable's count in the bags sits bottom-right; an emptied stack keeps its slot, dimmed, until restocked or
+   dragged off. */
+.tile .stack { position: absolute; right: 3px; bottom: 3px; z-index: var(--z-lift-2); min-width: 15px; padding: 2px 3px; background: var(--well); color: var(--text); font: 700 var(--type-label)/1 var(--font); text-align: center; -webkit-text-stroke: 0; text-shadow: none; }
+.tile .stack:empty { display: none; }
+.tile[data-unavailable] .art { filter: var(--disabled-art); }
+/* Empty slots are drawn only while something is dragged onto the bar (bar.ts): faint drop targets. */
+.tile[data-empty] { background: color-mix(in srgb, var(--panel-sunk) 45%, transparent); box-shadow: inset 0 0 0 1px var(--frame); }
+.tile[data-empty]:hover { filter: none; }
+
+.xp-bar { --slant: 8px; position: relative; width: 100%; min-width: 300px; pointer-events: auto; transition: opacity 120ms ease-out; }
+/* Resting (no XP for a while, chrome.ts XpBar): faded out slowly, back at once while pointed at or on the next gain. */
+.xp-bar[data-resting]:not(:hover) { opacity: 0; transition: opacity 2s ease-in-out; }
+/* Include the gap above and the footer below without moving the track or stealing ability hits. */
+.xp-bar::before { content: ""; position: absolute; inset: -8px 0 -20px; }
+
+.xp-bar .frame { display: block; opacity: var(--hud-rest); transition: opacity 120ms ease-out; box-shadow: var(--hud-icon-edge); }
+.xp-bar:hover .frame { opacity: 1; }
+.xp-bar .track { position: relative; display: block; height: 16px; overflow: hidden; background: var(--well); }
+/* The fill's leading edge is cut on the diagonal, its middle at the fraction across a run widened by the slant, so an
+   empty bar shows no fill and a full one no gap (chrome.ts XpBar animates the same cut). */
+.xp-bar .fill { position: absolute; inset: 0;
+  clip-path: polygon(0 0, calc(var(--fill, 0) * (100% + var(--slant))) 0, calc(var(--fill, 0) * (100% + var(--slant)) - var(--slant)) 100%, 0 100%); }
+.xp-bar :is(.gain, .burst, .flare) { position: absolute; pointer-events: none; }
+/* XP just earned, white-hot over the pale fill it joined, cooling to it (chrome.ts XpBar); placed on the fill's run and
+   skewed to its leading edge's diagonal (atan of the 8 px slant over the 16 px height). */
+.xp-bar .gain { top: 0; bottom: 0; left: calc(var(--from, 0) * (100% + var(--slant)) - var(--slant) / 2);
+  width: calc((var(--to, 0) - var(--from, 0)) * (100% + var(--slant))); min-width: 2px;
+  transform: skewX(-26.57deg); opacity: 0; background: #fff; box-shadow: 0 0 10px 3px #fff; }
+/* A level reached: the whole bar bursts in the headline's gold and glows past its edges. */
+.xp-bar .burst { inset: 0; filter: drop-shadow(0 0 6px #ffc851c0) drop-shadow(0 0 16px #ffc85166); }
+.xp-bar .flare { inset: 0; opacity: 0; background: linear-gradient(180deg, #fffaea, #ffc851); }
+/* Shown while pointed at, in the unit frames' bar text (style.css .meter .reading). */
+.xp-bar .reading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 8px; font: 700 var(--type-body)/1 var(--font); color: var(--text); white-space: nowrap;
+  -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 1px 1px var(--outline); opacity: 0; transition: opacity 120ms ease-out; pointer-events: none; }
+.xp-bar:hover .reading { opacity: 1; }
+
+.cast-bar { width: 300px; }
+
+.interact-prompt { display: inline-flex; align-items: center; gap: 9px; min-height: 34px; padding: 4px 6px; font: 500 var(--type-body)/1 var(--font); color: var(--text); text-align: center; }
+.interact-prompt kbd { min-width: 24px; line-height: 22px; font-size: var(--type-label); }
+/* Build mode's key line, in the prompts' place and voice: each key that acts now, then what it does. */
+.build-keys { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 20px; min-height: 34px; padding: 4px 6px; color: var(--text); line-height: 1; pointer-events: none; }
+.build-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.build-keys kbd { min-width: 24px; line-height: 22px; font-size: var(--type-label); }
+
+/* ------------------------------------------------------------------------------------------------ tracker */
+/* On the screen's right edge, so its words hug that edge: titles right-aligned, and under each its objectives as one
+   block against that edge, read from a column of diamonds, a wrapped line hanging under its first and running out to
+   the edge before it breaks (balanced, its short lines left a gap there). Each line set against the edge by itself
+   put every diamond at a different place, and the list was slow to scan. */
+.quest-tracker { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; text-align: right; }
+.quest-tracker > * { flex: none; }
+.tracker-ready { color: var(--friendly); font-size: var(--type-label); }
+.tracked strong { display: block; font: 700 var(--type-compact-title)/1.3 var(--font-heading); letter-spacing: var(--name-tracking); color: var(--quest); overflow-wrap: anywhere; text-wrap: balance; }
+.tracked ul { display: grid; gap: 2px; width: fit-content; max-width: 100%; margin: 3px 0 0 auto; text-align: left; }
+.tracked li { display: grid; grid-template-columns: auto minmax(0, 1fr); font-size: var(--type-body); color: var(--text); overflow-wrap: anywhere; }
+.tracked li::before { content: ""; width: 5px; height: 5px; margin: calc(.5lh - 2.5px) 7px 0 2px; rotate: 45deg; background: var(--muted); }
+.tracked li.done { color: var(--dim); }
+.tracked li.done::before { background: var(--friendly); }
+.tracked.ready strong { color: var(--friendly); }
+.tracker-more { font-size: var(--type-body); color: var(--muted); }
+
+/* ------------------------------------------------------------------------------------------------ tooltip */
+.hud-tip { position: fixed; z-index: var(--z-float); zoom: var(--ui-scale, 1); box-sizing: border-box; width: max-content; max-width: 320px; min-width: 0; padding: 10px; display: grid; grid-auto-rows: max-content; align-content: start; gap: 3px; overflow: visible; pointer-events: none; font: 400 var(--type-body)/1.4 var(--font); color: var(--text); }
+.hud-tip-comparisons { position: fixed; z-index: var(--z-float); zoom: var(--ui-scale, 1); display: grid; grid-template-columns: repeat(var(--tip-columns, 1), minmax(0, 1fr)); align-items: start; gap: 8px; width: max-content; pointer-events: none; }
+.hud-tip-comparisons > .hud-tip { position: relative; zoom: 1; width: 100%; max-width: none; }
+.tip-head { display: flex; align-items: center; gap: 6px; margin: -5px -5px 5px; padding: 6px; }
+:root .hud-tip > .tip-head:only-child { margin-bottom: -5px; }
+.tip-icon { flex: none; width: 36px; height: 36px; overflow: hidden; }
+/* Trimmed to its capitals, as panel titles are, so a title-only hint centres in its strip. */
+.tip-title { min-width: 0; overflow-wrap: anywhere; text-box: trim-both cap alphabetic; }
+.tip-body { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 3px 10px; }
+.tip-body > .tip-line { grid-column: 1 / -1; }
+.tip-body > .tip-line:nth-child(-n+3) { grid-column: 1; }
+.tip-equipment { grid-column: 2; grid-row: 1 / span 2; display: grid; align-content: start; gap: 3px; text-align: right; white-space: nowrap; line-height: 1.35; }
+.tip-line { display: flex; justify-content: space-between; gap: 10px; min-width: 0; overflow-wrap: anywhere; font-size: var(--type-body); line-height: 1.35; }
+.tip-line > .tip-text { min-width: 0; }
+.tip-line > .right { flex: none; white-space: nowrap; text-align: right; }
+.tip-value { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px; min-width: 0; }
+.tone-common { color: var(--common); }
+.tone-uncommon { color: var(--uncommon); }
+.tone-rare { color: var(--rare); }
+.tone-epic { color: var(--epic); }
+.tone-legendary { color: var(--legendary); }
+.tone-salvage { color: var(--salvage); }
+.tone-muted { color: var(--muted); }
+.tone-caption { color: var(--muted); font-style: italic; margin-bottom: 4px; }
+.tone-good { color: var(--uncommon); }
+.tone-bad { color: var(--hostile); }
+.tone-accent { color: var(--text); font-weight: 600; margin-top: 4px; }
+/* A heading over a group of lines (a weapon's abilities) speaks as a window's section labels do, so it never reads as
+   one of the lines under it. */
+.tone-heading { margin-top: 6px; color: var(--muted); font: 700 var(--type-small)/1.3 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; }
+.tone-ability { color: var(--text); font-weight: 600; }
+.tone-capped { color: var(--gold-text); font-weight: 600; }
+.tone-flavor { color: var(--muted); font-style: italic; margin-top: 4px; }
+/* A world tip's name wears its nameplate's colour (hud/plate.css); an objective it serves, the quest's. */
+.tone-contact { color: var(--ochre); }
+.tone-hostile { color: var(--hostile); }
+.tone-neutral { color: var(--neutral); }
+.tone-quest { color: var(--quest); }
+/* Food and drink, ochre as their chips are ringed. */
+.tone-food { color: var(--ochre); }
+
+/* ------------------------------------------------------------------------------------------------ bags */
+.bags-panel { gap: 8px; height: fit-content; container: inventory / inline-size; }
+.bags-panel .panel-head { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+/* Credits over risk, always stacked: risk changes while looting, and a side-by-side row would reflow as it grows. */
+.bag-stats { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; font-size: var(--type-body); }
+.bag-sockets { display: flex; flex: none; gap: 4px; margin-left: auto; }
+.bag-sockets .slot { width: 38px; height: 38px; }
+.bag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; min-width: 0; }
+.bag-grid .sweep { inset: 2px; }
+.bag-grid .cooldown-count { top: 40%; font-size: 20px; }
+.bag-grid .count { z-index: var(--z-lift-3); }
+.bags-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+/* The purse token, then muted tracked capitals beside their figures: capitals and lining figures share one cap line and baseline. */
+.bag-stats > span { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.bag-stats .bag-label { color: var(--muted); font-weight: 700; letter-spacing: var(--label-tracking); text-transform: uppercase; }
+.bag-stats .salvage .bag-value { color: var(--hostile); }
+.bag-stats .bag-value { color: var(--text); font-weight: 600; }
+/* One flat board, with the character window's rarity edges and stronger hover. */
+:root .hud-layout .bags-panel .slot { background: var(--panel-sunk); box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--gear-edge, var(--rim)); }
+.bags-panel .slot[data-tone="common"] { --gear-edge: var(--common-edge); }
+.bags-panel .slot[data-tone="uncommon"] { --gear-edge: var(--uncommon); }
+.bags-panel .slot[data-tone="rare"] { --gear-edge: var(--rare); }
+.bags-panel .slot[data-tone="epic"] { --gear-edge: var(--epic); }
+.bags-panel .slot[data-tone="legendary"] { --gear-edge: var(--legendary); }
+.bags-panel .slot[data-quest] { --gear-edge: var(--ochre); }
+.bags-panel .slot > :is(.painting, .stand-in) { padding: 2px; }
+:root .bags-panel .slot:is(:hover, [data-tooltip-source]):not([data-empty]) { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 3px color-mix(in srgb, var(--gear-edge, var(--rim)), var(--white) 25%); filter: brightness(1.14); }
+:root .bags-panel .slot:focus-visible { outline: 1px solid var(--white); outline-offset: -5px; }
+:root .bags-panel .slot[data-empty] { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--rule), var(--slot-depth); }
+.bags-panel .slot[data-salvage] { --gear-edge: var(--salvage); }
+/* An empty slot's silhouette (marks.ts `slot*`), dim and sized to its tile: the bag sockets' and the character's gear tiles'. */
+.empty-mark { position: absolute; inset: 0; margin: auto; width: 50%; height: 50%; opacity: .6; pointer-events: none; --mark-body: var(--dim); }
+
+/* ------------------------------------------------------------------------------------------------ completion */
+/* A bound ledger: category tabs stay beside an independently scrolling reading pane. */
+.panel-dock > .completion-panel { gap: 8px; }
+.completion-book { display: grid; grid-template-columns: 156px minmax(0, 1fr); flex: 1 1 auto; min-height: 0; min-width: 0; gap: 12px; }
+.completion-sidebar { display: flex; flex-direction: column; gap: 4px; min-height: 0; padding-right: 8px; }
+:root .ground-hud button.completion-category { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 6px; flex: none; min-height: 48px; padding: 6px 8px; text-align: left; background: var(--panel-sunk); box-shadow: inset 0 0 0 1px var(--rule); color: var(--muted); }
+:root .ground-hud button.completion-category[aria-selected="true"] { color: var(--gold-text); background: var(--control-fill-gold); box-shadow: var(--control-edge-gold); }
+:root .ground-hud button.completion-category:hover:not([aria-selected="true"]) { color: var(--text); box-shadow: inset 0 0 0 1px var(--control-line-hover); }
+.completion-category > .emblem { grid-row: 1 / 3; align-self: center; width: 22px; height: 22px; --mark-body: currentColor; }
+.completion-label { min-width: 0; font-size: var(--type-body); line-height: 1.2; overflow-wrap: anywhere; }
+.completion-nav-count { grid-column: 2; color: var(--muted); font-family: var(--font); font-size: var(--type-label); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.completion-reading { display: flex; flex-direction: column; min-width: 0; min-height: 0; gap: 8px; }
+.completion-page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding-bottom: 4px; }
+.completion-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; padding: 6px 8px; background: var(--panel-sunk); border: 1px solid var(--rule); }
+.completion-heading { color: var(--text); font-size: var(--type-title); }
+.completion-count { flex: none; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: var(--type-body); }
+.completion-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 8px; }
+.completion-body > * { flex: none; }
+.completion-body h4 { min-width: 0; margin: 0; font-size: var(--type-body); font-weight: 700; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+.completion-highlights, .completion-group { display: grid; gap: 4px; min-width: 0; }
+.completion-entries { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; gap: 4px; }
+.completion-entry { display: grid; grid-template-columns: 36px minmax(0, 1fr) 18px; align-items: center; gap: 10px; min-width: 0; padding: 8px; background: var(--panel-sunk); }
+.completion-icon { display: grid; place-items: center; width: 36px; height: 36px; position: relative; background: var(--panel-sunk); box-shadow: var(--frame-edge); }
+.completion-icon > :is(.painting, .stand-in) { width: 100%; height: 100%; object-fit: contain; }
+.completion-icon > .emblem { width: 26px; height: 26px; --mark-body: var(--muted); }
+.completion-entry-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.completion-entry-copy strong { color: var(--text); font-size: var(--type-body); line-height: 1.25; }
+.completion-detail, .completion-date, .completion-none { color: var(--muted); font-size: var(--type-label); line-height: 1.4; }
+.completion-none { margin: 0; }
+.completion-tick { display: grid; place-items: center; width: 18px; height: 18px; }
+.completion-tick > .emblem { width: 18px; height: 18px; --mark-body: var(--gold-text); }
+.completion-entry[data-missing] { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.completion-entry[data-missing] .completion-entry-copy strong { color: var(--muted); font-weight: 400; }
+.completion-entry[data-missing] .completion-icon > * { filter: grayscale(1); opacity: 0.45; }
+:root .ground-hud button.completion-missing { flex: none; padding: 2px 10px; min-height: 26px; font-size: var(--type-label); }
+
+/* ------------------------------------------------------------------------------------------------ destinations */
+/* The transporter and station window share one stack of wide, authored paintings, with one always-visible name. */
+.panel-dock > .transporter-panel { gap: 8px; height: fit-content; }
+.destinations { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+/* Each destination list scrolls independently while keeping its refusal in view. */
+:root .hud-layout .transporter-panel > .hud-panel-body > .destinations { flex: 1 1 auto; }
+.destination-reason { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.4; }
+.destination-list { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; min-height: 0; max-height: 360px; margin: 0; padding: 0; list-style: none; }
+.destination-tile {
+  position: relative; display: block; width: 100%; aspect-ratio: 4; min-height: 88px; padding: 0; border: 0; overflow: hidden;
+  background: var(--panel-sunk); text-align: left;
+}
+.destination-art { position: absolute; inset: 0; pointer-events: none; }
+.destination-art > .painting { width: 100%; height: 100%; object-fit: cover; }
+/* The edge draws inside the tile, over its painting, so a scrolling list never clips it. */
+.destination-tile::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--rim); pointer-events: none; }
+.destination-label {
+  position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 22px 12px 10px; pointer-events: none;
+  color: var(--text); background: linear-gradient(transparent, #000e); text-shadow: var(--halo);
+}
+.destination-name { font: 700 var(--type-title)/1.2 var(--font-heading); letter-spacing: var(--name-tracking); overflow-wrap: anywhere; }
+.destination-tile:is(:hover, :focus-visible):not([aria-disabled="true"])::after { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 3px var(--control-line-hover); }
+.destination-tile:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+.destination-tile:is(:hover, :focus-visible):not([aria-disabled="true"]) > .destination-art { filter: brightness(1.12); }
+.destination-tile[aria-disabled="true"] > .destination-art { filter: var(--disabled-art); }
+
+/* ------------------------------------------------------------------------------------------------ icon grids, shops and loot */
+/* Inventory and other icon-only collections keep their compact cells; shops use named rows below. */
+.item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); align-content: start; gap: 8px 4px; min-width: 0; margin: 0; padding: 2px; list-style: none; }
+:root .hud-layout .item-cell { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; min-height: 0; padding: 2px 0; font-size: var(--type-label); text-align: center; }
+:root .hud-layout .item-cell > .slot { flex: none; width: 44px; height: 44px; pointer-events: none; }
+:root .hud-layout .item-cell .credits { gap: 3px; font-size: var(--type-label); line-height: 16px; color: var(--text); }
+:root .hud-layout .item-cell .credits::before { width: 12px; height: 12px; }
+:root .hud-layout .item-cell[data-short] .credits { color: var(--hostile); }
+.item-grid > .empty { grid-column: 1 / -1; }
+.item-marker { color: var(--muted); font-size: var(--type-small); line-height: 16px; }
+.shop-stock { display: grid; gap: 2px; min-width: 0; margin: 0; padding: 2px; list-style: none; }
+:root .hud-layout .shop-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 90px; align-items: center; justify-items: stretch; gap: 8px; min-width: 0; width: 100%; padding: 5px 6px; font-size: var(--type-button); text-align: left; }
+.shop-row > .slot { width: 40px; height: 40px; pointer-events: none; }
+.shop-row .name { font-family: var(--font-heading); font-weight: 700; letter-spacing: var(--name-tracking); line-height: 1.25; overflow-wrap: anywhere; }
+.shop-row .reward-line { font-size: var(--type-label); }
+.shop-price { display: grid; justify-items: end; gap: 2px; min-width: 0; text-align: right; }
+.shop-price .value-token { max-width: 100%; }
+.shop-restriction { color: var(--hostile); font-size: var(--type-label); line-height: 1.3; overflow-wrap: anywhere; }
+.shop-unlocked { color: var(--muted); font-size: var(--type-label); line-height: 1.3; }
+.shop-row:is(:hover, :focus-visible) { background: var(--well); }
+.shop-row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.offer-list { display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 0; }
+.offer-list > .greeting { margin: 0; padding: 0 4px; color: var(--muted); font-size: var(--type-body); }
+
+/* ------------------------------------------------------------------------------------------------ dialog, quest log */
+.speech { font-size: var(--type-body); line-height: 1.55; color: var(--text); }
+.dialog-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+:root .dialog-panel .quest-name { margin: 0; font-size: var(--type-compact-title); overflow-wrap: anywhere; }
+.npc-quest-detail { display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.npc-quest-detail > :not(.quest-sections) { flex: none; margin: 0; }
+.dialog-panel .npc-intro { flex: none; }
+/* What the captain sees at a thing they worked: plain body text beside its picture, read as a person's answer is. */
+.dialog-panel .look-line { flex: none; margin: 2px 0 4px; color: var(--text);
+  font: 400 var(--type-body)/1.55 var(--font); white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere; }
+:is(.dialog-panel, .questlog-panel) .quest-section-content { display: grid; align-content: start; flex: 1 1 auto; gap: 8px; min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+/* Merchant categories use the same open section rhythm as quest dialogue, not nested window boxes. */
+.quest-section, .offer-group { display: grid; gap: 4px; min-width: 0; }
+.quest-section > * { margin: 0; }
+:is(.dialog-panel, .questlog-panel) .quest-section-content > * { margin: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+:is(.dialog-panel, .questlog-panel) .quest-section-content :is(.speech, .quest-step) { font-size: var(--type-body); line-height: 1.5; }
+:is(.dialog-panel, .questlog-panel) .speech { white-space: pre-line; }
+/* Natural prose and short quest lines keep authored spaces; layout adjusts tracking only for short final lines. */
+.speech { text-wrap: pretty; }
+:is(.dialog-panel, .questlog-panel) :is(.quest-step, .quest-name) { text-wrap: pretty; }
+:is(.dialog-panel, .questlog-panel) .quest-step { position: relative; margin: 0; padding-left: 16px; color: var(--text); }
+:is(.dialog-panel, .questlog-panel) .quest-step::before { content: ""; position: absolute; top: .55em; left: 2px; width: 6px; height: 6px; rotate: 45deg; background: var(--quest); }
+:is(.dialog-panel, .questlog-panel) .quest-step.done::before { background: var(--friendly); }
+/* A finished step in the log: short, dimmed and ticked (a code-drawn check), above the current step. */
+:is(.dialog-panel, .questlog-panel) .quest-step.past { color: var(--dim); font-size: var(--type-label); line-height: 1.4; }
+:is(.dialog-panel, .questlog-panel) .quest-step.past::before { top: .2em; left: 3px; width: 3px; height: 7px; rotate: 45deg; background: none; border: solid var(--friendly); border-width: 0 2px 2px 0; }
+:is(.dialog-panel, .questlog-panel) .quest-reward-group { display: grid; align-content: start; gap: 4px; }
+.dialog-actions { display: flex; align-items: stretch; gap: 4px; }
+.dialog-actions > button { min-width: 80px; }
+.dialog-actions > .primary { margin-left: auto; }
+.item-offer-icon .stand-in { width: 100%; height: 100%; }
+
+.topic-list { display: grid; align-content: start; gap: 2px; }
+.dialog-panel .topic { display: block; width: 100%; min-height: 28px; padding: 4px 8px; border: 0; background: none; box-shadow: none; color: var(--text); font: 500 var(--type-body)/1.4 var(--font); text-align: left; }
+.dialog-panel .topic:hover { background: var(--row-hover); }
+.dialog-panel .topic::before { content: "\203A"; margin-right: 8px; color: var(--ochre); font-weight: 700; }
+/* A choice the number keys say is numbered by its key in the chevron's place (quests.ts DialogPanel `choose`). */
+.dialog-panel .topic:has(> .choice-key)::before { content: none; }
+.dialog-panel .choice-key { margin-right: 8px; color: var(--ochre); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dialog-panel .menu-entry .choice-key { margin-right: 0; }
+.dialog-panel .topic.menu-entry { display: flex; align-items: center; gap: 8px; }
+.dialog-panel .topic.menu-entry::before { content: none; }
+.dialog-panel .menu-entry .menu-mark { display: grid; flex: none; place-items: center; width: 16px; font-size: 16px; }
+.dialog-panel .menu-entry[data-entry="PROGRESS"] .menu-mark { --mark-body: var(--muted); }
+.dialog-panel .menu-entry .quest-title { min-width: 0; overflow-wrap: anywhere; }
+.dialog-panel .menu-entry .quest-level { flex: none; margin-left: auto; font-size: var(--type-label); }
+.quest-tag { margin-right: 6px; }
+.quest-tag > .emblem { width: 1.35em; height: 1.35em; vertical-align: -.3em; }
+.quest-name { color: var(--ochre); }
+[data-work="QUEST"] { --work-color: var(--quest); }
+.quest-name[data-work], [data-work] .quest-name, .tracked[data-work] strong { color: var(--work-color); }
+/* Quest rewards (ART "Quest rewards"): XP and credits as two value tokens, then a row per reward: icon, name, one key line. */
+.earnings { display: flex; flex-wrap: wrap; gap: 8px; }
+.choose { color: var(--muted); font-size: var(--type-body); }
+.reward-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+/* A reward row, and a loot row like it (loot.ts): icon, name, one brief line of what kind of thing it is. */
+:is(.reward, .loot-row) { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 8px 4px 4px; font-size: var(--type-body); }
+:is(.reward, .loot-row) > .slot { flex: none; width: 40px; height: 40px; }
+.reward-text { display: grid; gap: 2px; min-width: 0; }
+:is(.reward, .loot-row) .name { font-family: var(--font-heading); font-weight: 700; letter-spacing: var(--name-tracking); line-height: 1.25; overflow-wrap: anywhere; }
+.reward-line { color: var(--muted); font: 400 var(--type-label)/1.3 var(--font); letter-spacing: 0; }
+:is(.reward, .loot-row):focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.loot-list { display: grid; align-content: start; gap: 2px; min-width: 0; }
+/* A sum of credits as a choice: the coin is its tile. */
+.slot.credit-tile { display: grid; place-items: center; padding: 0; }
+.slot.credit-tile svg { display: block; width: 100%; height: 100%; }
+.questlog-panel .log-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; min-height: 0; }
+/* The well stands round the list, so the list's faded scroll edges (style.css) fade its rows and not the well. */
+.questlog-panel .log-well { display: flex; flex: 0 0 auto; flex-direction: column; min-height: 0; max-height: min(190px, calc(var(--hud-dock-room, var(--screen-h)) * .35)); background: var(--well); box-shadow: var(--well-edge); }
+.questlog-panel .log-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0; }
+/* The list keeps no empty scroll lane: a short list's rows reach the well's right edge as they do its left. */
+:root .questlog-panel .log-list[data-scroll] { scrollbar-gutter: auto; }
+/* A quest row is a line of the well, as a friend is, the only surface that lights: its name selects it (shift-click
+   tracks it), and every action on it is at the window's foot. Rows run edge to edge, so the chosen one's gold frame is
+   the well's own width, and the name starts where the briefing's text does below. Only ready work carries a mark, the
+   turn-in "?"; work under way carries none. Its level stands at its end, every row's in one column: the chosen row is
+   the title of the pane below. Its button wears no control chrome (style.css exempts .log-row-button). */
+.log-row { display: flex; align-items: center; min-width: 0; padding: 0 9px; font: 500 var(--type-body)/1.35 var(--font); color: var(--text); }
+.log-row:hover { background: var(--row-hover); }
+.log-row[aria-current="true"] { background: var(--control-fill-gold); box-shadow: var(--control-edge-gold); color: var(--gold-text); }
+.log-row-button { min-height: 32px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; }
+.log-row-select { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 0; }
+.log-row-title { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; font-family: var(--font-heading); font-weight: 700; letter-spacing: var(--name-tracking); }
+.log-row[data-watched="false"] .log-row-title { opacity: .6; }
+
+.log-party { flex: none; color: var(--muted); font-weight: 400; }
+.log-mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; font-size: 15px; color: var(--quest); --mark-body: currentColor; }
+
+.log-row .quest-level { display: flex; align-items: center; gap: 5px; }
+.log-row .quest-tag { flex: none; margin: 0; line-height: 0; }
+.log-row .quest-tag > .emblem-adventure { margin-inline: calc(-.1 * 1.35em); }
+.log-row .quest-tag > .emblem-social { margin-inline: calc(-.067 * 1.35em) calc(-.075 * 1.35em); }
+.log-row .log-mark { width: auto; }
+.log-row .log-mark > .emblem { margin-inline: -.233em -.225em; }
+.log-row .quest-level-number { flex: none; text-align: right; font: 400 var(--type-body)/1.35 var(--font); letter-spacing: normal; }
+/* The pane's text scrolls in the pane's own edge, its padding inside the scroller: the pane's bar then stands in the
+   lane the list's bar stands in above it. Held in by the pane's padding, the two bars stood 9 px apart. */
+.questlog-panel .log-detail { display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; background: #111316; box-shadow: inset 0 0 0 1px var(--outline), inset 0 1px #747b8626; }
+.questlog-panel .log-detail > .quest-sections { padding: 9px 0 9px 9px; }
+/* An empty log is its well alone, the whole window's width, holding the line every empty list shows. */
+.questlog-panel .log-body:has(> .log-detail[hidden]) > .log-well { flex: 1 1 auto; max-height: none; }
+.questlog-panel .log-list > .empty { padding-block: 36px; }
+/* A quest's level stands at the end of its row (a conversation's title, a log's row), right-aligned as an item tooltip's level. */
+.dialog-panel .quest-name { display: flex; align-items: baseline; gap: 10px; }
+.quest-name > .quest-title { min-width: 0; }
+.quest-level { flex: none; font: 400 var(--type-body)/1.35 var(--font); letter-spacing: normal; white-space: nowrap; }
+.quest-name > .quest-level { margin-left: auto; }
+.quest-level[data-tone="even"] { color: var(--text); }
+@container (min-width: 600px) {
+  .questlog-panel .log-body { flex-direction: row; }
+  .questlog-panel .log-well { flex: 0 0 210px; max-height: none; }
+}
+
+/* ------------------------------------------------------------------------------------------------ character */
+:is(.character-panel, .ship-panel) .panel-head .titles, .menu-titles { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+:is(.character-panel, .ship-panel) .panel-head h2, #menu-panel .panel-head h2 { flex: 0 1 auto; }
+/* Header metadata shares the title's baseline: a muted small-caps label, then the number. */
+.character-level, .menu-status { flex: none; display: inline-flex; align-items: baseline; gap: 5px; color: var(--text); }
+.character-level-label, .menu-status-label { font: 600 var(--type-small)/1 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted); }
+.character-level strong, .menu-status strong { font: 700 var(--type-body)/1 var(--font); font-variant-numeric: tabular-nums lining-nums; }
+/* The weapon is a wide showpiece with the four mods racked under it; the twelve parts are framed cases in a fixed 4x3 block; six stat plates sit below in a 3x2 band. */
+.character-board { display: grid; gap: 8px; min-width: 0; }
+.character-gear { display: grid; grid-template-columns: minmax(0, 248fr) minmax(0, 300fr); gap: 8px; min-width: 0; }
+.character-weapon { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 4px; min-width: 0; min-height: 0; }
+.character-modules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+.character-parts { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+/* A tile's edge and rings draw inside it, over its painting (::after), so art never covers them; outer glows stay on the tile. */
+:root :is(.character-panel, .ship-panel) .gear-slot, :root :is(.character-panel, .ship-panel) .gear-slot[data-tone] { position: relative; width: 100%; height: auto; aspect-ratio: 1; min-height: 0; padding: 0; background: var(--panel-sunk); outline: none; box-shadow: var(--slot-depth); --gear-ring: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--gear-edge, var(--rim)); }
+:is(.character-panel, .ship-panel) .gear-slot::after { content: ""; position: absolute; inset: 0; z-index: var(--z-lift); pointer-events: none; box-shadow: var(--gear-ring); background: var(--gear-wash, none); }
+.character-panel .gear-slot[data-tone="common"] { --gear-edge: var(--common-edge); }
+.character-panel .gear-slot[data-tone="uncommon"] { --gear-edge: var(--uncommon); }
+.character-panel .gear-slot[data-tone="rare"] { --gear-edge: var(--rare); }
+.character-panel .gear-slot[data-tone="epic"] { --gear-edge: var(--epic); }
+.character-panel .gear-slot[data-tone="legendary"] { --gear-edge: var(--legendary); }
+:is(.character-panel, .ship-panel) .gear-slot > :is(.painting, .stand-in) { width: 100%; height: 100%; object-fit: cover; padding: 2px; }
+:root .character-panel .gear-slot[data-slot="WEAPON"] { height: 100%; aspect-ratio: auto; }
+:root .character-panel .gear-slot[data-slot="WEAPON"] > :is(.painting, .stand-in) { position: absolute; inset: 0; }
+:root :is(.character-panel, .ship-panel) .gear-slot:is(:hover, [data-tooltip-source]) { outline: none; box-shadow: none; --gear-ring: inset 0 0 0 1px var(--outline), inset 0 0 0 3px color-mix(in srgb, var(--gear-edge, var(--rim)), var(--white) 25%); }
+/* A neutral ring: the socket a hovered bag item would take. Red when the captain is under the item's level. */
+:root .character-panel .gear-slot[data-compare] { outline: none; box-shadow: 0 0 10px #e8ebf066; --gear-ring: inset 0 0 0 1px var(--outline), inset 0 0 0 3px #e8ebf0; }
+/* A socket feeding the hovered stat: its ring breathes white; sockets that feed nothing are left alone, so a stat at zero lights nothing. */
+:root :is(.character-panel, .ship-panel) .gear-slot[data-link]:not([data-compare], [data-drop]) { outline: none; animation: gear-link-glow 1.1s ease-in-out infinite alternate; }
+:is(.character-panel, .ship-panel) .gear-slot[data-link]:not([data-compare], [data-drop])::after { animation: gear-link-ring 1.1s ease-in-out infinite alternate; }
+@keyframes gear-link-glow { from { box-shadow: 0 0 4px #e8ebf033; } to { box-shadow: 0 0 14px #e8ebf099; } }
+@keyframes gear-link-ring {
+  from { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px #e8ebf0aa; }
+  to { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 3px var(--white), inset 0 0 12px #e8ebf066; }
+}
+:root .character-panel .gear-slot[data-compare="refused"] { box-shadow: none; --gear-ring: inset 0 0 0 1px var(--outline), inset 0 0 0 3px var(--danger); }
+/* A carried item lights each socket it would equip into: a bright rim, an inner glow and a faint wash, red when the captain is under its level. */
+:root .character-panel .gear-slot[data-drop] { box-shadow: 0 0 12px color-mix(in srgb, var(--drop) 45%, transparent);
+  --gear-ring: inset 0 0 0 1px var(--outline), inset 0 0 0 3px var(--drop), inset 0 0 14px color-mix(in srgb, var(--drop) 50%, transparent);
+  --gear-wash: color-mix(in srgb, var(--drop) 16%, transparent); }
+:root .character-panel .gear-slot[data-drop][data-compare="refused"] { --drop: var(--danger); }
+:root :is(.character-panel, .ship-panel) .gear-slot:focus-visible { outline: 1px solid var(--white); outline-offset: -5px; }
+.character-panel .gear-slot[data-ghost] > :is(.painting, .stand-in, .emblem) { opacity: .25; }
+.ghost-art { position: absolute; inset: 3px; opacity: .6; pointer-events: none; z-index: var(--z-lift); }
+.ghost-art > :is(.painting, .stand-in) { width: 100%; height: 100%; object-fit: cover; }
+.link-badge { position: absolute; right: 4px; top: 3px; z-index: var(--z-lift-2); font: 800 var(--type-label)/1 var(--font); color: var(--text); -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; pointer-events: none; font-variant-numeric: tabular-nums lining-nums; }
+.link-badge:empty { display: none; }
+.gear-level { position: absolute; right: 5px; bottom: 6px; font: 800 var(--type-label) var(--font); -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; }
+.gear-slot[data-seated] > :is(.painting, .stand-in) { animation: gear-seat-art 250ms ease-out; }
+@keyframes gear-seat-art { from { transform: translateY(-4px) scale(1.06); } to { transform: none; } }
+.character-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+.character-plate { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 10px; background: var(--panel-sunk); box-shadow: var(--frame-edge); }
+.character-plate:hover { background: #ffffff10; }
+.plate-name { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font: 700 var(--type-small)/1.2 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted); }
+.plate-delta { font: 700 var(--type-label)/1 var(--font); letter-spacing: 0; text-transform: none; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.plate-delta[data-direction="up"] { color: var(--friendly); }
+.plate-delta[data-direction="down"] { color: var(--hostile); }
+.plate-value { font: 700 24px/1 var(--font); color: var(--text); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.plate-reading { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+/* A capped stat reads in gold: points past the cap do nothing. */
+.plate-cap { font: 700 var(--type-small)/1 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--gold-text); }
+.character-plate[data-capped] .plate-value { color: var(--gold-text); }
+/* Mod stats are linear and uncapped: a plain list, no tracks. All of them show, in gear.ts's three groups of four, one
+   group a column, the columns lined up with the plates above. */
+.character-mod-stats { grid-column: 1 / -1; padding: 6px 0; background: var(--panel-sunk); box-shadow: var(--frame-edge); }
+.mod-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 2px 4px; }
+.mod-stat { display: flex; align-items: baseline; gap: 6px; min-width: 0; padding: 3px 10px; }
+.mod-stat:hover { background: #ffffff10; }
+.mod-stat-name { flex: 1; min-width: 0; font: 600 var(--type-label)/1.2 var(--font); color: var(--muted); }
+.mod-stat-value { font: 700 var(--type-body)/1 var(--font); color: var(--text); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.mod-stat[data-capped] .mod-stat-value { color: var(--gold-text); }
+/* The track is the stat's best at the captain's level; its fill is the value, by source. */
+.plate-track { position: relative; display: flex; height: 6px; margin: 4px 1px 0; background: #050607; box-shadow: inset 0 0 0 1px var(--outline), 0 0 0 1px #3a3e45; overflow: hidden; }
+.plate-segment { flex: none; display: block; height: 100%; background: var(--source); box-shadow: inset -1px 0 0 #0008; }
+.plate-segment[data-group="level"], .plate-ghost[data-group="level"] { --source: var(--source-level); }
+.plate-segment[data-group="weapon"], .plate-ghost[data-group="weapon"] { --source: var(--source-weapon); }
+.plate-segment[data-group="mod"], .plate-ghost[data-group="mod"] { --source: var(--source-mod); }
+.plate-segment[data-group="gear"], .plate-ghost[data-group="gear"] { --source: var(--source-gear); }
+/* A gain hatches in the colour of the segment it would grow; a loss hatches red. */
+.plate-ghost { position: absolute; top: 0; bottom: 0; border: 1px solid var(--source); background: repeating-linear-gradient(135deg, var(--source) 0 2px, transparent 2px 4px); }
+.plate-ghost[data-direction="down"] { --source: var(--hostile); background: repeating-linear-gradient(135deg, #ff4b3e99 0 2px, #0008 2px 4px); }
+.tip-total { flex: none; margin-left: auto; }
+.tip-source-key { display: inline-block; width: 9px; height: 7px; margin-right: 6px; box-shadow: 0 0 0 1px var(--outline); }
+
+/* ------------------------------------------------------------------------------------------------ ship */
+/* A collection journal in three panels: the collection down the left (its count over every hull, grouped by model, in a
+   list that scrolls within itself, owned bright and the rest greyed); on the right the selected hull on its stage with
+   Fly in the stage's corner, and under it the sixteen upgrade ladders as two rows of painted icons in a tray of their
+   own. The journal's height is fixed so the window never grows. */
+.ship-journal { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 10px; height: 426px; min-width: 0; }
+.ship-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-width: 0; min-height: 0; }
+.ship-collection { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--panel-sunk); box-shadow: var(--frame-edge); }
+/* The count: the share of every hull owned, a filled track with the number over it, its ends over the bands' below. */
+.ship-progress { position: relative; display: grid; place-items: center; height: 20px; margin: 9px calc(3px + var(--scrollbar)) 5px 9px; background: #050607; box-shadow: inset 0 0 0 1px var(--outline), 0 0 0 1px #3a3e45; overflow: hidden; }
+.ship-progress-fill { position: absolute; inset: 1px auto 1px 1px; width: calc(var(--found, 0) * (100% - 2px)); background: var(--fill-sheen), linear-gradient(180deg, #6f8399, #3e4e60); box-shadow: inset -1px 0 0 #0008; }
+.ship-found { position: relative; font: 700 var(--type-small)/1 var(--font); color: var(--text); text-shadow: var(--ink-shadow); font-variant-numeric: tabular-nums lining-nums; }
+.ship-list { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; padding: 4px 3px 9px 9px; scrollbar-gutter: stable; }
+.ship-model-group { display: grid; gap: 2px; }
+/* A model's band, as Progress heads its groups: the name, and how many of its hulls are owned. */
+.ship-model-group > h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 2px; padding: 5px 8px; background: var(--panel-raised); box-shadow: var(--band-edge);
+  font: 700 var(--type-body)/1.1 var(--font-heading); letter-spacing: var(--name-tracking); color: var(--title-text); }
+.ship-model-count { flex: none; font: 600 var(--type-small)/1 var(--font); color: var(--muted); font-variant-numeric: tabular-nums lining-nums; }
+/* The art stands clear of the row's edges, so a selected row's gold frame runs round it rather than under its rim. */
+:root .ship-panel .ship-row { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 5px 8px 5px 5px; border: 0; text-align: left;
+  background: none; color: var(--text); font: 600 var(--type-body)/1.15 var(--font); cursor: pointer; box-shadow: none; }
+.ship-row-art { width: 30px; height: 30px; overflow: hidden; background: var(--well); box-shadow: var(--icon-edge); }
+.ship-row-art > :is(.painting, .stand-in) { width: 100%; height: 100%; object-fit: cover; }
+.ship-row:not([data-owned]) .ship-row-art > :is(.painting, .stand-in) { filter: grayscale(1) brightness(.62); }
+:root .ship-panel .ship-row:not([data-owned]) { color: var(--disabled-text); }
+.ship-row-name { min-width: 0; overflow-wrap: anywhere; }
+:root .ship-panel .ship-row:is(:hover, :focus-visible) { background: var(--row-hover); outline: none; }
+:root .ship-panel .ship-row[data-selected] { background: var(--control-fill-gold); box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--gold-line); }
+:root .ship-panel .ship-row[data-flying] { color: var(--gold-text); }
+/* The stage: a night sky lit from behind the hull, its painting framed at its middle; a wide showcase painting fills it. */
+.ship-showcase { position: relative; display: grid; min-width: 0; min-height: 0; overflow: hidden;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fffc, transparent), radial-gradient(1px 1px at 31% 72%, #fff9, transparent),
+    radial-gradient(1.5px 1.5px at 84% 26%, #fffd, transparent), radial-gradient(1px 1px at 72% 84%, #fff8, transparent),
+    radial-gradient(1px 1px at 92% 58%, #fffa, transparent), radial-gradient(1.5px 1.5px at 7% 64%, #fffb, transparent),
+    radial-gradient(1px 1px at 22% 40%, #fff6, transparent), radial-gradient(1px 1px at 78% 10%, #fff7, transparent),
+    radial-gradient(1px 1px at 60% 6%, #fff6, transparent), radial-gradient(1px 1px at 40% 94%, #fff6, transparent),
+    radial-gradient(ellipse 150% 70% at 50% 128%, #0a1219 58%, #5f8fae 60.5%, #2b4a62 62%, transparent 70%),
+    radial-gradient(ellipse 48% 64% at 50% 46%, #33415499, transparent 72%),
+    radial-gradient(ellipse 120% 90% at 50% 40%, #121821, #07090c 70%); }
+/* Its edge, the upgrade tray's own, drawn over whatever fills it: a wide painting would cover an edge of the stage's. */
+.ship-showcase::after { content: ""; position: absolute; inset: 0; box-shadow: var(--frame-edge); pointer-events: none; }
+.ship-hero { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; box-shadow: inset 0 0 50px #000a; }
+.ship-hero > .painting { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ship-hero-art { height: calc(100% - 64px); max-height: 200px; aspect-ratio: 1; background: var(--well);
+  box-shadow: 0 0 0 1px var(--outline), 0 0 0 3px #5d626b, 0 0 0 4px var(--outline), 0 16px 34px #000d, 0 0 70px #a9c8ff26; }
+.ship-hero-art > :is(.painting, .stand-in) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ship-hero[data-unowned] > * { filter: grayscale(.6) brightness(.8); }
+/* Fly: the stage's one action, a primary control standing in its corner. Decorate, aboard the captain's own ship,
+   stands in the other, build mode's key before its word. */
+:root .ship-panel .ship-fly { position: absolute; right: 12px; bottom: 12px; width: auto; padding: 4px 16px; }
+:root .ship-panel .ship-decorate { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; width: auto; padding: 4px 12px; }
+.ship-upgrades { min-width: 0; padding: 10px; background: var(--panel-sunk); box-shadow: var(--frame-edge); }
+.ship-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.ship-slot { position: relative; aspect-ratio: 1; background: var(--well); outline: none;
+  box-shadow: var(--slot-depth), inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--rim); }
+.ship-slot[data-top] { box-shadow: var(--slot-depth), inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--gold-text); }
+.ship-slot:is(:hover, :focus-visible, [data-tooltip-source]) { box-shadow: 0 0 10px color-mix(in srgb, var(--white) 33%, transparent), inset 0 0 0 1px var(--outline), inset 0 0 0 3px color-mix(in srgb, var(--white) 90%, var(--rim)); }
+.ship-slot-art { position: absolute; inset: 3px; }
+.ship-slot-art > :is(.painting, .stand-in) { width: 100%; height: 100%; object-fit: cover; }
+/* Stock hardware dimmed, its colours still telling the ladders apart; a ladder whose tier 1 learns something, dark. */
+.ship-slot[data-stock] .ship-slot-art > :is(.painting, .stand-in) { filter: grayscale(.6) brightness(.68); }
+.ship-slot[data-locked] .ship-slot-art > :is(.painting, .stand-in) { filter: grayscale(1) brightness(.5); }
+.ship-slot-tier { position: absolute; right: 5px; bottom: 3px; font: 800 16px/1 var(--font); color: var(--text); -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; font-variant-numeric: tabular-nums lining-nums; pointer-events: none; }
+.ship-slot[data-top] .ship-slot-tier { color: var(--gold-text); }
+
+/* ------------------------------------------------------------------------------------------------ defeat, confirm */
+/* The two loss recaps, on foot and of a ship, share one compact shape standing in the above-footer stack (layout.css):
+   `:root` outranks the shared `.panel` column, so the title and button share a row above the recap line. */
+:root :is(.defeat-panel, .ship-loss-panel) { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 12px; min-height: 0; margin: 0; padding: 6px 12px; pointer-events: auto; }
+:is(.defeat-panel, .ship-loss-panel) h2 { margin: 0; font-size: var(--type-title); color: var(--hostile); }
+:root :is(.defeat-panel, .ship-loss-panel) button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+:root :is(.defeat-panel, .ship-loss-panel) button kbd { min-width: 0; min-height: 0; padding: 1px 5px; background: var(--well); font: 700 var(--type-label)/1.3 var(--font); }
+/* The log-out countdown shares the loss recaps' shape: the title and Cancel on a row above a thin draining bar. */
+:root .logout-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; min-height: 0; margin: 0; pointer-events: auto; }
+.logout-panel h2 { margin: 0; font-size: var(--type-title); }
+.logout-panel .cast-bar { grid-column: 1 / -1; width: auto; min-height: 0; }
+.logout-panel .cast-bar .track { min-height: 8px; }
+.defeat-recap { grid-column: 1 / -1; margin: 0; padding-top: 6px; font-size: var(--type-body); line-height: 1.3; text-align: center; color: var(--hostile); }
+/* A confirmation is a centred card, as an invitation is: an item's picture, the name it acts on in its own tone, what
+   else follows with those names in theirs, then the way out and the act side by side, equally wide. No title: the
+   act button says the act. */
+.ground-hud .confirm { position: fixed; z-index: var(--z-modal); display: grid; justify-items: center; gap: 6px; width: 280px; padding: 16px 14px 14px; pointer-events: auto; text-align: center; }
+.confirm p { margin: 0; overflow-wrap: anywhere; }
+.confirm > .slot { margin-bottom: 4px; }
+.confirm-subject { font: 700 20px/1.2 var(--font-heading); letter-spacing: var(--name-tracking); }
+.confirm-detail { color: var(--muted); font-size: var(--type-label); line-height: 1.3; }
+.confirm-buttons { display: grid; grid-template-columns: repeat(2, 104px); gap: 10px; margin-top: 8px; }
+.confirm-buttons > .pill:not(.danger) { order: -1; }
+
+/* ------------------------------------------------------------------------------------------------ combat text, feel */
+
+.combat-text { position: absolute; inset: 0; z-index: var(--z-floats); overflow: hidden; }
+/* Trimmed to the capitals and the baseline, so a float's box is its digits: every size stands on the same base, a crit
+   growing only upward, and its gap above the plate is the gap the eye sees. */
+.float { position: absolute; top: 0; left: 0; font: 700 20px/1 var(--font); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; color: var(--text); white-space: nowrap; will-change: transform, opacity; text-box: trim-both cap alphabetic; }
+.float-crit { font-size: 28px; color: var(--text); }
+.float-taken { color: var(--hostile); font-size: 18px; }
+.float-heal { color: var(--friendly); }
+.float-xp { color: var(--xp); font-size: 16px; font-weight: 600; }
+.float-interrupt { color: var(--shields); font-size: 16px; letter-spacing: var(--track-caps); text-transform: uppercase; }
+.float-evade, .float-absorb { color: var(--text); font-size: 16px; letter-spacing: var(--track-caps); text-transform: uppercase; }
+.screen-feel { position: absolute; inset: 0; }
+.screen-feel[data-low] { box-shadow: inset 0 0 0 1px var(--hostile); }
+
+/* ------------------------------------------------------------------------------------------------ smaller screens */
+/* The window in the interface scale's px (style.css): data-compact at most 820 tall, data-narrow at most 1280 wide. */
+:root[data-compact] { --hud-tile: 48px; }
+/* While something is dragged onto the bar all 20 slots show: on a short screen they shrink so every row stays on it. */
+:where(:root[data-compact]) .hud-bar[data-dragging] { --tile: 36px; }
+/* Played by touch (input/touch-mode.ts) a tile is never smaller than a fingertip: 40 px of the screen at any scale. */
+:root[data-touch] { --hud-tile: max(54px, calc(40px / var(--ui-scale, 1))); }
+:root[data-touch][data-compact] { --hud-tile: max(48px, calc(40px / var(--ui-scale, 1))); }

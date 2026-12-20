@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-ice-core.png",
+  "sha256": "96909c7695d8907b101a8a3775b2ce078256130a7709176a6fb020bf645afd01",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

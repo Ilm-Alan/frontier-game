@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rocketeer-conduit.png",
+  "sha256": "3dc2cba508356cfabe2114015fb5b56340b116a72f4082efd44ecb82fd3299a9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

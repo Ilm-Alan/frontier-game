@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-hull-night-runner-wayfarer.png",
+  "sha256": "7633b4d4c26aff866fb3da213edcd8e527b653c0a6498607696a55d12f7a29a9",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

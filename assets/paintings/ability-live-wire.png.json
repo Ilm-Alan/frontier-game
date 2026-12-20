@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-live-wire.png",
+  "sha256": "b114dc1b1a7161574cf9f702b988e19601cc2a430225cd7b1b70e05495ca4c69",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

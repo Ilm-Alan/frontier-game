@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-glacier-voyager.png",
+  "sha256": "68662991bfba44afaafc7903059c3bf027b2c58d624e0734152aa6b448bf2432",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

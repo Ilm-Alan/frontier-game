@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-night-runner-wayfarer.png",
+  "sha256": "07daa42de6833f2b4da78cad8a6df9ec9af06d0b89db3d0b82d9b18327a6d305",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-reaper-tooth.png",
+  "sha256": "d11485549b2c76f6a658cd2be54fd2f1895cc69505017efb029ebe50139e9fbd",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

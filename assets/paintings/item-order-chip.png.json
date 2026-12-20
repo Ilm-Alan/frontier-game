@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-order-chip.png",
+  "sha256": "d8f994e4fae3e3e735d14cd6950e9bd3a4f9cca6382b845998f505e337367370",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "tongyi-mai/z-image-turbo"
+}

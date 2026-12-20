@@ -1,0 +1,12 @@
+{
+  "file": "audio/drone_lunge.flac",
+  "sha256": "10c81d07fe4ceddaaa73e7b734741eb5937a73132ab4dc418784a4e294429a49",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

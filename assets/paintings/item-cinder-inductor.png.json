@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-cinder-inductor.png",
+  "sha256": "227fd9f8d062e10b3252c6fe273f420f0ff4247690a3f8ce9b9d81e16f225281",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

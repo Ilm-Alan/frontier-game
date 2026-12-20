@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-rattlecan-hoard.png",
+  "sha256": "30235c0a107058b1f500c6c614d873717557bc614b3d60c9471342f662341469",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

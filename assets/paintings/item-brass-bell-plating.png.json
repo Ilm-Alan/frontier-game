@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-brass-bell-plating.png",
+  "sha256": "2fc97167544bc13c09e5c54e95f0459cae7983d4ebe1b05d38962bd44e77e91d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

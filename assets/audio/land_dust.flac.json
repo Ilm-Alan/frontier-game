@@ -1,0 +1,12 @@
+{
+  "file": "audio/land_dust.flac",
+  "sha256": "8c2b78a9b75e7ca2ec1115b418d43c2fbde37b9934ad01e182ff3d29d06907e2",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

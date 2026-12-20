@@ -1,0 +1,147 @@
+:root .hud-layout :is(#touch-stick, #touch-menu-button)[data-hud-region],
+:root .hud-layout [data-hud-slot="touch-menu"] [data-hud-region] {
+  zoom: calc(1 / var(--ui-scale, 1)); pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none;
+}
+
+/* The stick: a casing round a sunk well, the four ways it holds marked at the well's rim and lit while held, and a
+   raised knob that follows the thumb inside the well. */
+:root .hud-layout #touch-stick[data-hud-region] {
+  flex: none; display: grid; place-items: center; width: 112px; height: 112px; max-width: none; border-radius: 50%;
+  background: var(--panel-solid); box-shadow: var(--window-edge);
+}
+#touch-stick::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--well); box-shadow: var(--well-edge); }
+.touch-way { position: absolute; display: grid; place-items: center; width: 14px; height: 14px; font-size: 11px; line-height: 0; pointer-events: none; --mark-body: var(--rim); }
+.touch-way .emblem { display: block; }
+.touch-way[data-way="left"] { left: 11px; top: calc(50% - 7px); }
+.touch-way[data-way="right"] { right: 11px; top: calc(50% - 7px); rotate: 180deg; }
+.touch-way[data-way="up"] { top: 11px; left: calc(50% - 7px); rotate: 90deg; }
+.touch-way[data-way="down"] { bottom: 11px; left: calc(50% - 7px); rotate: -90deg; }
+#touch-stick[data-up] .touch-way[data-way="up"], #touch-stick[data-down] .touch-way[data-way="down"],
+#touch-stick[data-left] .touch-way[data-way="left"], #touch-stick[data-right] .touch-way[data-way="right"] { --mark-body: var(--text); }
+.touch-knob { position: relative; width: 46px; height: 46px; border-radius: 50%; pointer-events: none; background: var(--control-fill); box-shadow: var(--hud-edge); }
+/* The knob's grip: a shallow dimple. */
+.touch-knob::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: #0e0f12; box-shadow: inset 0 0 0 1px var(--outline), 0 1px #ffffff14; }
+#touch-stick[data-held] .touch-knob { background: var(--control-fill-hover); }
+
+/* Round controls: the pad's, the opener and the arc's page button, each its glyph alone. */
+:root .hud-layout .touch-button {
+  --control-edge: var(--hud-edge);
+  flex: none; display: grid; place-items: center; width: 64px; height: 64px; min-height: 0; padding: 0; border-radius: 50%;
+  pointer-events: auto; touch-action: none;
+}
+.touch-button .emblem { display: block; width: 28px; height: 28px; }
+:root .hud-layout .touch-button[data-held] { background: #0f1115; box-shadow: inset 0 0 0 1px var(--outline), inset 0 3px 5px #0009; translate: 0 var(--press-shift); }
+:root .hud-layout #touch-menu-button[data-hud-region] { width: 56px; height: 56px; }
+
+/* The right thumb's corner (hud/layout.ts places it): the pad; on foot and at the helm the ability bar as an arc of four
+   round it, its filled slots a page at a time (hud/bar-slot.ts ArcPages); and the action button, the prompt for what the
+   interact key works here. On foot the pad is Jump; at the helm Speed in the corner, Brake beside it and the small row
+   over them, Warp between the two rolls. The corner is as big as all it can hold, whether or not a prompt shows, so a
+   prompt coming moves nothing. Each place below is right and bottom px from the corner's own. */
+:root .hud-layout [data-hud-slot="touch-corner"] {
+  --act-right: 80px; --act-bottom: 6px; --page-right: 58px; --page-bottom: 58px;
+  zoom: calc(1 / var(--ui-scale, 1)); width: 140px; height: 72px; -webkit-user-select: none; user-select: none;
+}
+:root .hud-layout [data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]) { --act-right: 0px; --act-bottom: 116px; width: 140px; height: 180px; }
+:root .hud-layout [data-hud-slot="touch-corner"]:has(> [data-hud-context]:not([hidden]) > :is(.bottom-centre, .space-bar):not([hidden]) .tiles:not([hidden])) {
+  --act-right: 124px; --act-bottom: 124px; width: 189px; height: 189px;
+}
+:root .hud-layout [data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]):has(> [data-hud-context]:not([hidden]) > :is(.bottom-centre, .space-bar):not([hidden]) .tiles:not([hidden])) {
+  --act-right: 150px; --act-bottom: 149px; --page-right: 32px; --page-bottom: 190px; width: 215px; height: 231px;
+}
+:root .hud-layout [data-hud-slot="touch-corner"] :is(#touch-pad, .bottom-centre, .space-bar, .sh-prompts)[data-hud-region],
+:root .hud-layout [data-hud-slot="touch-corner"] .bottom-centre > .hud-bar {
+  position: absolute; inset: 0; display: block; width: auto; height: auto; max-width: none; padding: 0; pointer-events: none;
+}
+:root .hud-layout [data-hud-slot="touch-corner"] :is(.bar-row, .tiles):not([hidden]) { display: contents !important; }
+:root .hud-layout #touch-pad .touch-button { position: absolute; right: 0; bottom: 0; width: 72px; height: 72px; }
+#touch-pad .touch-button[data-touch-action="jump"] .emblem { width: 40px; height: 40px; }
+:root .hud-layout #touch-pad[data-scene="helm"] .touch-button { width: 56px; height: 56px; }
+:root .hud-layout #touch-pad .touch-button[data-touch-action="flightThrottleDown"] { right: 64px; }
+/* The small row is a full fingertip too (44 px, a phone's least sure tap): pressed mid-fight, eyes on the target. */
+:root .hud-layout #touch-pad .touch-button[data-small] { bottom: 64px; width: 44px; height: 44px; }
+:root .hud-layout #touch-pad .touch-button[data-touch-action="flightQuickWarp"] { right: 48px; }
+:root .hud-layout #touch-pad .touch-button[data-touch-action="flightRollLeft"] { right: 96px; }
+.touch-button[data-small] .emblem { width: 22px; height: 22px; }
+/* The arc's tiles: round, their painting's middle; a consumable's count stands inside the circle, at its foot, and an
+   off-cycle ability wears its blue on the rim's upper right. On foot their centres stand on a circle round Jump's, a
+   little over a quarter of it, the page's button in the hollow between; at the helm on one round the pad's middle,
+   clear of its small row, the page's button over the arc's top. */
+:root .hud-layout [data-hud-slot="touch-corner"] .tile { position: absolute; width: 50px; height: 50px; border-radius: 50%; }
+:root .hud-layout [data-hud-slot="touch-corner"] .tile .stack { right: auto; left: 50%; bottom: 4px; translate: -50% 0; border-radius: 7px; }
+:root .hud-layout [data-hud-slot="touch-corner"] .tile[data-off-cycle]::before {
+  inset: 0; border: 3px solid transparent; border-top-color: var(--shields); border-radius: 50%; rotate: 45deg;
+}
+[data-hud-slot="touch-corner"] .tile[data-arc="0"] { right: 115px; bottom: 8px; }
+[data-hud-slot="touch-corner"] .tile[data-arc="1"] { right: 102px; bottom: 62px; }
+[data-hud-slot="touch-corner"] .tile[data-arc="2"] { right: 62px; bottom: 102px; }
+[data-hud-slot="touch-corner"] .tile[data-arc="3"] { right: 8px; bottom: 115px; }
+:root .hud-layout [data-hud-slot="touch-corner"] .arc-page { position: absolute; right: var(--page-right); bottom: var(--page-bottom); width: 40px; height: 40px; }
+.arc-page .emblem { width: 20px; height: 20px; }
+[data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]) .tile[data-arc="0"] { right: 157px; bottom: 25px; }
+[data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]) .tile[data-arc="1"] { right: 139px; bottom: 86px; }
+[data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]) .tile[data-arc="2"] { right: 91px; bottom: 127px; }
+[data-hud-slot="touch-corner"]:has(#touch-pad[data-scene="helm"]) .tile[data-arc="3"] { right: 27px; bottom: 136px; }
+/* The action button: round and lit, a clear finger's width off every other control, wearing its act's picture
+   (hud/act.ts) where a mouse's prompt shows its key. Its words float level with it on the side away from the thumb, one
+   line in the world's own outlined voice, as a name over a head. It springs in as it comes, and greys when what it works
+   refuses for now (still pressed, to hear why). */
+:root:root .hud-layout [data-hud-slot="touch-corner"] :is(.interact-prompt, .cabin-prompt)[data-hud-region],
+:root:root .hud-layout [data-hud-slot="touch-corner"] .sh-prompts > .sh-prompt {
+  position: absolute; inset: auto var(--act-right) var(--act-bottom) auto; display: grid; place-items: center;
+  width: 60px; height: 60px; min-width: 0; min-height: 0; max-width: none; padding: 0; overflow: visible; border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3a3f48, var(--control-fill) 70%);
+  box-shadow: var(--hud-edge), 0 0 0 3px #0a0b0d, 0 0 0 4.5px color-mix(in srgb, var(--cyan) 75%, transparent), 0 0 8px 3px color-mix(in srgb, var(--cyan) 22%, transparent);
+  pointer-events: auto; touch-action: none; animation: act-in 280ms cubic-bezier(.34, 1.7, .55, 1);
+}
+:root:root .hud-layout [data-hud-slot="touch-corner"] :is(.interact-prompt, .cabin-prompt, .sh-prompt):active {
+  background: #0f1115; translate: 0 var(--press-shift);
+}
+:root .hud-layout [data-hud-slot="touch-corner"] .act { display: block; width: 36px; height: 36px; }
+[data-hud-slot="touch-corner"] .act svg { display: block; width: 100%; height: 100%; }
+:root:root .hud-layout [data-hud-slot="touch-corner"] :is(.interact-prompt, .cabin-prompt, .sh-prompt) > span:not(.act) {
+  position: absolute; top: 50%; right: calc(100% + 12px); bottom: auto; translate: 0 -50%; display: block;
+  width: max-content; max-width: 260px; padding: 2px 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none;
+  font: 600 16px/1.2 var(--font-heading); letter-spacing: var(--name-tracking); color: var(--text); text-align: right;
+  -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: var(--hud-text-shadow); text-box: normal;
+}
+/* Upright the stick's column stands left of the corner: the words stand over the button instead, centred on it, in the
+   room the thumbs' row holds over the corner (hud/layout.css). */
+:root[data-tall] .hud-layout [data-hud-slot="touch-corner"] :is(.interact-prompt, .cabin-prompt, .sh-prompt) > span:not(.act) {
+  top: auto; right: auto; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; text-align: center;
+}
+@keyframes act-in { from { scale: .3; opacity: 0; } }
+
+/* The menu's pieces, top to bottom: the XP bar as one quiet line and its reading, the menu buttons four to a row with
+   their names, then the scene's own actions. */
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar { --slant: 0px; order: 0; display: grid; gap: 6px; min-width: 0; opacity: 1; }
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar::before { content: none; }
+/* There the bar stays one quiet line, square and outlined, with no burst. */
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar .frame { filter: none; opacity: 1; }
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar .track { height: 4px; clip-path: none; box-shadow: 0 0 0 1px var(--outline); }
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar .burst { display: none; }
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar .gain { transform: none; }
+:root .hud-layout [data-hud-slot="touch-menu"] .xp-bar .reading {
+  position: static; order: -1; justify-content: flex-start; padding: 0; opacity: 1;
+  font: 600 11px/1 var(--font); color: var(--muted); -webkit-text-stroke: 0; text-shadow: none;
+}
+/* A game played by touch has no keys to open them with, so the setting that hides them from a mouse's HUD does not here. */
+:root[data-touch] .hud-layout [data-hud-slot="touch-menu"] #buttons {
+  order: 1; display: grid; grid-template-columns: repeat(4, 62px); gap: 6px; width: auto; margin: 0; padding: 0;
+  opacity: 1; visibility: visible;
+}
+/* On the menu's panel, not over the world, the buttons' tiles are whole. */
+:root .hud-layout [data-hud-slot="touch-menu"] #buttons { --control-fill: inherit; --disabled-fill: inherit; }
+:root .hud-layout [data-hud-slot="touch-menu"] #buttons button {
+  flex: none; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; width: 62px; height: 62px; min-height: 0;
+  aspect-ratio: auto; padding: 9px 0 8px;
+}
+:root .hud-layout [data-hud-slot="touch-menu"] #buttons button::after {
+  content: attr(data-hint); font: 600 10px/1 var(--font-heading); letter-spacing: var(--control-tracking);
+}
+:root .hud-layout [data-hud-slot="touch-menu"] #buttons .mark-slot { font-size: 24px; }
+:root .hud-layout [data-hud-slot="touch-menu"] #touch-actions { order: 2; display: grid; gap: 6px; }
+:root .hud-layout [data-hud-slot="touch-menu"] #touch-actions button { min-height: 40px; font-size: 14px; }
+
+/* A prompt naming a key is pressed like a button (touch.ts `data-press`). */
+:root[data-touch] [data-press] { pointer-events: auto; }

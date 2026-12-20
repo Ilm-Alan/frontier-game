@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-prod-tip.png",
+  "sha256": "1d3fff8be462a8180ad3ad63ecd8d562283aed7dd62e135e66f2811ed0c68bd5",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

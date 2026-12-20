@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-quickstart-solenoid.png",
+  "sha256": "cd46fa7754e1e1a3aa014275f709f280f546915ac669ecbf0f97ed6d2422c747",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

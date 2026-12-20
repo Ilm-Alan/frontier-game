@@ -1,0 +1,965 @@
+/* Client shell and the shared addon-frame finish. hud/hud.css owns font, colour and geometry tokens. */
+:root {
+  font: 400 var(--type-body)/1.45 var(--font);
+  color: var(--text);
+  background: var(--page);
+  color-scheme: dark;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  --map-window-width: min(828px, calc(var(--screen-w) - 476px));
+  --map-window-height: min(556px, calc(var(--screen-h) - 80px));
+  /* A game, not a page: no rubber-band at the edges, tap flash, enlarged text or I-beam over words that are not typed. */
+  overscroll-behavior: none;
+  cursor: var(--ui-cursor, default);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+* { box-sizing: border-box; }
+/* Nothing is selectable by a click-drag except text the player types and the chat history they may copy. A finger's
+   drag or pinch is the game's (the view, the stick, a carried stack), never the page's pan or zoom; a list still scrolls. */
+html, body { touch-action: none; }
+body { margin: 0; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, #chat-messages { -webkit-user-select: text; user-select: text; }
+/* The browser's own control cursors and a typing area's I-beam give way to the game's pointer. */
+button, select, a, label, summary, input, textarea { cursor: var(--ui-cursor, default); }
+[hidden] { display: none !important; }
+/* Popups never shade the world; native modal dialogs only capture input. */
+dialog::backdrop { background: transparent; }
+/* Controls drop the platform's own look; the shared finish draws every one. */
+button, input, textarea { appearance: none; -webkit-appearance: none; }
+button, input { font: inherit; color: inherit; }
+button { min-height: var(--control-height); padding: 4px 8px; }
+input { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 6px 8px; font: 400 var(--type-body)/1.4 var(--font); }
+input::placeholder { color: var(--dim); }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.primary { width: 100%; padding: 4px 8px; }
+.secondary { width: 100%; padding: 4px 8px; font-size: var(--type-button); }
+
+/* ------------------------------------------------------------------------------------------------ the 3D view's layers */
+#world { position: fixed; inset: 0; width: 100%; height: 100%; outline: none; }
+/* Recording-only: hide interface layers without changing layout. */
+body[data-ui-hidden] > :not(#world),
+body[data-ui-hidden] > :not(#world) * {
+  visibility: hidden !important; pointer-events: none !important;
+}
+/* The layers over the canvas take no pointer, and nothing in them does (pointer-events is inherited) but what says so
+   itself: each panel, list and button. A full-screen overlay passes the canvas its drags and clicks. */
+#world-markers, #scene-layer, #dev-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+/* Projected art stays above the world and below every ordinary HUD and panel. */
+#world-markers { z-index: var(--z-markers); }
+#scene-layer { z-index: var(--z-scene); }
+/* Loading suppresses projected overlays until the scene's first ready frame. */
+body:is([data-world-loading], [data-loading-cover]) :is(#world-markers, .sh-markers, .sh-speech),
+body:is([data-world-loading], [data-loading-cover]) :is(#world-markers, .sh-markers, .sh-speech) * { visibility: hidden !important; }
+/* Projected overlays size with the interface: a name over a head reads at the HUD's own label size on any screen. */
+.nameplate-layer, .world-marker-layer { position: absolute; inset: 0; overflow: hidden; zoom: var(--ui-scale, 1); }
+.nameplate { position: absolute; top: 0; left: 0; translate: -50% -100%; letter-spacing: var(--name-tracking); white-space: nowrap; }
+.world-marker { position: absolute; top: 0; left: 0; }
+.world-marker-area { display: flex; flex-direction: column; align-items: center; translate: -50% -8px; }
+.world-marker-area .emblem { width: 16px; height: 16px; }
+.world-marker-area span { margin-top: 4px; font: 600 var(--type-label)/1 var(--font); color: var(--text); white-space: nowrap; text-shadow: var(--ink-shadow); }
+/* Offers and unwatched reports share their nameplate's visibility.
+   Watched turn-ins use objective guidance instead; unfinished work stays grey. */
+.world-marker-contact { transform-origin: 0 0; line-height: 0; }
+.world-marker-contact .emblem { display: block; width: 32px; height: 32px; }
+.world-marker-chevron { position: absolute; top: 0; left: 0; }
+.world-marker-chevron i { position: absolute; display: grid; place-items: center; width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+.world-marker-chevron .emblem { width: 22px; height: 22px; }
+.world-marker-chevron span { position: absolute; padding: 3px 6px; font: 600 var(--type-label)/1 var(--font); color: var(--text); white-space: nowrap; }
+.world-marker[data-work="QUEST"] { --work-color: var(--quest); }
+:is(.world-marker, .world-marker-chevron)[data-work] { --mark-body: var(--work-color); }
+.world-marker-contact.incomplete[data-work] { --mark-body: var(--muted); }
+.world-marker-contact.ready[data-work] { --mark-body: var(--quest); }
+/* The cabin's stations (the helm, the transporter pad): one prompt where the ground's stands, floated over the footer by
+   the HUD layout (hud/layout.css). */
+.cabin-prompt {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 34px;
+  padding: 4px 16px 4px 6px; pointer-events: none; font: 500 var(--type-body)/1 var(--font);
+}
+
+/* ------------------------------------------------------------------------------------------------ plates */
+/* Shared window geometry: the window inset (hud.css --window-pad) around a four-pixel content grid. */
+.panel { position: absolute; z-index: var(--z-panel); display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: var(--window-pad); overflow: visible; overflow-wrap: anywhere; pointer-events: auto; }
+.panel:not([hidden]) { animation: open 120ms ease-out; }
+@keyframes open { from { opacity: 0; scale: .98; } }
+
+/* ------------------------------------------------------------------------------------------------ the front door */
+/* One column on the left, over deep space; Earth and its limb fill the right of the frame. A veil covers the canvas
+   until the orbit has drawn, then lifts. The title stands at a fixed height and the card grows down from under it, so
+   switching between sign-in, a new captain and creation never moves the title. It stands low enough to bring sign-in
+   near the window's middle, but never so low that the creation panel, the tallest card, would leave the window: the
+   title, that panel and the paddings take about 800 px. The interface scale zooms it as it does the HUD (below), so its
+   window lengths are in the scale's px: --vw and --vh are a hundredth of the window's width and height there. Where the
+   window is too short for the column even so, ui/auth.ts sets --door-fit under 1 and the whole front door shrinks to
+   fit, as a game's would, never cutting off its foot. It stands inside the display's cut-outs and home bar. */
+#auth, #unsupported {
+  --door-scale: calc(var(--ui-scale, 1) * var(--door-fit, 1));
+  --vw: calc(var(--screen-w) / 100 / var(--door-fit, 1)); --vh: calc(var(--screen-h) / 100 / var(--door-fit, 1));
+  --door-top: calc(var(--safe-top) / var(--door-fit, 1)); --door-left: calc(var(--safe-left) / var(--door-fit, 1));
+  --door-bottom: calc(var(--safe-bottom) / var(--door-fit, 1));
+  /* The title's extra breathing room uses interface pixels too, not the browser's zoomed viewport. */
+  --menu-drop: clamp(0px, calc(14 * var(--vh) - 98px), 28px);
+  position: fixed; inset: 0; z-index: var(--z-chrome); zoom: var(--door-scale); display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+  gap: clamp(18px, calc(3 * var(--vh)), 32px);
+  padding: calc(max(clamp(20px, calc(3 * var(--vw)), 60px), min(calc(50 * var(--vh) - 300px), calc(100 * var(--vh) - 800px))) + var(--menu-drop) + var(--door-top)) clamp(28px, calc(6 * var(--vw)), 110px) calc(clamp(20px, calc(3 * var(--vw)), 60px) + var(--door-bottom)) calc(clamp(28px, calc(6 * var(--vw)), 110px) + var(--door-left));
+  overflow: hidden;
+}
+/* The shade behind the column stays left of the creation hero: wider, it greys its helmet and shoulders to 0.6. */
+#auth::before, #unsupported::before { content: ""; position: fixed; inset: 0; z-index: var(--z-behind); background: radial-gradient(ellipse 36% 72% at 20% 30%, var(--panel), transparent); pointer-events: none; }
+#auth::after, #unsupported::after { content: ""; position: fixed; inset: 0; z-index: var(--z-behind); background: var(--page); transition: opacity 1.4s ease-out; pointer-events: none; }
+body[data-orbit] #auth::after { opacity: 0; }
+/* The unsupported-browser screen (unsupported.ts): the front door's column, a card in place of the form. */
+#unsupported .panel { position: relative; }
+#unsupported .auth-card p { margin: 0; color: var(--text); }
+.auth-mark { width: min(560px, 100%); flex: none; }
+.auth-mark h1 { margin: 0; line-height: 0; }
+.auth-mark img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 16px #000c); }
+.auth-card { width: min(100%, 420px); flex: none; }
+.tabs { margin-bottom: 20px; }
+.auth-card label { display: block; margin-bottom: 12px; font: 700 var(--type-label)/1.4 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted); }
+:root :is(#auth-form input, #name) { margin-top: 6px; padding: 9px 12px; font-size: 16px; }
+/* A card's title speaks as the game's window titles do, off-white Oxanium in sentence case, a size up for the front
+   door, at the card's head without the HUD's raised strip. */
+:root #auth .panel-head { min-height: 0; margin: 0; padding: 2px 0 4px; background: none; box-shadow: none; }
+:root #auth .panel-head h2 { margin: 0; font: 700 20px/1.2 var(--font-heading); letter-spacing: var(--name-tracking); text-transform: none; color: var(--title-text); }
+.auth-card input::placeholder { color: var(--muted); opacity: .7; }
+#auth .panel { overflow: hidden; }
+:root[data-short] :is(#auth, #unsupported) { gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+:root[data-short] #auth .creation-head { margin-bottom: 0; }
+#auth-error, #creation-error, #restoration-error { margin: 0 0 14px; color: var(--hostile); font-size: var(--type-body); }
+#auth-error:empty, #creation-error:empty, #restoration-error:empty { display: none; }
+/* The front door's column under the title stands on the sky at the title's width, with no casing: the doors, a form
+   behind one of them, a saved session coming back, the update. Its words float, outlined as floating text is; a field
+   keeps its well, and its own text no outline. Only creation, a whole window of controls, keeps a casing. */
+:root #auth :is(#credentials, #auth-update) { width: min(100%, 560px); padding: 0; overflow: visible; background: none; box-shadow: none; }
+:root #auth :is(#credentials, #auth-update)::before { content: none; }
+:root #credentials :is(label, #auth-error, #restoration-error, #restoration-status), .auth-caption { -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; }
+:root #credentials input { -webkit-text-stroke: 0; }
+/* Above a form or the update key, what the player is doing: the label voice a size up for the front door, in the text's
+   own white so it heads the field labels under it rather than joining them. */
+.auth-caption { margin: 0 0 10px; font: 700 14px/1.2 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--text); }
+#auth-form > .auth-caption { margin-bottom: 18px; }
+/* The front door's keys are a ship's console keys (hud.css --key-*): a blue enamel cap raised in a steel bezel, a black
+   seam between them, the legend in white capitals cut into the cap. A way back or aside (Back, Use another account)
+   wears the darker cap. Pointing at a key lights the lamp behind it: dawn rises from the cap's foot, the legend warms
+   and the light spills under the key. Pressed, the cap sinks into its bezel's shade with its lamp still lit.
+   Tried before: a raised graphite plate, a mid-grey gradient slab, read as a web page's button and was the brightest
+   thing under the title. A lamp lighting the whole cap cream glared on the wide keys, and amber washed over the whole
+   blue cap turned it beige. */
+:root #auth button.hero {
+  --key-bezel: 3px; --key-lip: 3px; --key-shade: 14px; --key-cast: 0 8px 20px #000c; --key-face: var(--key-cap); --key-frame: var(--key-steel);
+  --key-seat: inset 0 2px #ffffff2e, inset 0 calc(-1 * var(--key-lip)) #0006, inset 0 0 var(--key-shade) #0000005a;
+  --key-spill: 0 0 0 #f0913a00, 0 0 0 #f0913a00; --key-spill-lit: 0 0 20px #f0913a2e, 0 12px 22px -10px #f0913a80;
+  --control-fill-primary: var(--key-face), var(--key-frame); --control-fill-primary-hover: var(--control-fill-primary);
+  --control-edge: 0 0 0 1px var(--outline), inset 0 0 0 1px var(--outline), var(--key-seat), var(--key-cast), var(--key-spill);
+  position: relative; isolation: isolate; min-height: 44px; padding: 8px 20px; border: var(--key-bezel) solid transparent;
+  color: var(--title-text); font: 700 16px/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase;
+  text-shadow: 0 -1px #000a, 0 1px var(--outline), 0 0 0 #ffa63a00;
+  transition: var(--control-transition), text-shadow 100ms ease-out;
+}
+:root #auth button.hero::before { content: ""; position: absolute; inset: 1px; z-index: var(--z-behind); background: var(--key-lamp); opacity: 0; transition: opacity 140ms ease-out; pointer-events: none; }
+:root #auth button.hero.quiet { --key-face: var(--key-cap-quiet); --key-frame: var(--key-steel-quiet); }
+:root #auth button.hero:hover:not(:disabled) { --key-spill: var(--key-spill-lit); color: var(--key-lamp-text); text-shadow: 0 -1px #000a, 0 1px #2b1500, 0 0 12px #ffa63a80; }
+:root #auth button.hero:hover:not(:disabled)::before { opacity: 1; }
+:root #auth button.hero:active:not(:disabled) { --key-face: var(--key-cap-down); --key-seat: inset 0 4px 7px #000d, inset 0 0 #0000, inset 0 0 #0000; --key-cast: 0 3px 8px #000c; }
+:root #auth button.hero:disabled { background: var(--key-cap-off), var(--key-steel-off); box-shadow: 0 0 0 1px var(--outline), inset 0 0 0 1px var(--outline); text-shadow: none; }
+/* Side by side only where both legends fit on their keys; a narrower door stacks them. */
+#auth-choice, #play-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 272px), 1fr)); gap: 12px; }
+#play-modes > :is(p, div), #auth-choice #modes-back { grid-column: 1 / -1; }
+#play-modes p:empty { display: none; }
+.save-actions { display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: center; }
+:root #auth .save-actions :is(a, button) { color: var(--title-text); font: 700 16px/1.4 var(--font); padding: 4px 0; background: none; box-shadow: none; border: 0; text-shadow: 0 1px 4px #000, 0 1px 2px #000; }
+:root #auth .save-actions :is(a, button):hover { color: var(--key-lamp-text); text-decoration: underline; }
+/* Under the title the keys stand a size up again, the form's as the doors'. */
+:root #auth :is(#play-modes > button, #auth-choice > button, #auth-reload, #auth-form .auth-actions > button) { min-height: 64px; padding-inline: 12px; font-size: 20px; }
+/* The doors and the update key rise into place as the front door comes up. */
+:root #auth :is(#auth-choice > button, #auth-reload) { animation: door-rise 360ms cubic-bezier(.2, .8, .2, 1) backwards; }
+:root #auth #auth-choice > button + button { animation-delay: 70ms; }
+@keyframes door-rise { from { opacity: 0; translate: 0 10px; } }
+#auth-restoration { display: grid; justify-items: start; gap: 12px; }
+#restoration-status { margin: 0; overflow-wrap: anywhere; color: var(--title-text); font: 600 20px/1.3 var(--font-heading); letter-spacing: var(--name-tracking); }
+#restoration-status strong { font-weight: 700; }
+:root #restoration-error { margin: 0; }
+:root #auth #auth-another-account { width: auto; max-width: 100%; }
+/* The update's lone key is a door's size: one of the two doors' where they stand side by side, the column's where they
+   stack. */
+:root #auth #auth-update { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 0 12px; }
+#auth-update .auth-caption { grid-column: 1 / -1; }
+/* Creation: one panel in the credentials card's place, in reading order: the captain's name, its label its placeholder;
+   the fourteen slots by swatch and name in two columns read down; the selected slot's colour, its name across from
+   Randomize, which colours every slot; the tuned swatches and R, G, B; Back and Begin at the foot. As wide as its
+   swatch row needs, not the title's width.
+   Everything shows unscrolled at every window size. The live person stands before Earth on the right
+   (ui/suit-colours.ts). */
+:root #auth .creation-card { width: min(100%, 420px); flex: none; }
+#creation-form { display: flex; flex-direction: column; gap: 8px; }
+:root :is(#name, #creation-error) { margin: 0; }
+.creation-section { display: flex; flex-direction: column; gap: 4px; }
+/* The colour's name heads its swatches, across from Randomize, a small quiet plate. */
+.creation-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
+:root .creation-head .picker-name { font: 700 var(--type-small)/1.3 var(--font); }
+:root #auth .creation-head button.hero {
+  flex: none; width: auto; min-height: 24px; padding: 0 10px; font-size: var(--type-label);
+  --key-bezel: 2px; --key-lip: 2px; --key-shade: 6px; --key-cast: 0 3px 8px #000a; --key-spill-lit: 0 0 8px #f0913a2e, 0 5px 9px -4px #f0913a80;
+}
+.creation-slot-list { display: grid; grid-template-rows: repeat(7, 26px); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 8px; }
+.picker-swatches { display: grid; grid-template-columns: repeat(11, 26px); justify-content: space-between; row-gap: 8px; }
+.picker-name { margin: 0; font-weight: 700; font-size: var(--type-body); color: var(--muted); }
+/* R, G and B: each one well holding its letter and its number, without the browser's spin arrows (the arrow keys still
+   step the number). */
+.picker-rgb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.auth-card .picker-rgb label { display: flex; align-items: center; margin: 0; background: var(--well); box-shadow: var(--frame-edge); font: 700 var(--type-label)/1 var(--font); letter-spacing: 0; color: var(--muted); }
+.picker-rgb label span { padding-left: 10px; }
+:root .picker-rgb label input { width: 100%; min-width: 0; margin: 0; padding: 8px 10px 8px 8px; background: none; box-shadow: none; color: var(--text); appearance: textfield; }
+/* The well lifts its rim while its number takes typing, as a lone field's does. */
+:root .picker-rgb label input:focus { box-shadow: none; }
+:root .auth-card .picker-rgb label:focus-within { box-shadow: var(--field-focus-edge); }
+.picker-rgb input::-webkit-inner-spin-button, .picker-rgb input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.auth-actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.auth-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; }
+/* The way back is a square key, its mark in the legend's white. */
+:root #auth :is(#auth-back, #creation-back) { width: 44px; padding: 0; }
+:is(#auth-back, #creation-back) .mark-slot { font-size: 22px; }
+/* Under the title the way back is a square key as tall as the form's. */
+:root #auth #auth-form #auth-back { width: 64px; padding: 0; }
+#auth-back .mark-slot { font-size: 28px; }
+
+/* ------------------------------------------------------------------------------------------------ the shell */
+/* The game draws its own pointer over the interface too (ART "HUD and UI"): the root wears the default one
+   (ui/cursors.ts wearGameCursor), which every element inherits, text fields included; Comms' grip wears the loot claw.
+   On foot the world canvas shows what a click there works. */
+canvas.game-cursor { cursor: var(--game-cursor, default); }
+
+/* The interface scale (settings.ts applyUiScale) zooms every layer of the interface: the shell's here, the HUD (#hud),
+   the scene's own (#scene-layer: the helm's HUD, the cabin's prompt and picker) and what stands at a projected point
+   (nameplates, markers and speech, each layer by its own rule, since #world-markers and the body are never zoomed).
+   Combat floats alone stay 1:1: their rule undoes the scale. A media query sees the window unscaled, so the layout's
+   breakpoints are the root's attributes, measured in the scale's px: data-narrow, data-tight, data-compact and
+   data-short. */
+#shell { position: fixed; inset: 0; z-index: var(--z-shell); pointer-events: none; }
+#shell > *, #hud, #scene-layer, #dev-layer { zoom: var(--ui-scale, 1); }
+#shell button, #shell input, #shell .panel, #chat-panel { pointer-events: auto; }
+/* The shared HUD grid owns corners and rails. */
+/* Their tiles are Comms' casing in small: its fill and its rim, resting as it does (--hud-rest) with the world showing
+   through, and flat, with no cap's light or shade. Pointed at, or with their window open (gold), a tile is whole. Their
+   marks and keys stay whole. */
+#buttons { --control-edge: var(--hud-edge); --control-fill: color-mix(in srgb, var(--panel-raised) calc(var(--hud-rest) * 100%), transparent); --disabled-fill: var(--disabled-fill-rest); display: flex; justify-content: flex-end; gap: 14px 12px; padding: 4px 8px 8px 4px; }
+#buttons button { position: relative; display: grid; place-items: center; width: 40px; min-height: 40px; padding: 0; }
+/* The menu marks (hud/marks.ts, filled at boot from index.html's placeholders) fill most of the button; the key label
+   sits over the mark's bottom-left corner. */
+.mark-slot { display: inline-flex; flex: none; }
+#buttons .mark-slot { font-size: 22px; }
+
+#buttons kbd { position: absolute; left: 4px; bottom: 3px; white-space: nowrap; }
+:root[data-buttons-hidden] #buttons { opacity: 0; visibility: hidden; }
+
+/* The ground map's chart table: a faint grid fixed to the station's metres (ui/map.ts paints its size and offset) over
+   the maps' dark well. The hull lies on it as one plate, its unexplored decks dark, found rooms lit on top. */
+.map-view {
+  display: block; width: 100%; height: 100%; outline: none;
+  background:
+    linear-gradient(90deg, var(--chart-grid-line) 1px, transparent 1px) var(--chart-grid-x, 0) var(--chart-grid-y, 0) / var(--chart-grid, 24px) var(--chart-grid, 24px),
+    linear-gradient(var(--chart-grid-line) 1px, transparent 1px) var(--chart-grid-x, 0) var(--chart-grid-y, 0) / var(--chart-grid, 24px) var(--chart-grid, 24px),
+    var(--chart-well);
+}
+.map-hull-edge { fill: #3a434b; stroke: #3a434b; stroke-width: 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map-hull-plate { fill: #151a20; pointer-events: none; }
+/* A found room stands a clear step off the chart's well, and what stands in it a step off its floor: a shade darker,
+   the rooms sank into the well and the station's shape took a second look to find. */
+.map-floor-light { stop-color: #37424a; }
+.map-floor-shade { stop-color: #2a333a; }
+.map-floor { fill: var(--map-floor-fill, var(--map-floor)); stroke: #566067; stroke-width: .75; vector-effect: non-scaling-stroke; }
+.map-wall { fill: #aaa99a; stroke: #171c20; stroke-width: .75; vector-effect: non-scaling-stroke; }
+.map-door { fill: #b49a63; stroke: #171c20; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-glass { fill: #64969b; stroke: #172328; stroke-width: .75; vector-effect: non-scaling-stroke; }
+.map-prop { fill: #424d54; stroke: #5f6b71; stroke-width: .65; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* Open ground (ui/map-ground.ts) in the plan's own tones and lines: flat floor, the floor the sun never reaches a shade
+   darker, and contours in its quiet line colour, each 50 m line a little stronger. The rim is the zone's wall, drawn as
+   a room's is: one pale wall line where the floor ends, nothing beyond. */
+.map-ground path { pointer-events: none; }
+.map-ground-floor { fill: #313a41; }
+.map-ground-rim { fill: none; stroke: #aaa99a; stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-ground-shadow { fill: #20262c; }
+.map-contour { fill: none; stroke: #485155; stroke-width: .75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-contour-major { stroke: #5c6668; stroke-width: 1.1; }
+/* Steep ground on the floor (crags, a trench's sides, boulders) is landform, not the zone's wall: a step off the floor
+   tone, edged in the contours' line, so the rim stays the only strong line on the chart. */
+.map-ground-wall { fill: #3c464e; stroke: #5c6668; stroke-width: .75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* A glass pond: the chart's darkest tone with a pale edge, as glass shows black with a bright rim. */
+.map-ground-glass { fill: #0d1216; stroke: #7d8a8e; stroke-width: .75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* Hover the whole symbol, including transparent space inside its outline and between its parts. */
+.map-view g[data-tip] { pointer-events: bounding-box; }
+/* The marks (hud/marks.ts) in map units: each group scales its 24-unit mark to its screen size. */
+.map-view .map-mark .emblem { width: 24px; height: 24px; }
+.map-view .map-player { --mark-body: var(--self); transform: scale(calc(var(--map-you) * var(--map-px, .2))); }
+.map-view .map-you { pointer-events: none; }
+.map-view .map-objective { transform: scale(calc(.66 * var(--map-px, .2))); }
+.map-view .map-marker-contact { transform: scale(calc(1.1 * var(--map-px, .2))); }
+.map-mark[data-work] { --mark-body: var(--work-color); }
+.map-marker-incomplete[data-work] { --mark-body: var(--muted); }
+.map-marker-ready[data-work] { --mark-body: var(--quest); }
+.map-view .map-transporter { transform: scale(calc(.75 * var(--map-px, .2))); }
+.map-pad { --pad-tone: var(--muted); }
+.map-pad[data-reached="true"] { --pad-tone: var(--ochre); }
+.map-pad-edge { stroke: var(--edge); stroke-width: 3.5; }
+.map-pad-ring { stroke: var(--pad-tone); stroke-width: 1.5; }
+/* A doorway out to somewhere not found yet: a chalk arrowhead out onto the dark hull, larger than the other symbols. */
+.map-exit { fill: var(--chalk); stroke: var(--edge); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* Symbols are unit-sized; --map-px (user units per CSS pixel, ui/map.ts) keeps them one screen size. */
+.map-view path.map-symbol { transform: scale(calc(7 * var(--map-px, .2))); }
+.map-view path.map-exit { transform: scale(calc(11 * var(--map-px, .2))); }
+.map-view path:is(.map-pad-edge, .map-pad-ring) { fill: none; vector-effect: non-scaling-stroke; transform: scale(calc(14 * var(--map-px, .2))); }
+.map-view path.map-tracked-ring { fill: none; stroke: var(--ochre); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform: scale(calc(14 * var(--map-px, .2))); }
+.map-view .map-ping { transform: scale(calc(1.111111 * var(--map-px, .2))); animation: map-ping-pulse 1s ease-out infinite; }
+.map-view .map-ping-reach { fill: none; pointer-events: none; transform: scale(calc(1.805556 * var(--map-px, .2))); }
+@keyframes map-ping-pulse {
+  from { transform: scale(calc(.833333 * var(--map-px, .2))); opacity: 1; }
+  to { transform: scale(calc(1.805556 * var(--map-px, .2))); opacity: .2; }
+}
+.map-room-outline { fill: none; stroke: none; pointer-events: none; vector-effect: non-scaling-stroke; }
+.map-room-outline.map-room-tracked { fill: color-mix(in srgb, var(--ochre) 4%, transparent); stroke: var(--ochre); stroke-width: 1.5; stroke-dasharray: 5 3; }
+/* Hover is a pale enamel edge; tracked rooms keep their stronger ochre route identity. */
+.map-room-outline.map-room-hover { fill: #e4e8df0f; stroke: #bdc4bc; stroke-width: 1; }
+.map-room-outline.map-room-tracked.map-room-hover { fill: color-mix(in srgb, var(--ochre) 9%, transparent); stroke: var(--ochre); stroke-width: 2; }
+/* The area under the pointer, named at the chart's head (ui/map.ts): outlined words in the title's face, its levels
+   under it in the body's, deaf to the pointer so the chart under them still answers. */
+.map-area-label { pointer-events: none; }
+.map-area-label text { text-anchor: middle; paint-order: stroke fill; stroke: var(--outline); stroke-linejoin: round; }
+.map-area-name { font: 700 20px/1 var(--font-heading); letter-spacing: var(--name-tracking); fill: var(--title-text); stroke-width: 4px; }
+.map-area-levels { font: 400 var(--type-body)/1 var(--font); fill: var(--text); stroke-width: 3px; }
+/* Both maps, the ground map (#map-panel) and the star map (.space-map), are one window (ui/map-window.ts): centred, and
+   narrow enough to leave 238 px clear on both sides for the rails. Its title and map controls share the same slim frame
+   strip as every window. */
+.map-window { top: 50%; left: 50%; translate: -50% -50%; width: var(--map-window-width); height: var(--map-window-height); gap: 4px; --window-pad: 4px; }
+/* Swapping maps puts one in the other's place: an open fade would flash the world between them. */
+.map-window[data-swapped] { animation: none; }
+/* Windows and a player's context menu lift their shell over the unit frames in the later HUD grid. */
+#shell:has(> #map-panel:not([hidden]), > .panel[open], > #party-overlay > .party-menu:not([hidden])) { z-index: var(--z-panel); }
+.map-window .map-title { max-width: none; margin: 0; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; pointer-events: none; }
+.map-controls { display: flex; align-items: center; gap: 4px; }
+.panel-head .map-controls { flex: none; }
+.map-controls button.btn { min-width: 24px; min-height: 24px; padding: 0 8px; font-size: var(--type-button); }
+/* The zoom marks centre in the button box; on the text baseline they ride above the labels' middle. */
+.map-controls :is(.map-zoom-in, .map-zoom-out) { display: grid; place-items: center; }
+.map-controls :is(.map-zoom-in, .map-zoom-out) .mark-slot { font-size: var(--type-body); }
+/* Each map's chart well (its ground grid or starfield is its own) under one rim. */
+.map-chart { display: block; flex: 1 1 0; min-width: 0; min-height: 160px; border-radius: 0; box-shadow: inset 0 0 0 1px #030506, inset 0 0 0 2px #30373b; touch-action: none; }
+:root .map-chart:focus:not(:focus-visible) { outline: none; }
+:root .map-chart:focus-visible { outline: 1px solid var(--text); outline-offset: -2px; }
+
+/* Party vitals float below self: level, name and percentage inside each bar; availability below when needed. */
+#party-slot { display: contents; }
+#party-frames { display: grid; gap: 5px; width: 210px; }
+.party-member { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 5px; min-height: 22px; font-size: var(--type-label); pointer-events: auto; }
+.party-member[data-defeated] strong { color: var(--hostile); }
+/* The leader's star (hud/marks.ts) after their name, the name's height. */
+.party-member .party-leader { width: 11px; height: 11px; margin-left: 4px; vertical-align: -1px; }
+.party-member:not([data-leader]) .party-leader { display: none; }
+/* An away member's `<AFK>` after their name, quieter than the name. */
+.party-member .party-afk { margin-left: 4px; color: var(--muted); font-weight: 500; }
+.party-member:not([data-afk]) .party-afk { display: none; }
+.party-level { grid-area: 1 / 1; z-index: var(--z-lift); margin-left: 5px; color: var(--text); font-weight: 700; }
+/* Captain names are at most 12 letters, so they never need clipping: an overflow box would cut the outline and halo. */
+.party-member strong { grid-area: 1 / 2; z-index: var(--z-lift); min-width: 0; white-space: nowrap; font: 700 var(--type-label)/1.45 var(--font-heading); letter-spacing: var(--name-tracking); }
+.party-percent { grid-area: 1 / 3; z-index: var(--z-lift); margin-right: 5px; font-weight: 700; }
+.party-level, .party-percent { font-family: var(--font); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; }
+/* Text inside the bar keeps its outline but no blurred halo, which would smudge the fill. */
+:root .party-member :is(strong, .party-level, .party-percent) { -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 1px 1px var(--outline); }
+.party-member small { color: var(--muted); font-size: var(--type-small); }
+.party-place { grid-column: 1 / -1; }
+.party-shields { position: relative; grid-area: 1 / 1 / 2 / -1; height: 22px; overflow: hidden; }
+.party-shields i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--fill, 0)); }
+:root .party-member:is([data-offline], [data-far], [data-defeated]) .party-shields i { background: var(--fill-dim); }
+:root[data-short] #party-frames { gap: 3px; }
+/* The invitation prompt (top centre, under the target) and a player's menu at the cursor. */
+.party-prompt { z-index: var(--z-prompt); display: grid; gap: 4px; padding: 12px 14px; pointer-events: auto; text-align: center; }
+.party-prompt p { margin: 0; font-size: var(--type-body); }
+/* An invite reads as a card: what is offered as a kicker, who offers it, then the choice. */
+.party-prompt .party-prompt-kicker { font: 700 var(--type-small)/1 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted); }
+.party-prompt .party-prompt-name { margin-top: 4px; font: 700 20px/1.2 var(--font-heading); letter-spacing: var(--name-tracking); color: var(--title-text); overflow-wrap: anywhere; }
+.party-prompt .party-prompt-detail { color: var(--muted); font-size: var(--type-label); }
+.party-prompt .party-prompt-buttons { margin-top: 8px; }
+.party-prompt-buttons { display: flex; justify-content: flex-end; gap: 6px; }
+.party-menu { position: fixed; z-index: var(--z-menu); display: grid; gap: 2px; min-width: 170px; margin: 0; padding: 6px; list-style: none; pointer-events: auto; }
+.party-menu-title { padding: 4px 8px; color: var(--text); font-weight: 700; }
+.party-menu-item { width: 100%; padding: 4px 8px; text-align: left; }
+/* The menu's entries read as the window buttons do (body face, the button size and weight), flat on the menu's plate. */
+:root .party-menu button.party-menu-item { border: 0; background: none; box-shadow: none; color: var(--text); font: 600 var(--type-button)/1.3 var(--font); letter-spacing: 0; }
+:root .party-menu button.party-menu-item:is(:hover, :focus-visible):not(:disabled) { background: var(--row-hover); }
+:root[data-touch] .party-menu button.party-menu-item { min-height: calc(40px / var(--ui-scale, 1)); }
+
+/* Comms: bottom left, no title and no channel label. The player's lines of history over the entry bar, both always on
+   screen on one tile; the chosen channel shows only as the colour of the line being typed. */
+#chat-slot { display: contents; }
+:root { --chat-width: 384px; }
+/* History and the reserved entry well stay inside the small HUD casing. */
+#chat-panel { width: var(--chat-width); padding: 12px 6px 8px; }
+/* Comms always shows its chosen count of whole history lines, however few have arrived, so the buttons and windows
+   above it never move as lines come in. A line is a one-line message and the gap after it: a wrapped message's lines
+   sit closer together than separate messages. */
+#chat-messages {
+  --chat-leading: 1.3; --chat-gap: .2em;
+  display: flex; flex-direction: column; gap: var(--chat-gap);
+  height: calc(var(--chat-lines, 5) * (var(--chat-leading) * 1em + var(--chat-gap)) - var(--chat-gap));
+  overflow-y: auto; overflow-x: hidden; margin: 0 0 6px; padding: 0; list-style: none;
+  font-size: var(--type-body); line-height: var(--chat-leading); overscroll-behavior: contain;
+}
+/* A short history sits on the entry row; an auto margin, unlike flex-end, keeps overflowed lines scrollable. */
+#chat-messages > li:first-child { margin-top: auto; }
+.chat-entry { flex: none; min-height: 34px; }
+#chat-messages li { overflow-wrap: anywhere; }
+/* Figures in sentences take their natural widths; the HUD's tabular figures are for readouts. */
+#chat-messages, #chat-input { font-variant-numeric: lining-nums proportional-nums; }
+/* Chat speaks in one face: a speaker's or item's name is part of its sentence, so it keeps Sofia Sans and stands out by
+   weight (and an item's tone) rather than in the names' voice. */
+#chat-messages :is(b, .name) { font-family: var(--font); font-weight: 700; letter-spacing: 0; }
+#chat-messages b { color: inherit; }
+/* Each channel has one colour, its sender's name and words alike, and the line being typed to it takes it too. */
+#chat-messages li, #chat-input { color: var(--local); }
+#chat-messages .chat-party, #chat-panel[data-channel="PARTY"] #chat-input { color: var(--party); }
+#chat-messages .chat-global, #chat-panel[data-channel="GLOBAL"] #chat-input { color: var(--global); }
+#chat-messages .chat-whisper { color: var(--whisper); }
+/* An emote is said nearby, so it takes the local colour; the italic sets it apart from what is said. */
+#chat-messages .chat-emote { font-style: italic; }
+#chat-messages .system { color: var(--system); }
+/* The input fills a permanent well, so focus never moves the history or the panel. */
+#chat-form { display: flex; align-items: stretch; min-height: 34px; margin: 0; }
+#chat-input { flex: 1; min-width: 0; margin: 0; padding: 6px 8px; font-size: var(--type-body); caret-color: currentColor; }
+
+/* The menu is centred over everything; Friends takes the window stack's one width (hud/layout.css). */
+#menu-panel { width: 340px; }
+#social-panel, #menu-panel { overflow: visible; }
+#social-panel, #menu-panel { gap: 8px; }
+#menu-panel .panel-head kbd, #social-panel .panel-head kbd { margin-right: 4px; }
+/* The gap parts the list from the bar; an empty list is hidden, so the bar then sits right under the head. */
+.friends-section { display: flex; flex-direction: column; flex: 1 1 auto; gap: 16px; min-width: 0; min-height: 0; overflow: hidden; }
+#social-panel > :not(.friends-section) { flex-shrink: 0; }
+#social-title .social-count { display: inline; margin: 0 0 0 6px; color: var(--muted); font: 500 var(--type-label)/1 var(--font); letter-spacing: 0; }
+/* Each person is a plate: a name, then one line of place/role. A click selects it (the gold frame), the bar below acts on it. */
+.social-list { display: grid; flex: 1 1 auto; align-content: start; min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0; padding: 0; list-style: none; }
+.social-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-height: 36px; padding: 4px 8px; }
+.social-list li.social-plate { cursor: pointer; }
+.social-list li.social-plate:hover { background: var(--row-hover); }
+.social-list li.social-plate[aria-selected="true"] { background: var(--control-fill-gold); box-shadow: var(--control-edge-gold); color: var(--gold-text); }
+.social-list li.social-plate[aria-selected="true"] > :is(span, small) { color: var(--gold-text); }
+.social-list li.social-plate:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
+.social-list li > span { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; }
+/* A plate is a person: their name in the names' voice over where they are. */
+.social-list li.social-plate > span { font: 700 var(--type-body)/1.3 var(--font-heading); letter-spacing: var(--name-tracking); }
+.social-list li > small { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: var(--type-label); line-height: 16px; }
+.social-list button { width: auto; padding: 2px 8px; font-size: var(--type-button); }
+/* A friend: a light before the name, green while they're on; off, the row dims. */
+.friends-list li > span::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 1px; border-radius: 50%; background: var(--dim);
+}
+.friends-list li[data-online] > span::before { background: var(--friendly); box-shadow: none; }
+.friends-list li:not([data-online]) > span { color: var(--muted); }
+/* One bar under the list: Add Friend, and Remove Friend for the friend selected. */
+.social-actions { display: flex; flex: none; flex-wrap: wrap; gap: 6px; }
+.social-actions button { width: auto; }
+/* Add Friend (ui/social.ts): a small window over the game, centred, in Feedback's dress. */
+#friend-add-panel {
+  inset: 0; margin: auto; width: min(320px, calc(var(--screen-w) - 48px)); max-width: none; height: fit-content; color: var(--text);
+}
+#friend-add-panel:not([open]) { display: none; }
+.friend-add-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.friend-add-form input { margin: 0; padding: 6px 10px; }
+.friend-add-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.friend-add-actions button { width: auto; min-width: 88px; }
+.menu-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px; background: var(--well); box-shadow: inset 0 0 0 1px var(--outline), inset 0 2px 5px #0007, 0 1px #45495166; }
+:root #menu-panel .menu-actions button { min-width: 0; min-height: 34px; padding: 8px 10px; text-align: left; overflow-wrap: anywhere; }
+.menu-visit { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: var(--type-label); overflow-wrap: anywhere; }
+.menu-status[data-status="DISCONNECTED"] .menu-status-label { color: var(--hostile); }
+
+/* Settings grows down from a stable top anchor; tall tabs scroll under fixed header, tabs and foot. */
+#settings-panel {
+  --settings-top: clamp(16px, calc(var(--screen-h) * .08), 64px);
+  inset: var(--settings-top) 0 auto; margin: 0 auto; width: min(640px, calc(var(--screen-w) - 32px)); max-width: none; height: fit-content;
+  max-height: calc(var(--screen-h) - var(--settings-top) - 16px); overflow: visible; color: var(--text); gap: 8px;
+}
+#settings-panel > * { flex-shrink: 0; }
+#settings-panel > .settings-section { flex: 0 1 auto; }
+#settings-panel:not([open]) { display: none; }
+.binding-reset {
+  flex: none; width: 22px; height: 22px; padding: 0; font: 400 16px/20px var(--font);
+}
+.settings-tabs { display: flex; }
+.settings-tabs button { flex: 1; min-width: 0; }
+.settings-section {
+  display: grid; align-content: start; gap: 12px; min-height: 0; margin: 0; padding: 0;
+  overflow-x: hidden; overflow-y: auto;
+}
+/* A group's heading is the marker a player scans for: a step brighter than the quiet labels elsewhere, and flush with
+   the rows under it. */
+:root .settings-section > .settings-group > h3 { margin-bottom: 4px; padding-inline: 0; color: #e8eaee; }
+.settings-group { min-width: 0; padding: 9px 10px 5px; background: var(--well); box-shadow: inset 0 0 0 1px var(--outline), 0 1px #44495255; }
+.settings-note { margin: 8px 0 0; color: var(--muted); font-size: var(--type-label); line-height: 1.35; }
+#feedback-panel > .settings-note { margin: 0; }
+/* A setting: its name, then its control. */
+.setting {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 8px; align-items: center; min-height: 32px; padding: 4px 0;
+  font: 400 var(--type-body)/1.4 var(--font); overflow-wrap: anywhere;
+}
+.setting-control { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.setting input { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.setting input[type="range"] { display: block; flex: 1; width: auto; min-width: 0; }
+.setting:has(input:disabled) { color: var(--disabled-text); }
+.setting input[type="range"]:disabled { opacity: 0.5; }
+.setting output { flex: none; min-width: 40px; color: var(--muted); font-size: var(--type-label); text-align: right; }
+/* Every option of a choice is a third of the control's width, a three-way choice's column, so two- and three-way
+   choices line up down the list. */
+.setting-control.segmented label { flex: 0 0 calc((100% - 8px) / 3); }
+/* A choice: the HUD's pill tabs, one per option; the arrow keys move along them. */
+.segmented { justify-self: stretch; gap: 4px; }
+.segmented label { position: relative; display: block; flex: 1; min-width: 0; }
+.segmented input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+/* An on/off setting: one cap at the head of the control's column, framed gold and ticked when on. */
+.tickbox { position: relative; flex: none; width: var(--control-height); height: var(--control-height); }
+:root .setting .tickbox input { appearance: none; display: block; width: 100%; height: 100%; background: var(--control-fill); box-shadow: var(--control-edge); transition: var(--control-transition); }
+:root .setting .tickbox input:hover { background: var(--control-fill-hover); }
+:root .setting .tickbox input:checked { background: var(--control-fill-gold); box-shadow: var(--control-edge-gold); }
+.tickbox .emblem { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); --mark-body: var(--gold-text); pointer-events: none; visibility: hidden; }
+.tickbox input:checked + .emblem { visibility: visible; }
+/* A key binding: the action, two keycaps (the HUD's kbd, larger) and, once it differs from its defaults, a reset. */
+.binding-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 26px; gap: 6px; align-items: center; min-height: 36px; padding: 3px 0;
+  font-size: var(--type-body);
+}
+.binding-key { padding: 2px 6px; }
+.binding-reset { font-size: 15px; }
+.binding-reset .emblem { width: 15px; height: 15px; }
+.binding-reset:disabled { visibility: hidden; }
+/* The footer, on Keybinds: what the last key press did, and resetting every key. The status line answers a press, so it
+   speaks as prompts do, its keys as the list's caps at the panel header's size. */
+.settings-foot { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
+.binding-status { flex: 1; min-width: 0; margin: 0; color: var(--text); font: 600 var(--type-body)/1.6 var(--font-heading); letter-spacing: var(--name-tracking); }
+:root .binding-status kbd { min-width: 20px; min-height: 20px; margin: 0 2px; padding: 0 4px; font-size: var(--type-label); letter-spacing: 0; vertical-align: 1px; }
+.settings-foot .pill { flex: none; padding: 5px 16px; }
+
+/* Feedback (ui/feedback.ts): a modal dialog in Settings' dress, over the game. The draft
+   flexes with the window, so the actions below it always stay on screen. */
+#feedback-panel {
+  inset: 0; margin: auto; width: min(560px, calc(var(--screen-w) - 48px)); max-width: none; height: fit-content;
+  max-height: calc(var(--screen-h) - 48px); color: var(--text);
+}
+#feedback-panel:not([open]) { display: none; }
+#feedback-panel > .panel-head { flex: none; }
+.feedback-form { display: flex; flex: 1 1 auto; flex-direction: column; gap: 10px; min-height: 0; margin: 0; }
+.feedback-form > :not(textarea) { flex: none; }
+.feedback-form textarea {
+  display: block; flex: 1 1 auto; width: 100%; min-height: 88px; resize: none; padding: 10px 12px; color: var(--text); font: 400 var(--type-body)/1.45 var(--font);
+  scrollbar-gutter: auto; overscroll-behavior-y: contain;
+}
+.feedback-form textarea::placeholder { color: var(--dim); }
+.feedback-meta { display: flex; justify-content: flex-end; }
+.feedback-count { margin-left: auto; color: var(--dim); font-size: var(--type-label); }
+.feedback-error { margin: 0; color: var(--hostile); font-size: var(--type-label); }
+.feedback-error:empty { display: none; }
+.feedback-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.feedback-actions button { width: auto; min-width: 112px; }
+.feedback-done { display: flex; flex-direction: column; gap: 14px; }
+.feedback-done p { margin: 6px 0 0; font-size: var(--type-body); }
+
+/* ------------------------------------------------------------------------------------------------ over everything */
+/* Refusals and objectives share Feedback; Discovery stands under all three of its lines. */
+#notice { position: relative; z-index: var(--z-notice); pointer-events: none; }
+#notice .feedback-feed, #notice .discovery-feed {
+  position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100%, 480px);
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+
+#notice .discovery-feed { z-index: var(--z-lift); top: max(calc(3 * (18px * 1.3 + 3px)), var(--hud-invitation-bottom, 0px)); width: min(100%, 720px); }
+#notice :is(.feedback-feed, .discovery-feed):empty { display: none; }
+#notice .discovery {
+  padding: 0 0 13px; text-align: center; overflow-wrap: anywhere;
+  animation: discovery-in .3s ease-out; transition: opacity .8s;
+}
+#notice .discovery.leaving { opacity: 0; }
+/* The hero kicker spaces its capitals wider than a window label: it is read once, at a glance, over the world. */
+.discovery-kicker { font: 700 var(--type-hero-kicker)/1 var(--font); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.discovery-name { font: 600 var(--type-hero)/1.1 var(--font); margin-top: 8px; text-wrap: balance; }
+/* Hero size needs the heavier outline the bar readouts use to stay legible over bright scenes. */
+.discovery :is(.discovery-kicker, .discovery-name) { -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; }
+#notice .feedback-row {
+  margin: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere;
+  font: 600 18px/1.3 var(--font-heading); letter-spacing: var(--name-tracking);
+  transition: opacity .8s linear;
+}
+#notice .feedback-objective { color: var(--quest); }
+#notice .feedback-refusal { color: var(--hostile); }
+#notice .feedback-row.leaving { opacity: 0; }
+@keyframes discovery-in { from { opacity: 0; } to { opacity: 1; } }
+/* A level reached: the headline slams in on the burst of light the world shows, in the reward gold, its bloom cooling to
+   the plain outline. Every property it animates (opacity, scale, the glow as a filter) runs on the compositor; a
+   text-shadow would restyle and lay out the headline every frame. */
+#notice .discovery.level { animation: level-in .55s cubic-bezier(.2, .9, .25, 1.12); }
+#notice .discovery.level .discovery-name { font-size: var(--type-hero-level); color: var(--gold-text); }
+@keyframes level-in {
+  0% { opacity: 0; scale: 1.5; filter: drop-shadow(0 0 11px #ffc851); }
+  35% { opacity: 1; scale: 1; filter: drop-shadow(0 0 11px #ffc851); }
+  100% { opacity: 1; scale: 1; filter: drop-shadow(0 0 0 transparent); }
+}
+/* Travel and recovery fade through black; ready camera-only switches stay visible. */
+#transition { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; z-index: var(--z-transition); display: grid; place-items: center; background: var(--page); opacity: 0; pointer-events: none; }
+#transition::backdrop { background: transparent; pointer-events: none; }
+#loading { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; z-index: var(--z-loading); display: grid; place-items: center; align-content: center; gap: 24px; background: var(--page); color: var(--text); font-size: var(--type-body); }
+#loading::backdrop { background: transparent; }
+#loading p { max-width: 520px; padding: 0 24px; text-align: center; line-height: 1.5; }
+#loading > div { display: grid; justify-items: center; gap: 12px; }
+#loading button { width: auto; padding-inline: 28px; }
+/* The Moon's one orbit of Earth (ui/loading.ts): its arm turns with the work, and the line it has laid is the progress. */
+.loading-orbit { position: relative; width: 88px; height: 88px; }
+.loading-orbit > * { position: absolute; inset: 0; }
+.loading-orbit > .orbit-world { inset: 24px; }
+.orbit-arm > i { position: absolute; left: 50%; top: 1px; width: 16px; height: 16px; translate: -50% -50%; }
+.loading-orbit .emblem { display: block; width: 100%; height: 100%; }
+
+/* The first half's line fades in over its first 15° from twelve o'clock, so the tail's far end wisps away rather than
+   ending square on the halves' seam; closed, the fade lies under the Moon. The mask reaches past the box for the glow. */
+.orbit-trail { clip-path: inset(-6px -6px -6px 50%); mask: conic-gradient(transparent, #000 15deg) center / 120% 120% no-repeat no-clip; }
+.orbit-trail + .orbit-trail { clip-path: inset(-6px 50% -6px -6px); mask: none; }
+.orbit-trail > span, .orbit-trail > span > span { position: absolute; inset: 0; }
+.orbit-trail > span { clip-path: inset(-6px 50% -6px -6px); }
+.orbit-trail + .orbit-trail > span { clip-path: inset(-6px -6px -6px 50%); }
+/* Its box stands a few pixels past the orbit's, so the glow on the line's outer edge is never cut flat. */
+.orbit-trail > span > span {
+  inset: -4px; background: conic-gradient(#ffffff40, #ffffff4d 240deg, #ffffffb3 330deg, #fff);
+  mask: radial-gradient(circle, transparent 40.8px, #0004 41.8px, #000 42.4px, #000 43.6px, #0004 44.2px, transparent 45.2px);
+}
+
+/* ------------------------------------------------------------------------------------------------ shared finish */
+/* Comes after scene styles and owns every surface's dress. */
+/* Backed surfaces stay opaque so overlaid HUD content cannot compete with their text. */
+:root :is(.panel, .hud-tip, .party-prompt, .party-menu, .flight-tuning, .rc-card, .hl-card, [data-hud-slot="touch-menu"]) {
+  border: 0; border-radius: 0; background: var(--panel-material), var(--panel-solid); box-shadow: var(--window-edge), var(--frame-glow);
+  -webkit-text-stroke: 0; text-shadow: none;
+}
+:root .hud-tip::before { content: ""; position: absolute; inset: 1px 5px auto; height: 1px; background: #b0b4bd40; pointer-events: none; }
+/* A window's casing: a four-pixel steel ring over its edge, the black seam inside it left showing. The cards and menus
+   that stand as small windows wear it too: a party invitation, a race's briefing and result, the helm's notice, the
+   touch menu, the menu at the pointer. A tooltip keeps the thin lit line above, quieter than the window it describes. */
+:root :is(.party-prompt, .rc-card, .hl-card) { position: relative; }
+:root :is(.panel, .party-prompt, .party-menu, .rc-card, .hl-card, [data-hud-slot="touch-menu"])::before { content: ""; position: absolute; inset: 0; padding: 4px; background: var(--window-steel); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+/* Title strips: the window's head, a raised band a step above its section bars, sharing the window's edge. */
+:root :is(.panel-head, .party-menu-title) {
+  background: var(--band-material), var(--panel-strip); box-shadow: var(--strip-edge);
+}
+/* Titles trim to their capitals, so they centre in the strip as its buttons do. */
+:root .panel-head :is(h2, h3, .character-level > *, .menu-status > *, .bag-stats > .salvage > *, .bag-stats .value-figure) { text-box: trim-both cap alphabetic; }
+:root .panel-head :is(kbd, .count-label, small) { color: #c6ced0; font-weight: 500; }
+:root .tip-head { background: var(--panel-strip); }
+/* Floating: what is always on screen and words over the world. No plate; the text carries its own outline and halo. */
+:root :is(.unit-frame, .quest-tracker, .cast-bar, .interact-prompt, .party-member, .discovery, .feedback-row, .cabin-prompt, .build-keys, .tutorial-goal,
+  .bar-row, .resources, .self-shields, .sh-heading, .sh-flight,
+  .sh-prompt, .fh-defense, .rc-run,
+  .combat-text, .target-cast, .rc-flash, .world-marker-area span, .world-marker-chevron span,
+  .sh-marker-distance) {
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: var(--hud-text-shadow);
+}
+/* A marker's name floats like the rest until it stands on a plate, whose text voice is plate.css's. */
+:root :where(.sh-marker:not([data-plate])) .sh-marker-name {
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: var(--hud-text-shadow);
+}
+/* Controls, keycaps and anything filled inside a floating surface draw their own text plainly. The interact prompts are
+   buttons but float on the world, so they keep the floating stroke and halo, on foot, aboard and at the helm alike. */
+:root :is(button, input, textarea, select, kbd, .slot, .tile, .portrait, .tip-icon, .status .art) {
+  -webkit-text-stroke: 0; text-shadow: none;
+}
+/* The interact prompts are buttons but float on the world: the doubled :root out-ranks the plain-text rule above. */
+:root:root button:is(.sh-prompt, .interact-prompt) { -webkit-text-stroke: 2px var(--outline); text-shadow: var(--hud-text-shadow); }
+
+/* Names use Oxanium; labels, body copy and readouts use Sofia Sans. A bare heading element only defaults to the name
+   voice: any rule that names its role (a section label, a subhead) wins over it. */
+:where(h1, h2, h3, h4),
+:root :is(.panel-head h2, .quest-name, .tip-title,
+  .name, .log-row-title, .unit-head .name, .party-member strong,
+  .discovery-name, .hl-card-title, .rc-card-title, .tracked strong) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--name-tracking);
+  text-transform: none;
+}
+/* Window titles are plain text on the raised strip. */
+:root :is(.panel-head h2, .map-title, .party-menu-title) { font: 700 14px/1.2 var(--font-heading); letter-spacing: var(--name-tracking); text-transform: none; -webkit-text-stroke: 0; text-shadow: none; color: var(--title-text); }
+:root :is(.tip-title, .quest-name) { font-size: var(--type-compact-title); line-height: 1.3; }
+/* Section labels are tracked small capitals over their content, with no rule: the casing and wells already divide it. */
+:root :is(.section-title, .quest-section-title, .settings-group > h3, .settings-section h3, .offer-group > h3, .trade-side h3, .hold-head b, .station-sect-head, .creation-head) {
+  margin: 0 0 4px; padding: 3px 2px 0; background: none; box-shadow: none; border: 0;
+  font: 700 var(--type-small)/1.3 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--muted);
+}
+:root .station-label { font: 700 var(--type-small)/1.3 var(--font); letter-spacing: var(--label-tracking); text-transform: uppercase; }
+:root .panel-head kbd { min-width: 20px; min-height: 20px; padding: 0 4px; font-size: var(--type-label); }
+:root :is(.sh-speed-value, .rc-run-clock, .rc-flash-split, .rc-card-time, .hl-card-pay) {
+  font-family: var(--font); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0;
+}
+:root .sh-speed-value { color: var(--text); }
+:root :is(.sh-speed-unit) { letter-spacing: var(--track-caps); }
+:root :is(.fh-title, .gear-label, .hl-card-kicker, .rc-card-kicker) { letter-spacing: var(--track-small); }
+:root :is(small, label, button, kbd, input, textarea, select, output) { font-family: var(--font); }
+/* Prompts name an action, so they speak as the controls do; their keycaps keep the readout face. The tutorial's goal
+   line stands over them (tutorial.css) and speaks at their size: one type for whatever tells the player what to do. */
+:root :is(.interact-prompt, .sh-prompt, .cabin-prompt, .build-keys, .tutorial-goal) { font-family: var(--font-heading); font-weight: 600; font-size: 16px; letter-spacing: var(--name-tracking); }
+:root :is(button, .interact-prompt, .sh-prompt, .cabin-prompt, .build-keys) kbd { letter-spacing: 0; }
+
+/* Controls: raised graphite caps. Gold means chosen (a pressed toggle, the selected tab, segment, row or slot) and wears
+   one treatment, the gold frame; primary actions are the brightest graphite, never gold, and a size up. */
+:root button.btn,
+:root :is(.pill, .tab, .binding-key, .secondary) {
+  min-height: var(--control-height); border: 0; border-radius: 0; background: var(--control-fill); color: var(--text);
+  box-shadow: var(--control-edge); font-family: var(--font-heading); font-weight: 600; letter-spacing: var(--control-tracking); text-transform: none;
+}
+/* A key binding names keys, as keycaps do, so it keeps the readout face. */
+:root button.binding-key { font-family: var(--font); font-weight: 700; letter-spacing: 0; }
+:root :is(button, .loot-row, .offer-row, .choice, .sm-stop, .sm-edge):not(.log-row-button) { transition: var(--control-transition); touch-action: manipulation; }
+:root :is(.btn, .pill, .tab, .secondary, .binding-key):hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--control-fill-hover); box-shadow: var(--control-edge-hover);
+}
+:root #buttons button:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]) { background: var(--control-fill-hover); box-shadow: var(--control-edge); }
+/* World footprints and boundary reward rows must not move under the pointer. */
+:root :is(button, .loot-row, .offer-row, .choice, .sm-stop, .sm-edge):active:not(:disabled, [aria-disabled="true"], .reward, .log-row-button) { translate: 0 var(--press-shift); }
+/* Pressed, a cap sinks into shade. The rule has to out-rank the pointed-at one: a press under the pointer is still
+   pointed at, and while it lost to that, a pressed button only moved a pixel. */
+:root button:is(.btn, .pill, .tab, .secondary, .binding-key, .close, .binding-reset):active:not(:disabled, [aria-disabled="true"]) { background: #0f1115; box-shadow: inset 0 0 0 1px var(--outline), inset 0 3px 5px #0009; color: var(--text); }
+:root .primary { --control-edge: var(--control-edge-primary); min-height: 28px; padding-inline: 18px; }
+.primary:active:not(:disabled) { --control-fill-primary: #2b3037; --control-fill-primary-hover: #2b3037; --control-edge: inset 0 0 0 1px var(--outline), inset 0 3px 5px #000a; }
+:root :is(.primary, .ground-hud .primary, #auth .primary) { background: var(--control-fill-primary); color: var(--text); box-shadow: var(--control-edge); }
+:root :is(.primary, .ground-hud .primary, #auth .primary):hover:not(:disabled, [aria-disabled="true"]) { background: var(--control-fill-primary-hover); }
+:root :is(.btn, .pill, .tab, .secondary, .binding-key)[aria-pressed="true"]:not(:disabled) {
+  background: var(--control-fill-gold); color: var(--gold-text); box-shadow: var(--control-edge-gold);
+}
+:root :is(.ground-hud .primary.danger, #auth .primary.danger, .pill.danger, .pill.armed):not(:disabled, [aria-disabled="true"]) {
+  background: var(--control-fill); color: var(--hostile); box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--hostile);
+}
+:root :is(.btn, .pill, .tab, .secondary, .binding-key, .destination-tile, .party-menu-item, .binding-reset, .loot-row, .offer-row, .choice, .primary, .ground-hud .primary, #auth .primary):is(:disabled, [aria-disabled="true"]) {
+  background: var(--disabled-fill); color: var(--disabled-text); box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--disabled-line);
+  filter: none; opacity: 1;
+}
+/* A disabled button's mark greys with its words (the map's zoom marks at their limits). */
+:root button.btn:disabled .emblem { --tone: var(--disabled-text); }
+/* Floating prompts have no plate to grey. Unavailable (still pressable, to hear why) their key and words fade and lose
+   their colour together. A blocked menu-row button keeps its tooltip and fades its mark and key the same way. */
+:root :is(.sh-prompt, .interact-prompt)[aria-disabled="true"] > *, :root #buttons button[aria-disabled="true"] > * { opacity: var(--disabled-opacity); filter: grayscale(1); }
+/* Focus draws inside the control, white so it never reads as the gold selection, and never overlaps a neighbour. A
+   text field is the exception: the field taking typing lifts its rim, as Comms' entry does, and its caret shows. */
+:root :is(button, .loot-row, .offer-row, .choice, input:is([type="checkbox"], [type="radio"]), select, svg, [tabindex]):focus-visible:not(.map-view, .map-chart) { outline: 2px solid var(--text); outline-offset: -5px; }
+/* Navigation tabs connect to a shared track; segmented settings remain separate choices. */
+:root :is(.ground-hud .tabs, :where(#auth) .tabs, .settings-tabs) { gap: 0; padding: 0 2px; border: 0; border-radius: 0; background: var(--well); box-shadow: none; }
+:root :is(.ground-hud .tab, :where(#auth) .tab, .settings-tabs button) { min-height: 30px; padding: 6px 10px; background: none; box-shadow: none; font: 600 var(--type-button)/1.2 var(--font-heading); letter-spacing: var(--control-tracking); text-transform: none; color: #aab7bc; overflow-wrap: anywhere; }
+:root :is(.ground-hud .tab, :where(#auth) .tab, .settings-tabs button)[aria-selected="true"] { background: var(--control-fill-gold); color: var(--gold-text); box-shadow: var(--control-edge-gold); }
+:root .segmented { gap: 4px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root .segmented span { min-height: var(--control-height); display: grid; place-items: center; padding: 4px 8px; border-radius: 0; background: var(--control-fill); box-shadow: var(--control-edge); color: var(--muted); font: 600 var(--type-button)/1.2 var(--font-heading); letter-spacing: var(--control-tracking); text-transform: none; overflow-wrap: anywhere; }
+:root .segmented label:hover input:not(:disabled) + span { background: var(--control-fill-hover); color: var(--text); }
+:root .segmented input:checked + span { background: var(--control-fill-gold); color: var(--gold-text); box-shadow: var(--control-edge-gold); }
+:root .segmented input:focus-visible + span { outline: 2px solid var(--text); outline-offset: -5px; }
+:root .segmented input:disabled + span { background: var(--disabled-fill); color: var(--disabled-text); box-shadow: inset 0 0 0 1px var(--disabled-line); }
+/* Single-line labels centre on their capitals. A label that is its own flex item beside a key or symbol (a prompt's
+   words, a quest row's name) keeps its own line box, so it is named here too, or its capitals ride high of the key. */
+:root :is(button, .pill, .tab, .segmented span, kbd, .tile .count, .meter .reading, .cast-head, .status .time,
+  :is(.interact-prompt, .sh-prompt) > span, .log-row-title) { text-box: trim-both cap alphabetic; }
+/* Small close controls are caps too, a size under a full action; pointed at they warm, and pressed they sink. */
+:root :is(.panel-head .close, .binding-reset) {
+  width: 22px; min-height: 22px; border: 0; background: var(--control-fill); box-shadow: var(--control-edge); color: var(--muted);
+}
+:root :is(.panel-head .close, .binding-reset):hover:not(:disabled) { background: #4b4140; box-shadow: inset 0 0 0 1px #b6a49b, inset 0 2px #ffffff38, inset 0 -2px #000a; color: var(--text); }
+:root :is(.panel-head .close, .binding-reset):active:not(:disabled) { background: #0f1115; box-shadow: inset 0 0 0 1px var(--outline), inset 0 3px 5px #0009; }
+/* Their mark (hud/marks.ts close or reset) takes the button's colour, so it lights with it; the cross sits a × high. */
+:root :is(.panel-head .close, .binding-reset) .emblem {
+  display: block; margin: auto; --mark-body: currentColor;
+}
+:root .panel-head .close .emblem { width: 12px; height: 12px; }
+/* The map's cross sat a device pixel higher (the map is zoomed 1.18x) when a wrapper span, not the button's 20px line, held it. */
+:root .map-window .panel-head .close .emblem { translate: 0 -0.8px; }
+/* Fields: a dark well with the rim. */
+:root :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) { border: 0; border-radius: 0; background: var(--well); box-shadow: var(--frame-edge); }
+:root input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--hostile); }
+/* The field taking typing lifts its rim; the well's fill rides with it, so autofill's colour stays out. */
+:root :where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus:not([aria-invalid="true"]) { outline: 0; box-shadow: var(--field-focus-edge), inset 0 0 0 64px var(--well); }
+:root .setting input { background: none; box-shadow: none; }
+/* Autofill keeps the well and the text's own colour: no browser yellow or blue fill. */
+:root input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text); caret-color: var(--text); box-shadow: var(--frame-edge), inset 0 0 0 64px var(--well);
+  transition: background-color 100000s;
+}
+/* Sliders: a sunk, notched track lit up to the value, with a square graphite handle in the control's edge; focus rims it white. */
+:root input[type="range"] { height: 18px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+:root input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; box-shadow: 0 1px #55596355, inset 0 1px 3px var(--black);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #00000099 calc(10% - 1px) 10%),
+    linear-gradient(90deg, #5d646e calc(var(--fill, 0) * 100%), var(--well) 0);
+}
+:root input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 12px; height: 18px; margin-top: -6px; border: 0; border-radius: 0;
+  background: linear-gradient(90deg, #444952, #676d77 45%, #3d424a); box-shadow: inset 0 0 0 1px var(--outline), inset 0 2px #b0b4bd66, inset 0 -2px #15171b;
+}
+:root input[type="range"]:hover::-webkit-slider-thumb { background: #8b919a; }
+:root input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: inset 0 0 0 1px var(--outline), inset 0 0 0 2px var(--text); }
+/* Marked reading/list regions reserve the same lane, including dialogs outside the HUD layout. Where one runs on past
+   its edge, that edge fades instead of cutting a line off: the fade grows over the first rows scrolled and goes as the
+   far end comes in, a list that fits has none, and the scrollbar's lane stays sharp. A scroller drawn without a
+   scrollbar sets --scroll-lane to 0. */
+@property --scroll-fade-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --scroll-fade-bottom { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes scroll-fade-top { from { --scroll-fade-top: 0px; } to { --scroll-fade-top: 24px; } }
+@keyframes scroll-fade-bottom { from { --scroll-fade-bottom: 24px; } to { --scroll-fade-bottom: 0px; } }
+:root [data-scroll] {
+  scrollbar-gutter: stable; overscroll-behavior-y: contain;
+  mask:
+    linear-gradient(transparent, var(--black) var(--scroll-fade-top), var(--black) calc(100% - var(--scroll-fade-bottom)), transparent)
+      left / calc(100% - var(--scroll-lane, var(--scrollbar))) 100% no-repeat,
+    linear-gradient(var(--black) 0 0) right / var(--scroll-lane, var(--scrollbar)) 100% no-repeat;
+  animation: scroll-fade-top linear both, scroll-fade-bottom linear both;
+  animation-timeline: scroll(self), scroll(self);
+  animation-range: 0px 24px, calc(100% - 24px) 100%;
+}
+/* Native vertical scrolling: a 12px grab lane with no track drawn, a square 4px thumb in it, dim until the pointer is
+   over the list and lit under the pointer or a drag. */
+::-webkit-scrollbar { width: var(--scrollbar); height: var(--scrollbar); background: transparent; }
+::-webkit-scrollbar:horizontal { display: none; height: 0; }
+::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
+::-webkit-scrollbar-thumb { min-height: 36px; border: 4px solid transparent; border-radius: 0; background: #2a2e34; background-clip: padding-box; box-shadow: none; }
+:hover::-webkit-scrollbar-thumb { background-color: #3b4049; }
+::-webkit-scrollbar-thumb:hover { background-color: #626975; }
+::-webkit-scrollbar-thumb:active { background-color: #8b929c; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+/* Selected text (typed words, Comms history) takes the selection's gold, never the system's blue. */
+::selection { background: color-mix(in srgb, var(--gold-line) 45%, transparent); color: var(--text); }
+/* Pictures never drag out as the browser's ghost: a carried item rides the pointer as its own painting (hud/carry.ts),
+   solid in its slot's edge and lifted off the screen by its shadow, while the slot it left dims behind it. */
+:root :is(img, svg) { -webkit-user-drag: none; }
+.carry-icon { position: fixed; left: 0; top: 0; z-index: var(--z-float); padding: 2px; background: var(--panel-sunk); pointer-events: none; scale: 1.06; filter: drop-shadow(0 6px 8px #000c); }
+.carry-icon > * { width: 100%; height: 100%; }
+[data-lifted] > :is(.art, .painting, .stand-in, .count, .stack) { opacity: .3; filter: grayscale(1); }
+/* What would take the carried item lights under the pointer: a bright rim inside its edge, whatever its rarity frame. */
+:root [data-drop-over] { outline: 2px solid var(--drop); outline-offset: -2px; filter: brightness(1.18); }
+:root .trade-items[data-drop-over] { outline-offset: 2px; filter: none; background: color-mix(in srgb, var(--drop) 8%, transparent); }
+
+/* Rows in lists: no box at rest; hover lifts them, the current one wears the gold selection frame. */
+:root :is(.option, .loot-row, .offer-row, .party-menu-item, .reward) {
+  position: relative; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+:root :is(.option, .loot-row, .offer-row, .party-menu-item, .reward.choice):not(.item-cell):hover:not(:disabled, [aria-disabled="true"]) { background: var(--row-hover); color: var(--text); }
+:root :is(.option[aria-current="true"], .offer-row[aria-current="true"], .reward[aria-checked="true"]):not(.item-cell) { background: var(--control-fill-gold); box-shadow: var(--control-edge-gold); color: var(--gold-text); }
+/* Item cells (shops, loot): a transparent control around a bag slot; hover lifts the slot's ring, the chosen one turns it gold. */
+:root .item-cell { border: 0; border-radius: 0; background: none; box-shadow: none; }
+:root .item-cell:is(:hover, :focus-visible) > .slot { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--control-line-hover); }
+:root .item-cell:is([aria-current="true"], [aria-checked="true"], [aria-pressed="true"]) > .slot { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--gold-line); }
+:root .item-cell:focus-visible { outline: none; }
+
+/* Icons, slots, portraits and tiles: the picture with the outline and rim around it. */
+:root :is(.tile, .portrait, .status .art) { --icon-edge: var(--hud-icon-edge); }
+:root :is(.slot, .tile, .portrait, .tip-icon, .status .art, .hold-icon) { border: 0; border-radius: 0; box-shadow: var(--icon-edge); }
+:root .slot[data-tone="common"] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--common-edge); }
+:root .slot[data-tone="uncommon"] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--uncommon); }
+:root .slot[data-tone="rare"] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--rare); }
+:root .slot[data-tone="epic"] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--epic); }
+:root .slot[data-tone="legendary"] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--legendary); }
+:root .slot[data-salvage] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--salvage); }
+:root .slot[data-cargo] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 2px var(--salvage); }
+:root .slot[data-empty] { background: var(--panel-sunk); box-shadow: 0 0 0 1px var(--outline), inset 0 0 0 1px var(--rule), var(--slot-depth); }
+:root :is(.tile[data-state="casting"], .tile[data-state="queued"]) { box-shadow: 0 0 0 1px var(--outline), 0 0 0 3px var(--gold-line); }
+:root .tile[data-state="firing"] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 3px var(--cyan); }
+:root .tile[data-full] { box-shadow: 0 0 0 1px var(--outline), 0 0 0 3px #ffd75e, 0 0 14px 4px #ffbf2e88; }
+
+/* Keycaps: small graphite caps; inside artwork and hanging shell hints, bare outlined numerals. */
+:root :is(kbd, .ground-hud kbd, .sh-prompt kbd, .space-map kbd, .space-race kbd) {
+  display: inline-grid; place-items: center; min-width: 26px; min-height: 26px; padding: 0 7px;
+  border: 0; border-radius: 0; background: var(--control-fill); box-shadow: var(--control-edge); color: var(--text);
+  font: 700 var(--type-button)/1 var(--font); font-variant-numeric: tabular-nums; text-align: center; text-transform: none;
+}
+:root :is(.tile, #buttons) kbd {
+  min-width: 0; min-height: 0; padding: 0; background: none; box-shadow: none; font: 700 var(--type-label)/1 var(--font);
+  -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 1px 1px var(--outline);
+}
+:root #buttons kbd { font-size: 10px; color: var(--muted); }
+/* Played by touch (input/touch-mode.ts) a keycap names nothing a finger can press: the prompt, tile or button that wore
+   it is the control. The prompts are the action button in the right thumb's corner (input/touch.css), wearing their
+   act's picture (hud/act.ts), which a mouse's prompt never shows; build mode's keys are pills a fingertip finds, in the
+   round dress of the thumbs' controls. */
+:root:root[data-touch] :is(.tile, #buttons, .interact-prompt, .sh-prompt, .cabin-prompt, .build-key, .defeat-panel, .ship-loss-panel, .ship-decorate) kbd { display: none; }
+.act { display: none; }
+:root:root[data-touch] .build-key {
+  justify-content: center; min-height: calc(44px / var(--ui-scale, 1)); padding: 4px 22px; border-radius: 999px;
+  background: var(--control-fill); box-shadow: var(--control-edge); text-align: center; -webkit-text-stroke: 0; text-shadow: none; pointer-events: auto;
+}
+:root:root[data-touch] .build-key:active { background: #0f1115; box-shadow: inset 0 0 0 1px var(--outline), inset 0 3px 5px #0009; }
+
+/* Bars: a dark track with the outline; fills share one sheen. */
+:root :is(.meter .track, .cast-bar .track, .target-cast .track, .party-shields) {
+  border-radius: 0; background: var(--well); box-shadow: 0 0 0 1px var(--outline), inset 0 0 0 1px #757b8640;
+}
+:root :is(.meter .track, .cast-bar .track, .target-cast .track)::after { content: none; }
+:root :is(.meter .fill, .cast-bar .fill, .target-cast .fill, .xp-bar .fill, .party-shields i) { border-radius: 0; }
+:root :is(.meter .fill, .cast-bar .fill, .target-cast .fill, .xp-bar .fill, .party-shields i)::after { content: ""; position: absolute; inset: 0; background: var(--fill-sheen); pointer-events: none; }
+:root .meter.shields .fill, :root .party-shields i { background: var(--fill-shield); }
+:root .meter.focus .fill { background: var(--fill-focus); }
+:root :is(.cast-bar, .target-cast) .fill { background: var(--fill-cast); }
+:root .cast-bar[data-kind="channel"] .fill { background: var(--fill-channel); }
+:root .xp-bar .fill { background: var(--fill-xp); }
+:root :is(.player-frame, .self-bar)[data-defeated] .meter.shields .fill, :root .target-frame[data-tapped] .meter.shields .fill { background: var(--fill-dim); }
+:root .meter .reading { inset: 0 8px; width: auto; padding: 0; background: none; font: 700 var(--type-body)/1 var(--font); color: var(--text);
+  -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 1px 1px var(--outline); }
+:root :is(.meter .percent, .cast-head, .tile .count, .status .time) { font-family: var(--font); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; text-shadow: 0 1px 1px var(--outline); }
+:root .tile .stack { background: var(--well); -webkit-text-stroke: 0; text-shadow: none; }
+
+:root .station-pad button { min-height: 36px; padding: 8px 14px; }
+/* Comms uses the small HUD casing; channel colors remain owned by the channel rules. */
+:root #chat-panel { --control-edge: var(--hud-edge); position: relative; isolation: isolate; -webkit-text-stroke: 0; text-shadow: none; }
+:root :is(#chat-messages, #chat-input) { font-family: var(--font); letter-spacing: 0; -webkit-text-stroke: 0; text-shadow: none; }
+:root #chat-messages { padding-inline: 6px; }
+/* The entry well stands in a hole cut in the casing (the panel's 6px sides and 8px foot, the entry's 34px), not over
+   it: resting at --chat-rest, the world shows through the well as through the casing, never through the two at once. */
+:root #chat-panel::before {
+  content: ""; position: absolute; z-index: var(--z-behind); pointer-events: none; inset: 4px 0 0;
+  background: var(--panel-raised); box-shadow: var(--hud-edge); opacity: var(--chat-rest);
+  mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) left 6px bottom 8px / calc(100% - 12px) 34px no-repeat; mask-composite: exclude;
+  transition: opacity 1.2s ease-out;
+}
+:root #chat-panel:is(:hover, :focus-within, [data-open], [data-fresh])::before { opacity: 1; transition-duration: .15s; }
+/* A defined 2px bar on the tile's top edge, with exactly 3px of grab room above and below. */
+:root .chat-grip, :root .chat-grip:focus-visible { position: absolute; z-index: var(--z-lift); top: 1px; left: 0; right: 0; height: 8px; cursor: var(--resize-cursor, ns-resize); touch-action: none; outline: none; }
+:root .chat-grip::after { content: ""; position: absolute; inset: 3px 0; pointer-events: none; background: var(--rule); opacity: .6; }
+:root .chat-grip:is(:hover, :focus-visible, [data-dragging])::after { opacity: 1; }
+/* Transparent chat (Settings › Interface), and always in an arcade game: Comms rests as its words alone over the world,
+   each with the halo floating words wear; its casing, entry well and grip show only while it is used (pointed at, typed
+   in or open), never for a new line alone. A game may dress chat in its own look instead (paydirt.css). */
+:root:is([data-arcade], [data-chat-clear]) #chat-panel { --chat-rest: 0; }
+:root:is([data-arcade], [data-chat-clear]) #chat-panel[data-fresh]:not(:hover, :focus-within, [data-open])::before { opacity: 0; transition-duration: 1.2s; }
+:root:is([data-arcade], [data-chat-clear]) #chat-messages { text-shadow: var(--halo); }
+:root:is([data-arcade], [data-chat-clear]) #chat-panel :is(.chat-entry, .chat-grip) { transition: opacity .15s; }
+:root:is([data-arcade], [data-chat-clear]) #chat-panel:not(:hover, :focus-within, [data-open]) :is(.chat-entry, .chat-grip) { opacity: 0; transition-duration: 1.2s; }
+:root:is([data-arcade], [data-chat-clear]) #chat-panel:not(:hover, :focus-within, [data-open]) #chat-messages::-webkit-scrollbar-thumb { background: transparent; box-shadow: none; }
+
+/* Played by touch, Comms at rest takes only its words' room, where a thumb's controls stand under it: the entry well
+   comes with the tap that opens it, and a short or tall screen rests at three lines, however many it shows open. A
+   finger has no hover (a browser leaves one behind wherever a drag crossed), so only typing or being open dresses it. */
+:root[data-touch] #chat-panel:not([data-open]) { padding-bottom: 0; }
+:root[data-touch] #chat-panel:not([data-open]) .chat-entry { display: none; }
+:root[data-touch] #chat-panel:not([data-open]) #chat-messages { margin-bottom: 0; }
+:root:root[data-touch] #chat-panel:not(:focus-within, [data-open])::before { opacity: 0; }
+:root:root[data-touch] #chat-panel:not(:focus-within, [data-open]) .chat-grip { opacity: 0; pointer-events: none; }
+:root[data-touch]:is([data-short], [data-tall]) #chat-panel:not([data-open]) #chat-messages {
+  height: calc(3 * (var(--chat-leading) * 1em + var(--chat-gap)) - var(--chat-gap));
+}
+/* The entry row is the field's well; the input inside it draws none of its own. Typing lifts its rim. */
+:root .chat-entry { background: var(--well); box-shadow: var(--frame-edge); opacity: var(--chat-rest); transition: opacity 1.2s ease-out; }
+:root #chat-panel:is(:hover, :focus-within, [data-open], [data-fresh]) .chat-entry { opacity: 1; transition-duration: .15s; }
+:root #chat-panel:focus-within .chat-entry { box-shadow: var(--field-focus-edge); }
+:root #chat-input { background: none; box-shadow: none; }
+:root .binding-key.unbound { color: var(--muted); }
+:root .binding-key.listening { background: var(--control-fill-gold); color: var(--gold-text); box-shadow: var(--control-edge-gold); }
+:root #auth .creation-chip { display: block; min-height: 0; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 0; box-shadow: var(--icon-edge); }
+:root #auth .creation-chip[aria-checked="true"] { outline: 2px solid var(--gold-line); outline-offset: 2px; }
+/* A slot: its swatch, then its name; the one being coloured wears the gold selection frame. */
+:root #auth .creation-slot { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; height: auto; min-height: 0; text-box: normal; padding: 0 6px 0 10px; border-radius: 0; background: none; box-shadow: none; text-align: left; text-transform: none; letter-spacing: 0; color: var(--text); }
+:root #auth .creation-slot:hover { background: var(--hover); }
+:root #auth .creation-slot[aria-checked="true"] { background: var(--control-fill-gold); box-shadow: var(--control-edge-gold); color: var(--gold-text); }
+:root #auth .creation-slot .creation-chip { flex: none; width: 18px; height: 18px; }
+:root #auth .creation-slot b { overflow: hidden; font: 800 var(--type-body)/1.2 var(--font); white-space: nowrap; text-overflow: ellipsis; }
+:root .party-member:is([data-offline], [data-far]) { color: var(--muted); }
+/* Out of range has no words: the whole frame fades, as games mark a member beyond reach. */
+:root .party-member[data-far] { opacity: .5; }
+:root .unit-head .name { text-transform: none; letter-spacing: var(--name-tracking); }

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-missiles.png",
+  "sha256": "af2b3779684c5b085fcde4ff998c203990ce93d30608e62ca38d2a754dff5636",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

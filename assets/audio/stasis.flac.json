@@ -1,0 +1,12 @@
+{
+  "file": "audio/stasis.flac",
+  "sha256": "71d735fc58d71d0216906d2adda5f2bf52b69b8455919b42785d388f8b91c47c",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

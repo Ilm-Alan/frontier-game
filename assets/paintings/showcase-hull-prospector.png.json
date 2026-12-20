@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-prospector.png",
+  "sha256": "ec294780bbc4a7c0fc8723d8d81624a68afb1b7e16714a3fbb3e207d4f8102bd",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

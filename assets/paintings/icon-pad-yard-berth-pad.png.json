@@ -1,0 +1,7 @@
+{
+  "file": "paintings/icon-pad-yard-berth-pad.png",
+  "sha256": "9fbff06d38b005c0ca6b582bf0f835fdda63ff692b61b125be3c8cc1232efcf5",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

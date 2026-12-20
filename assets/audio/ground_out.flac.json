@@ -1,0 +1,12 @@
+{
+  "file": "audio/ground_out.flac",
+  "sha256": "55f3a0a203d8509abac79a4f07cc1226905345f136428e740279d20f0aefa0a1",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

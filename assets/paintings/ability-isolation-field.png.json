@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-isolation-field.png",
+  "sha256": "a99b5e5c700c07f5be45490602db3b2d6bb22fb2f8c0ffab2230782f1c6f3a01",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-insulate.png",
+  "sha256": "11b9767a46c3a937e93d5fa8fb3954c7244a119d953330f9a001eedc37b5dc4a",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

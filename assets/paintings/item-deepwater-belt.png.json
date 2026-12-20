@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-deepwater-belt.png",
+  "sha256": "41021b46d7ae24e29298fc09a87694dea813c3a1f7b83d4b9149e0772866db8e",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

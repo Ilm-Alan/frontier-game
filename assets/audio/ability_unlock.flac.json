@@ -1,0 +1,12 @@
+{
+  "file": "audio/ability_unlock.flac",
+  "sha256": "b1273754dffd3e21cf0cae842150f0a868b6069e88359e97a41b6d8e15054760",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

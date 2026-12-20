@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-harvest-pack.png",
+  "sha256": "6f0e4930ffb1ade66cc4983692ac409aa0b0dc6ec8add9d0aa47fa90713b68de",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

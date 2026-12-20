@@ -1,0 +1,10 @@
+{
+  "file": "data/luna-lola-16ppd.i16",
+  "sha256": "a511e40d7a3ea3275945b4da2a1df377133264fab0be94b7434b1cf8907254cb",
+  "kind": "data",
+  "license": {
+    "name": "public domain",
+    "source": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img"
+  },
+  "note": "NASA Lunar Reconnaissance Orbiter, Lunar Orbiter Laser Altimeter gridded shape of the Moon LDEM_16, product version 3.1 (altimetry through mission phase LRO_ES_52), PDS data set LRO-L-LOLA-4-GDR-V1.0, LOLA team, Goddard Space Flight Center (Smith et al., https://doi.org/10.1007/s11214-009-9512-y ). The archive's file byte for byte: 5760x2880 little-endian signed 16-bit samples, height in metres = sample x 0.5 above a 1737.4 km sphere, simple cylindrical, 16 samples a degree, east longitude 0..360 from the first column, north to south, cell-centred, mean Earth/polar axis. Laser ranges, not shaded imagery. Sources: https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img ; https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.lbl."
+}

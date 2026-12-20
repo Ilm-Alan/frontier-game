@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-brass-bell-dampener.png",
+  "sha256": "defeadbc7bfb78adae409258d84401f8eefa537d9f1e3fde25440d2bb051fb5b",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

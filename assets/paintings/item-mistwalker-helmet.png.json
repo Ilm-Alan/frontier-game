@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-mistwalker-helmet.png",
+  "sha256": "6db36df46e2f547d52fe7833f068df632d0cd11a150c5a7c29297ef04a38bb2c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

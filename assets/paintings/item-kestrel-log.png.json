@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-kestrel-log.png",
+  "sha256": "db16d21b61ca06a3294782413760fbb89039734a0ae6a2e30e0d3fb4476b110c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

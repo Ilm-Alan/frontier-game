@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-overclock-capacitor.png",
+  "sha256": "d2ee3475de6eda051ea1f64f863217e99fe26313bdb599253aa73e816a814e3a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

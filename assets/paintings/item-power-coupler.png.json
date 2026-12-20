@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-power-coupler.png",
+  "sha256": "db3d6d3e53588263176ed6b1be07fc740ee3c72bc5ef8307adefb632a4d1fb59",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

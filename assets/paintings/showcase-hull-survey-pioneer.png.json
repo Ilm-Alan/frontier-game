@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-survey-pioneer.png",
+  "sha256": "5eb5edc07d84feceaaa6214bcbecf7d4e4060fda7675d87eeb2dd7c9b24d2df8",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

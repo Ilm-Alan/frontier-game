@@ -1,0 +1,12 @@
+{
+  "file": "audio/ui_deny.flac",
+  "sha256": "d5033e2d4b9d792cd1e40b73505fea2211ffaf04f8505ccfab7c721b8f0f4462",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

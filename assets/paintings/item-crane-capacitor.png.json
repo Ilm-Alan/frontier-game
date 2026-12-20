@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-crane-capacitor.png",
+  "sha256": "8ab140dda3f79dfe67a46a581e5ccdb4cfa45afcb1412111e96e6e565dc7cddb",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

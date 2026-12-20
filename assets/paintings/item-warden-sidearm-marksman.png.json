@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-warden-sidearm-marksman.png",
+  "sha256": "6e86525609a31aaff0bd94503ba85bdd06fc9a837908b1fc32508f870cfd7f51",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

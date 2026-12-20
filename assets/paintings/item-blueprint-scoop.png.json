@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-scoop.png",
+  "sha256": "8524e0d04714bd91216a455c08a57c618ef8ca8636d657aababf6111ece774c4",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

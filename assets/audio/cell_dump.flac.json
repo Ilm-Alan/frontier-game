@@ -1,0 +1,12 @@
+{
+  "file": "audio/cell_dump.flac",
+  "sha256": "2a5ff66389451dbc9ea028d606a880f39ff55472fcc32fbba90d22ab9bab692a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

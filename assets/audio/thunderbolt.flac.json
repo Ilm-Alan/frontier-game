@@ -1,0 +1,12 @@
+{
+  "file": "audio/thunderbolt.flac",
+  "sha256": "e6a88e248eee46386b36b648953abd0719b1ac54e520ea59560f12ccdfe43ca6",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

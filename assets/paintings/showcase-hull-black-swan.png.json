@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-black-swan.png",
+  "sha256": "41f463961b33498edf3ee167bc704410d39b8994d012216152c3f09456ced354",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

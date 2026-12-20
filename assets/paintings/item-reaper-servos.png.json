@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-reaper-servos.png",
+  "sha256": "6209c2c20f802d3e19fd078bae4f6c158822d946e08142123d1bf6b970f45699",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

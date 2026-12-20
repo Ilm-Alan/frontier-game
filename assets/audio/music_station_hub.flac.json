@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_station_hub.flac",
+  "sha256": "47a4e2d37a0b3cb013be44638351618544c89590f854d544fd3968de3d0d78a0",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

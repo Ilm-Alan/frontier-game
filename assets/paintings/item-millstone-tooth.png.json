@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-millstone-tooth.png",
+  "sha256": "8cac1742fd1c6a281408c4afccf4e9177a25881e077366d3f2b87e162e0aaa7c",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

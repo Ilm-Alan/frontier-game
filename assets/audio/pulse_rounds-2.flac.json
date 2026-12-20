@@ -1,0 +1,12 @@
+{
+  "file": "audio/pulse_rounds-2.flac",
+  "sha256": "3c6214d8e2883b677c79adf4fe8db71529ba849b54d2c719ffbbc961945fe540",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

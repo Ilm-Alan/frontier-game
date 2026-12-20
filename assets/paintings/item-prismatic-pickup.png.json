@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-prismatic-pickup.png",
+  "sha256": "4111c634bb6fc8a0929d5ff9ae52fc4c09efd6cc476cbfb84ce24455f6e9b6b6",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

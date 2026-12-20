@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-drone-core.png",
+  "sha256": "eda5931284d05c317060c40688ea7701effd2be67d6a359e8c70e4fd9a38b2cb",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

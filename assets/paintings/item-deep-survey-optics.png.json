@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-deep-survey-optics.png",
+  "sha256": "9144bcaaad33f7a6722f098e2eedd012edfb685bd3c24d81312e00f3b3aa6406",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

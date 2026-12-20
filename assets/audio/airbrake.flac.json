@@ -1,0 +1,12 @@
+{
+  "file": "audio/airbrake.flac",
+  "sha256": "479d76e18347f739d345e5cb9cac39a1af18611e9cc4028b5655a8035043b12d",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

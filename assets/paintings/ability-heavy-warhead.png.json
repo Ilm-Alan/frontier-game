@@ -1,0 +1,7 @@
+{
+  "file": "paintings/ability-heavy-warhead.png",
+  "sha256": "0a2156f864c81a449a4c3c17ac89c50f3dd3b872a28f3840426cfa2f18344c36",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

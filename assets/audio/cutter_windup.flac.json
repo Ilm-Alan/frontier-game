@@ -1,0 +1,12 @@
+{
+  "file": "audio/cutter_windup.flac",
+  "sha256": "452e849e2d47c813b8d75a12db90b919bc75f7be6b04deb67980d0003da0e576",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

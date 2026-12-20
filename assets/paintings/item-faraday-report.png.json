@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-faraday-report.png",
+  "sha256": "23f2962ff81251fb3fd2e621e7266ac12ab8631946937eae3d55c090977991ef",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

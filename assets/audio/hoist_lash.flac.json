@@ -1,0 +1,12 @@
+{
+  "file": "audio/hoist_lash.flac",
+  "sha256": "0f07d7bf1ddb29ed158cef07b4a1ea5d6ed699b049e894c0e5b72ccf7acdeb33",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

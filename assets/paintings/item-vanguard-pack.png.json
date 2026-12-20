@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-vanguard-pack.png",
+  "sha256": "4d2c30d411937d03cf535f8d3e22c371c6e064c2d99db6f9427fadcd7948ad1a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-capacitor-smg.png",
+  "sha256": "c62f6ca93002fb9e853196a2789bbed85e549e54525072db0fef650c39f9c1bf",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      60,
+      926
+    ]
+  }
+}

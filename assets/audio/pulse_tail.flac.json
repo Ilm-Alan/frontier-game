@@ -1,0 +1,12 @@
+{
+  "file": "audio/pulse_tail.flac",
+  "sha256": "55ec24c01d90b7b596f0663e5a59495d4de8ef58fecf565330018d20d8d6f493",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

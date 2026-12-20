@@ -1,0 +1,12 @@
+{
+  "file": "audio/overclock_up.flac",
+  "sha256": "dbebcaf79c7426279a697acdf5f981fc441f23fd603300d74cc2f975c34b765d",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

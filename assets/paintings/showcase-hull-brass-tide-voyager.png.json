@@ -1,0 +1,7 @@
+{
+  "file": "paintings/showcase-hull-brass-tide-voyager.png",
+  "sha256": "d0fe4355d873f92f28e54d7b636dcfeb7d6fba067a561a12b228b16d05bdc0ff",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.7"
+}

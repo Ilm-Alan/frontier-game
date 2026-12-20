@@ -1,0 +1,12 @@
+{
+  "file": "audio/hoist_windup.flac",
+  "sha256": "f3725545a28e3b09a87661a5ec604f58a34b75887581c76dfea4bd31a4dda1ca",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

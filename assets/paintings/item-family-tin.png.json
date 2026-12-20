@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-family-tin.png",
+  "sha256": "18c93a241ce7d3607bb7a6563efbb9de578b72cc78627fb40cada3fb8729e6c6",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

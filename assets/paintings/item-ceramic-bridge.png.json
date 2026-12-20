@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-ceramic-bridge.png",
+  "sha256": "22f40854aabe266fa2ac099ba45cebd91036555d2f6339ceb14f162bcdb2c38d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-stabiliser.png",
+  "sha256": "2c4fa008065bdb50422035fc7a71f22547b823b1de64d34ee9a37815aaf37c54",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

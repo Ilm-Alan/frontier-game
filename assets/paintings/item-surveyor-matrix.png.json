@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-surveyor-matrix.png",
+  "sha256": "5233027a819d511a77086f2aafae9f74ed91465fba1fcc84d9ffebac53ae0606",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

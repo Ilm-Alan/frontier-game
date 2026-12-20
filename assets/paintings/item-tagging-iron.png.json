@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-tagging-iron.png",
+  "sha256": "0a75cc09b168fe9d1bebef2a862fcc18eef8a31994bf388c144bd1f50af25d92",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-copper-shunt.png",
+  "sha256": "830cd8ad482c5b58aa64abba7fdd8424e0c2418371991c3d4b95ee39356f4c88",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

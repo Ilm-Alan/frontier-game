@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-spray-nozzle.png",
+  "sha256": "2fd156216e8f3a91455e0a06fa76ff8c85a8d78ebeb97f9de3e7d9359201ed6c",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

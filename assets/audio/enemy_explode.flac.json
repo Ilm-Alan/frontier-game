@@ -1,0 +1,12 @@
+{
+  "file": "audio/enemy_explode.flac",
+  "sha256": "ee58a59ac23ff475a41e0af1f17945ec4b75991822ae6b90c523d3cbf6f43257",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

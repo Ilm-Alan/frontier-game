@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-speed.png",
+  "sha256": "91c0639c1ee9e1cb9ac4a92873cbf8ea269a57546c8ea714b811993877341289",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

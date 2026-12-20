@@ -1,0 +1,7 @@
+{
+  "file": "paintings/screen-frontier-nav-c.png",
+  "sha256": "148f6a7ee07a7d81ddea8640dc79e2398cc9f8cae39584e2fb9a2d04065979f3",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

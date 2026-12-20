@@ -1,0 +1,12 @@
+{
+  "file": "audio/redline.flac",
+  "sha256": "7830973a39371c8700b4b5d59f4188e917a8280294b8b84ea69599fa71451731",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

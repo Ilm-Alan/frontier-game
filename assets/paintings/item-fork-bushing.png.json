@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-fork-bushing.png",
+  "sha256": "46869343c09026cfb10db343a1f0565e7be3eaeaed3784b86c43d97897df044a",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2-codex"
+}

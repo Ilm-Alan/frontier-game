@@ -1,0 +1,7 @@
+{
+  "file": "paintings/screen-frontier-reactor-a.png",
+  "sha256": "e48168aee02fcf72eb9a1a03ad804a0fa2e9788d17186215698aaa012c0fc893",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

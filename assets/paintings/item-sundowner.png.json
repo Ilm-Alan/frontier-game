@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-sundowner.png",
+  "sha256": "ac572efa6b84f637e6881985a4e8a68216b734126e22d0465c875ffce5735f92",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-blueprint-missiles.png",
+  "sha256": "da4ee99962151f0c2af7ca73fb3bf52763ba99ed241fd1798e9fb06268db895d",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

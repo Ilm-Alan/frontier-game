@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-deepwater-pack.png",
+  "sha256": "9c7d512f42885de3ea570b8d488725ce96efea7e26d8f118ddd7d80cd0051429",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "audio/music_helm_journey.flac",
+  "sha256": "adce58a30938fe9b9096fe07c7f945d382809f43c3e6a2f74234d1a45e5b912a",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}

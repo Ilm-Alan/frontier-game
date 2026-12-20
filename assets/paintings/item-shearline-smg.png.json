@@ -1,0 +1,13 @@
+{
+  "file": "paintings/item-shearline-smg.png",
+  "sha256": "7b402b03e5bed4f2e8380792abe8bf43e854bfe752e0c46383e67269ecf54cdb",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b",
+  "showpiece": {
+    "extent": [
+      252,
+      782
+    ]
+  }
+}

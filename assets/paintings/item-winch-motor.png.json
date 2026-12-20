@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-winch-motor.png",
+  "sha256": "b4b4313f907bd5d0dd7bf5699295b87a703c36d09c0d60773cff3d8a302f1306",
+  "kind": "image",
+  "provider": "openai-codex",
+  "model": "gpt-image-2"
+}

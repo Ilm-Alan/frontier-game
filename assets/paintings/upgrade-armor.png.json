@@ -1,0 +1,7 @@
+{
+  "file": "paintings/upgrade-armor.png",
+  "sha256": "6374e3ceee9db970700924c3102c83fca7b9e68cdfc58f3c299781d2c3ec2e51",
+  "kind": "image",
+  "provider": "pollinations",
+  "model": "microsoft/mai-image-2.6"
+}

@@ -1,0 +1,7 @@
+{
+  "file": "paintings/item-dust-filter.png",
+  "sha256": "f255b5c8ecfe19e003de35b66f68e92cbce50807c3afbe8d09c144379a57d4dd",
+  "kind": "image",
+  "provider": "cloudflare-images",
+  "model": "flux-2-klein-4b"
+}

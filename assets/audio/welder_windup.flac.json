@@ -1,0 +1,12 @@
+{
+  "file": "audio/welder_windup.flac",
+  "sha256": "59cb632da08321f35d3975eaf3a89376026b18ab497c16feeec4208ea82580a3",
+  "kind": "audio",
+  "license": {
+    "name": "Stability AI Community License",
+    "url": "https://stability.ai/license"
+  },
+  "generator": {
+    "model": "stable-audio-3-medium"
+  }
+}
